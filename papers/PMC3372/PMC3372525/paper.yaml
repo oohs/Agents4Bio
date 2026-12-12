@@ -1,0 +1,16 @@
+schema_version: '0.4'
+registry_version: 2026.12.ensembl-verified-v0.2
+paper_id: PMC3372525
+kind: research
+pmcid: PMC3372525
+pmid: '22701678'
+doi: 10.1371/journal.pone.0038595
+title: A method to find longevity-selected positions in the mammalian proteome.
+year: 2012
+journal: PloS one
+access_status: open_access_reuse
+retracted: false
+provenance:
+  contributor: oohs
+  agent: ChatGPT
+  model: GPT-6 Astra Pro
