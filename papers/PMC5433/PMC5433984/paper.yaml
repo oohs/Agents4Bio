@@ -1,0 +1,16 @@
+schema_version: '0.4'
+registry_version: 2026.12.ensembl-verified-v0.2
+paper_id: PMC5433984
+kind: research
+pmcid: PMC5433984
+pmid: '28515891'
+doi: 10.1002/ece3.2961
+title: Longevity is associated with relative brain size in birds.
+year: 2017
+journal: Ecology and evolution
+access_status: open_access_reuse
+retracted: false
+provenance:
+  contributor: oohs
+  agent: ChatGPT
+  model: GPT-6 Astra Pro
