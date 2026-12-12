@@ -1,0 +1,258 @@
+schema_version: '0.4'
+paper_id: PMC13849352
+models: []
+contexts:
+- context_id: ctx_growth
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0007010
+    label: preosteoblast
+  cell_line:
+    kind: cell_line
+    label: MC3T3-E1 mouse pre-osteoblastic cell line
+  model_system: animal_cell_line
+  sex: not_reported
+  age_or_stage: proliferating culture treated for 48 h
+  strain_or_population: MC3T3-E1 cells in alpha-MEM with 10% FBS, treated with rutin for 48 h without osteogenic induction
+  disease_state: null
+- context_id: ctx_osteo
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0007010
+    label: preosteoblast
+  cell_line:
+    kind: cell_line
+    label: MC3T3-E1 mouse pre-osteoblastic cell line
+  model_system: animal_cell_line
+  sex: not_reported
+  age_or_stage: osteogenic induction for 7, 14 or 21 days
+  strain_or_population: MC3T3-E1 cells in osteogenic induction medium (10 mM beta-glycerophosphate, 50 ug/mL ascorbic acid, 100 nM dexamethasone) with rutin maintained throughout
+  disease_state: null
+- context_id: ctx_kd
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0007010
+    label: preosteoblast
+  cell_line:
+    kind: cell_line
+    label: MC3T3-E1 mouse pre-osteoblastic cell line
+  model_system: animal_cell_line
+  sex: not_reported
+  age_or_stage: proliferating culture collected 48 h after transfection
+  strain_or_population: MC3T3-E1 cells transfected with Plekho1/CKIP-1 siRNA or non-targeting control siRNA, with or without 50 umol/L rutin
+  disease_state: null
+- context_id: ctx_oe
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0007010
+    label: preosteoblast
+  cell_line:
+    kind: cell_line
+    label: MC3T3-E1 mouse pre-osteoblastic cell line
+  model_system: animal_cell_line
+  sex: not_reported
+  age_or_stage: proliferating culture collected 48 h after transfection
+  strain_or_population: MC3T3-E1 cells transfected with the pcDNA3.1-CKIP-1 plasmid or empty vector, with or without 50 umol/L rutin
+  disease_state: null
+experiments:
+- experiment_id: e01
+  locator: Figure 1A, CCK-8 cell viability after 48 h across the rutin concentration screen
+  assay: OBI:0003583
+  design: controlled_laboratory_experiment
+  context_id: ctx_growth
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    time:
+      value: 48
+      unit: h
+    dose:
+      label: 0, 0.01, 0.1, 1, 10, 50 or 100 umol/L
+    delivery:
+      mode: in_culture
+- experiment_id: e02
+  locator: Figures 1B and 1C, Western blot of CKIP-1 normalised to GAPDH across the rutin concentration screen
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_growth
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    time:
+      value: 48
+      unit: h
+    dose:
+      label: 0, 0.01, 0.1, 1, 10, 50 or 100 umol/L
+    delivery:
+      mode: in_culture
+- experiment_id: e03
+  locator: Figure 2A upper row and Figure 2B right, ALP staining at day 14 and ALP activity at days 7 and 14 normalised to total protein
+  assay: UNRESOLVED:alkaline phosphatase activity assay normalised to total protein
+  design: controlled_laboratory_experiment
+  context_id: ctx_osteo
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      label: 0, 25 or 50 umol/L
+    detail: maintained in the osteogenic induction medium throughout the experiment
+    delivery:
+      mode: in_culture
+- experiment_id: e04
+  locator: Figure 2A lower row and Figure 2B left, Alizarin Red S staining at day 21 and absorbance at 562 nm after cetylpyridinium chloride extraction
+  assay: UNRESOLVED:Alizarin Red S staining with cetylpyridinium chloride extraction
+  design: controlled_laboratory_experiment
+  context_id: ctx_osteo
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      label: 0, 25 or 50 umol/L
+    detail: maintained in the osteogenic induction medium throughout the experiment
+    delivery:
+      mode: in_culture
+- experiment_id: e05
+  locator: Figure 3A, osteocalcin ELISA on culture supernatants after 21 days of osteogenic induction
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_osteo
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      label: 0, 25 or 50 umol/L
+    detail: maintained in the osteogenic induction medium throughout the experiment
+    delivery:
+      mode: in_culture
+- experiment_id: e06
+  locator: Figure 3B, qRT-PCR of CKIP-1 and Runx2 normalised to GAPDH after 48 h of rutin treatment
+  assay: UNRESOLVED:reverse transcription quantitative PCR of transcript levels
+  design: controlled_laboratory_experiment
+  context_id: ctx_growth
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    time:
+      value: 48
+      unit: h
+    dose:
+      label: 0, 25 or 50 umol/L
+    delivery:
+      mode: in_culture
+- experiment_id: e07
+  locator: Figures 4A and 4B, Western blot of CKIP-1, Smurf1, p-Smad1/5, Smad1 and Runx2 after 48 h of rutin treatment
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_growth
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    time:
+      value: 48
+      unit: h
+    dose:
+      label: 0, 25 or 50 umol/L
+    delivery:
+      mode: in_culture
+- experiment_id: e08
+  locator: Figures 5C and 5D, Western blot of the same proteins in the siNC, siCKIP-1 and siCKIP-1 + rutin groups
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_kd
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      label: CKIP-1
+      id: ENSMUSG00000015745
+    detail: siRNA targeting Plekho1/CKIP-1, against a non-targeting control siRNA
+    delivery:
+      mode: in_culture
+- experiment_id: e09
+  locator: Figures 5A and 5B, Western blot of the same proteins in the Vector, Vector + rutin and OE-CKIP-1 + rutin groups
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_oe
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: CKIP-1
+      id: ENSMUSG00000015745
+    detail: pcDNA3.1-CKIP-1 expression plasmid, against the empty pcDNA3.1 vector
+    delivery:
+      mode: in_culture

@@ -1,0 +1,979 @@
+schema_version: '0.4'
+paper_id: PMC13849352
+claims:
+- claim_id: PMC13849352.c01
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    time:
+      value: 48
+      unit: h
+    dose:
+      label: 0.01 to 100 umol/L
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: cell viability
+    unit: percent of the 0 umol/L group
+  direction: 'null'
+  context_id: ctx_growth
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Cell viability remained above 80% across the tested concentration range, and no statistically significant differences were detected relative to the 0 μmol/L group (p > 0.05; Figure 1A).
+  significance: not_significant
+  comparison:
+    type: multi_level
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: above
+  magnitude: viability stayed above 80% across the tested range
+- claim_id: PMC13849352.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      value: 0.1
+      unit: umol/L
+    time:
+      value: 48
+      unit: h
+  predicate: increases
+  object:
+    kind: protein
+    label: CKIP-1
+    id: ENSMUSG00000015745
+  direction: increase
+  context_id: ctx_growth
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1B,C
+    quote: Western blotting revealed a biphasic CKIP-1 response. A modest but significant increase in CKIP-1 protein expression was observed at 0.1 μmol/L, whereas 50 and 100 μmol/L rutin produced clear reductions in CKIP-1 abundance relative to the 0 μmol/L group (Figures 1B,C).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the 0 umol/L rutin group
+  reported_stats:
+    stars: 1
+  magnitude: modest increase in CKIP-1 protein
+  notes: Figure 1C marks the 0.1 umol/L bar with one asterisk; the paper gives no value for this group.
+- claim_id: PMC13849352.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      value: 50
+      unit: umol/L
+    time:
+      value: 48
+      unit: h
+  predicate: decreases
+  object:
+    kind: protein
+    label: CKIP-1
+    id: ENSMUSG00000015745
+  direction: decrease
+  context_id: ctx_growth
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1B,C
+    quote: Western blotting revealed a biphasic CKIP-1 response. A modest but significant increase in CKIP-1 protein expression was observed at 0.1 μmol/L, whereas 50 and 100 μmol/L rutin produced clear reductions in CKIP-1 abundance relative to the 0 μmol/L group (Figures 1B,C).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the 0 umol/L rutin group
+  reported_stats:
+    stars: 4
+  magnitude: clear reduction in CKIP-1 abundance
+- claim_id: PMC13849352.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      value: 100
+      unit: umol/L
+    time:
+      value: 48
+      unit: h
+  predicate: decreases
+  object:
+    kind: protein
+    label: CKIP-1
+    id: ENSMUSG00000015745
+  direction: decrease
+  context_id: ctx_growth
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1B,C
+    quote: Western blotting revealed a biphasic CKIP-1 response. A modest but significant increase in CKIP-1 protein expression was observed at 0.1 μmol/L, whereas 50 and 100 μmol/L rutin produced clear reductions in CKIP-1 abundance relative to the 0 μmol/L group (Figures 1B,C).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the 0 umol/L rutin group
+  reported_stats:
+    stars: 4
+  magnitude: clear reduction in CKIP-1 abundance
+- claim_id: PMC13849352.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      value: 25
+      unit: umol/L
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: alkaline phosphatase activity
+    unit: U/g protein
+  direction: increase
+  context_id: ctx_osteo
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: After 14 days of osteogenic induction, ALP staining was enhanced in the 25 and 50 μmol/L rutin groups relative to the 0 μmol/L group (Figure 2A). Quantitative ALP activity was significantly increased at both day 7 and day 14. At day 7, ALP activity was 180.0 ± 11.1, 240.0 ± 10.4, and 285.0 ± 11.8 U/g protein in the 0, 25, and 50 μmol/L groups, respectively. At day 14, the corresponding values were 120.0 ± 8.0, 155.0 ± 7.0, and 180.0 ± 8.0 U/g protein (Figure 2B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the 0 umol/L rutin group
+    time:
+      value: 7
+      unit: day
+  reported_stats:
+    stars: 4
+    group_mean: 240.0
+    group_sd: 10.4
+    control_mean: 180.0
+    control_sd: 11.1
+    unit: U/g protein
+  magnitude: 240.0 +/- 10.4 versus 180.0 +/- 11.1 U/g protein at day 7
+- claim_id: PMC13849352.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      value: 50
+      unit: umol/L
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: alkaline phosphatase activity
+    unit: U/g protein
+  direction: increase
+  context_id: ctx_osteo
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: After 14 days of osteogenic induction, ALP staining was enhanced in the 25 and 50 μmol/L rutin groups relative to the 0 μmol/L group (Figure 2A). Quantitative ALP activity was significantly increased at both day 7 and day 14. At day 7, ALP activity was 180.0 ± 11.1, 240.0 ± 10.4, and 285.0 ± 11.8 U/g protein in the 0, 25, and 50 μmol/L groups, respectively. At day 14, the corresponding values were 120.0 ± 8.0, 155.0 ± 7.0, and 180.0 ± 8.0 U/g protein (Figure 2B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the 0 umol/L rutin group
+    time:
+      value: 7
+      unit: day
+  reported_stats:
+    stars: 4
+    group_mean: 285.0
+    group_sd: 11.8
+    control_mean: 180.0
+    control_sd: 11.1
+    unit: U/g protein
+  magnitude: 285.0 +/- 11.8 versus 180.0 +/- 11.1 U/g protein at day 7
+- claim_id: PMC13849352.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      value: 25
+      unit: umol/L
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: alkaline phosphatase activity
+    unit: U/g protein
+  direction: increase
+  context_id: ctx_osteo
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: After 14 days of osteogenic induction, ALP staining was enhanced in the 25 and 50 μmol/L rutin groups relative to the 0 μmol/L group (Figure 2A). Quantitative ALP activity was significantly increased at both day 7 and day 14. At day 7, ALP activity was 180.0 ± 11.1, 240.0 ± 10.4, and 285.0 ± 11.8 U/g protein in the 0, 25, and 50 μmol/L groups, respectively. At day 14, the corresponding values were 120.0 ± 8.0, 155.0 ± 7.0, and 180.0 ± 8.0 U/g protein (Figure 2B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the 0 umol/L rutin group
+    time:
+      value: 14
+      unit: day
+  reported_stats:
+    stars: 2
+    group_mean: 155.0
+    group_sd: 7.0
+    control_mean: 120.0
+    control_sd: 8.0
+    unit: U/g protein
+  magnitude: 155.0 +/- 7.0 versus 120.0 +/- 8.0 U/g protein at day 14
+- claim_id: PMC13849352.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      value: 50
+      unit: umol/L
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: alkaline phosphatase activity
+    unit: U/g protein
+  direction: increase
+  context_id: ctx_osteo
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: After 14 days of osteogenic induction, ALP staining was enhanced in the 25 and 50 μmol/L rutin groups relative to the 0 μmol/L group (Figure 2A). Quantitative ALP activity was significantly increased at both day 7 and day 14. At day 7, ALP activity was 180.0 ± 11.1, 240.0 ± 10.4, and 285.0 ± 11.8 U/g protein in the 0, 25, and 50 μmol/L groups, respectively. At day 14, the corresponding values were 120.0 ± 8.0, 155.0 ± 7.0, and 180.0 ± 8.0 U/g protein (Figure 2B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the 0 umol/L rutin group
+    time:
+      value: 14
+      unit: day
+  reported_stats:
+    stars: 4
+    group_mean: 180.0
+    group_sd: 8.0
+    control_mean: 120.0
+    control_sd: 8.0
+    unit: U/g protein
+  magnitude: 180.0 +/- 8.0 versus 120.0 +/- 8.0 U/g protein at day 14
+- claim_id: PMC13849352.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      value: 25
+      unit: umol/L
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: matrix mineralization measured as Alizarin Red S absorbance at 562 nm
+    unit: absorbance at 562 nm
+  direction: increase
+  context_id: ctx_osteo
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: After 21 days, ARS staining demonstrated increased matrix mineralization in both rutin-treated groups, with the greatest mineralized nodule formation observed at 50 μmol/L (Figure 2A). ARS absorbance at 562 nm increased from 0.327 ± 0.014 in the 0 μmol/L group to 0.452 ± 0.017 and 0.575 ± 0.022 in the 25 and 50 μmol/L groups, respectively (Figure 2B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the 0 umol/L rutin group
+    time:
+      value: 21
+      unit: day
+  reported_stats:
+    stars: 3
+    group_mean: 0.452
+    group_sd: 0.017
+    control_mean: 0.327
+    control_sd: 0.014
+    unit: absorbance at 562 nm
+  magnitude: 0.452 +/- 0.017 versus 0.327 +/- 0.014 absorbance units at day 21
+- claim_id: PMC13849352.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      value: 50
+      unit: umol/L
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: matrix mineralization measured as Alizarin Red S absorbance at 562 nm
+    unit: absorbance at 562 nm
+  direction: increase
+  context_id: ctx_osteo
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: After 21 days, ARS staining demonstrated increased matrix mineralization in both rutin-treated groups, with the greatest mineralized nodule formation observed at 50 μmol/L (Figure 2A). ARS absorbance at 562 nm increased from 0.327 ± 0.014 in the 0 μmol/L group to 0.452 ± 0.017 and 0.575 ± 0.022 in the 25 and 50 μmol/L groups, respectively (Figure 2B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the 0 umol/L rutin group
+    time:
+      value: 21
+      unit: day
+  reported_stats:
+    stars: 4
+    group_mean: 0.575
+    group_sd: 0.022
+    control_mean: 0.327
+    control_sd: 0.014
+    unit: absorbance at 562 nm
+  magnitude: 0.575 +/- 0.022 versus 0.327 +/- 0.014 absorbance units at day 21
+- claim_id: PMC13849352.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      label: 25 or 50 umol/L
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: osteocalcin concentration in the culture supernatant
+    measures:
+      kind: protein
+      label: OCN
+      id: ENSMUSG00000074483
+    unit: ng/mL
+  direction: increase
+  context_id: ctx_osteo
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: OCN secretion was likewise significantly increased in a concentration-dependent manner after 21 days of osteogenic induction (Figure 3A).
+  significance: significant
+  comparison:
+    type: multi_level
+    time:
+      value: 21
+      unit: day
+  reported_stats:
+    stars: 4
+  magnitude: concentration-dependent rise in secreted osteocalcin
+  notes: Figure 3A marks the 25 umol/L group with three asterisks and the 50 umol/L group with four; the paper gives no values in the text.
+- claim_id: PMC13849352.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      label: 25 or 50 umol/L
+  predicate: decreases
+  object:
+    kind: rna
+    label: CKIP-1
+    id: ENSMUSG00000015745
+  direction: decrease
+  context_id: ctx_growth
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: qRT-PCR showed that CKIP-1 mRNA expression decreased in the 25 and 50 μmol/L groups, whereas Runx2 mRNA expression increased, with the largest changes observed at 50 μmol/L (Figure 3B).
+  significance: significant
+  comparison:
+    type: multi_level
+  reported_stats:
+    stars: 4
+  magnitude: largest decrease at 50 umol/L
+  notes: Figure 3B marks CKIP-1 mRNA with three asterisks at 25 umol/L and four at 50 umol/L.
+- claim_id: PMC13849352.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      label: 25 or 50 umol/L
+  predicate: increases
+  object:
+    kind: rna
+    label: Runx2
+    id: ENSMUSG00000039153
+  direction: increase
+  context_id: ctx_growth
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: qRT-PCR showed that CKIP-1 mRNA expression decreased in the 25 and 50 μmol/L groups, whereas Runx2 mRNA expression increased, with the largest changes observed at 50 μmol/L (Figure 3B).
+  significance: significant
+  comparison:
+    type: multi_level
+  reported_stats:
+    stars: 4
+  magnitude: largest increase at 50 umol/L
+  notes: Figure 3B marks Runx2 mRNA with two asterisks at 25 umol/L and four at 50 umol/L.
+- claim_id: PMC13849352.c14
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      label: 25 or 50 umol/L
+  predicate: decreases
+  object:
+    kind: protein
+    label: CKIP-1
+    id: ENSMUSG00000015745
+  direction: decrease
+  context_id: ctx_growth
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4A,B
+    quote: At the protein level, rutin decreased CKIP-1 abundance and increased Smurf1, the phospho-Smad1/5 signal normalized to total Smad1, and Runx2 in a concentration-dependent manner (Figures 4A,B).
+  significance: significant
+  comparison:
+    type: multi_level
+  reported_stats:
+    stars: 4
+  magnitude: concentration-dependent change over 0, 25 and 50 umol/L
+  notes: Figure 4B marks this protein with 2 asterisks at 25 umol/L and 4 at 50 umol/L.
+- claim_id: PMC13849352.c15
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      label: 25 or 50 umol/L
+  predicate: increases
+  object:
+    kind: protein
+    label: Smurf1
+    id: ENSMUSG00000038780
+  direction: increase
+  context_id: ctx_growth
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4A,B
+    quote: At the protein level, rutin decreased CKIP-1 abundance and increased Smurf1, the phospho-Smad1/5 signal normalized to total Smad1, and Runx2 in a concentration-dependent manner (Figures 4A,B).
+  significance: significant
+  comparison:
+    type: multi_level
+  reported_stats:
+    stars: 4
+  magnitude: concentration-dependent change over 0, 25 and 50 umol/L
+  notes: Figure 4B marks this protein with 4 asterisks at 25 umol/L and 4 at 50 umol/L. The authors note that the simultaneous rise in Smurf1 and in Smad1/5 phosphorylation argues against total Smurf1 acting as a simple linear intermediate between CKIP-1 and Smad1/5.
+- claim_id: PMC13849352.c16
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      label: 25 or 50 umol/L
+  predicate: increases
+  object:
+    kind: protein
+    label: p-Smad1/5 normalised to total Smad1
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  direction: increase
+  context_id: ctx_growth
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4A,B
+    quote: At the protein level, rutin decreased CKIP-1 abundance and increased Smurf1, the phospho-Smad1/5 signal normalized to total Smad1, and Runx2 in a concentration-dependent manner (Figures 4A,B).
+  significance: significant
+  comparison:
+    type: multi_level
+  reported_stats:
+    stars: 4
+  magnitude: concentration-dependent change over 0, 25 and 50 umol/L
+  notes: Figure 4B marks this protein with 4 asterisks at 25 umol/L and 4 at 50 umol/L.
+- claim_id: PMC13849352.c17
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      label: 25 or 50 umol/L
+  predicate: increases
+  object:
+    kind: protein
+    label: Runx2
+    id: ENSMUSG00000039153
+  direction: increase
+  context_id: ctx_growth
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4A,B
+    quote: At the protein level, rutin decreased CKIP-1 abundance and increased Smurf1, the phospho-Smad1/5 signal normalized to total Smad1, and Runx2 in a concentration-dependent manner (Figures 4A,B).
+  significance: significant
+  comparison:
+    type: multi_level
+  reported_stats:
+    stars: 4
+  magnitude: concentration-dependent change over 0, 25 and 50 umol/L
+  notes: Figure 4B marks this protein with 2 asterisks at 25 umol/L and 4 at 50 umol/L.
+- claim_id: PMC13849352.c18
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      label: CKIP-1
+      id: ENSMUSG00000015745
+    detail: siRNA targeting Plekho1/CKIP-1, against a non-targeting control siRNA
+  predicate: increases
+  object:
+    kind: protein
+    label: Smurf1
+    id: ENSMUSG00000038780
+  direction: increase
+  context_id: ctx_kd
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 5C,D
+    quote: In the loss-of-function experiment, siRNA-mediated CKIP-1 knockdown significantly reduced CKIP-1 protein expression and significantly increased Smurf1, the p-Smad1/5/Smad1 ratio, and Runx2 relative to siNC (Figures 5C,D).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the siNC non-targeting control group
+  reported_stats:
+    stars: 4
+  magnitude: CKIP-1 knockdown alone, without rutin
+- claim_id: PMC13849352.c19
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      label: CKIP-1
+      id: ENSMUSG00000015745
+    detail: siRNA targeting Plekho1/CKIP-1, against a non-targeting control siRNA
+  predicate: increases
+  object:
+    kind: protein
+    label: p-Smad1/5 normalised to total Smad1
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  direction: increase
+  context_id: ctx_kd
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 5C,D
+    quote: In the loss-of-function experiment, siRNA-mediated CKIP-1 knockdown significantly reduced CKIP-1 protein expression and significantly increased Smurf1, the p-Smad1/5/Smad1 ratio, and Runx2 relative to siNC (Figures 5C,D).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the siNC non-targeting control group
+  reported_stats:
+    stars: 4
+  magnitude: CKIP-1 knockdown alone, without rutin
+- claim_id: PMC13849352.c20
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      label: CKIP-1
+      id: ENSMUSG00000015745
+    detail: siRNA targeting Plekho1/CKIP-1, against a non-targeting control siRNA
+  predicate: increases
+  object:
+    kind: protein
+    label: Runx2
+    id: ENSMUSG00000039153
+  direction: increase
+  context_id: ctx_kd
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 5C,D
+    quote: In the loss-of-function experiment, siRNA-mediated CKIP-1 knockdown significantly reduced CKIP-1 protein expression and significantly increased Smurf1, the p-Smad1/5/Smad1 ratio, and Runx2 relative to siNC (Figures 5C,D).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the siNC non-targeting control group
+  reported_stats:
+    stars: 4
+  magnitude: CKIP-1 knockdown alone, without rutin
+- claim_id: PMC13849352.c21
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: CKIP-1
+      id: ENSMUSG00000015745
+    detail: pcDNA3.1-CKIP-1 expression plasmid, against the empty pcDNA3.1 vector
+  predicate: decreases
+  object:
+    kind: protein
+    label: Smurf1
+    id: ENSMUSG00000038780
+  direction: decrease
+  context_id: ctx_oe
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 5A,B
+    quote: Relative to Vector + Rutin, CKIP-1 overexpression significantly restored CKIP-1 protein abundance and significantly attenuated Smurf1, the p-Smad1/5/Smad1 ratio, and Runx2 (Figures 5A,B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the Vector + rutin (50 umol/L) group
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: rutin
+        id: CHEBI:28527
+      dose:
+        value: 50
+        unit: umol/L
+  reported_stats:
+    stars: 4
+  magnitude: restoring CKIP-1 attenuated the rutin-associated change
+- claim_id: PMC13849352.c22
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: CKIP-1
+      id: ENSMUSG00000015745
+    detail: pcDNA3.1-CKIP-1 expression plasmid, against the empty pcDNA3.1 vector
+  predicate: decreases
+  object:
+    kind: protein
+    label: p-Smad1/5 normalised to total Smad1
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  direction: decrease
+  context_id: ctx_oe
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 5A,B
+    quote: Relative to Vector + Rutin, CKIP-1 overexpression significantly restored CKIP-1 protein abundance and significantly attenuated Smurf1, the p-Smad1/5/Smad1 ratio, and Runx2 (Figures 5A,B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the Vector + rutin (50 umol/L) group
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: rutin
+        id: CHEBI:28527
+      dose:
+        value: 50
+        unit: umol/L
+  reported_stats:
+    stars: 4
+  magnitude: restoring CKIP-1 attenuated the rutin-associated change
+- claim_id: PMC13849352.c23
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: CKIP-1
+      id: ENSMUSG00000015745
+    detail: pcDNA3.1-CKIP-1 expression plasmid, against the empty pcDNA3.1 vector
+  predicate: decreases
+  object:
+    kind: protein
+    label: Runx2
+    id: ENSMUSG00000039153
+  direction: decrease
+  context_id: ctx_oe
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 5A,B
+    quote: Relative to Vector + Rutin, CKIP-1 overexpression significantly restored CKIP-1 protein abundance and significantly attenuated Smurf1, the p-Smad1/5/Smad1 ratio, and Runx2 (Figures 5A,B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the Vector + rutin (50 umol/L) group
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: rutin
+        id: CHEBI:28527
+      dose:
+        value: 50
+        unit: umol/L
+  reported_stats:
+    stars: 4
+  magnitude: restoring CKIP-1 attenuated the rutin-associated change
+- claim_id: PMC13849352.c24
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      label: CKIP-1
+      id: ENSMUSG00000015745
+    detail: siRNA targeting Plekho1/CKIP-1, against a non-targeting control siRNA
+  predicate: increases
+  object:
+    kind: pathway_or_process
+    label: Smad1/5-related osteogenic signaling
+  direction: increase
+  context_id: ctx_kd
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: null
+    quote: These findings demonstrate that CKIP-1 depletion is sufficient to enhance Smad1/5-related osteogenic signaling.
+  significance: not_tested
+  notes: 'The authors'' reading of the knockdown experiment: lowering CKIP-1 on its own is enough to push this signalling direction.'
+  supported_by_claims:
+  - PMC13849352.c18
+  - PMC13849352.c19
+  - PMC13849352.c20
+- claim_id: PMC13849352.c25
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: rutin
+      id: CHEBI:28527
+    dose:
+      label: 25 or 50 umol/L
+  predicate: increases
+  object:
+    kind: pathway_or_process
+    label: osteogenic differentiation and matrix mineralization
+  direction: increase
+  context_id: ctx_osteo
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  - e04
+  - e05
+  rests_on: text
+  locator:
+    section: Discussion
+    figure_or_table: null
+    quote: The present study demonstrates that rutin promotes osteogenic differentiation and matrix mineralization in MC3T3-E1 cells and provides functional evidence that CKIP-1 contributes to the associated enhancement of Smad1/5-related osteogenic signaling.
+  significance: not_tested
+  notes: The authors' overall reading of the paper, with CKIP-1 described as a contributor to the signalling response rather than a direct molecular target.
+  supported_by_claims:
+  - PMC13849352.c05
+  - PMC13849352.c09
+  - PMC13849352.c11
+  - PMC13849352.c16
+  - PMC13849352.c22
+- claim_id: PMC13849352.c26
+  subject:
+    kind: chemical
+    label: rutin
+    id: CHEBI:28527
+  predicate: modifies
+  object:
+    kind: gene
+    label: CKIP-1
+    id: ENSMUSG00000015745
+  direction: not_stated
+  context_id: ctx_growth
+  claim_type: open_question
+  asserted_strength: descriptive
+  author_certainty: speculated
+  backed_by:
+  - e02
+  rests_on: text
+  locator:
+    section: Discussion
+    figure_or_table: null
+    quote: The modest but significant increase in CKIP-1 observed at 0.1 μmol/L, followed by clear suppression at 50–100 μmol/L, indicates a non-monotonic, biphasic concentration response, the biological basis of which remains to be clarified.
+  notes: The authors state that the biological basis of the biphasic CKIP-1 concentration response, up at the lowest effective concentration and down at the highest ones, is still to be worked out.
