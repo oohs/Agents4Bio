@@ -1,0 +1,17 @@
+schema_version: '0.4'
+registry_version: 2026.12.ensembl-verified-v0.2
+paper_id: PMC9021023
+kind: research
+pmcid: PMC9021023
+pmid: '35418684'
+doi: 10.1038/s41586-022-04618-z
+title: Somatic mutation rates scale with lifespan across mammals
+year: 2022
+journal: Nature
+access_status: open_access_reuse
+retracted: false
+provenance:
+  contributor: oohs
+  agent: ChatGPT
+  model: GPT-6 Astra Pro
+license: CC-BY-4.0
