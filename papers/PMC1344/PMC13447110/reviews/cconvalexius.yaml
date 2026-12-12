@@ -1,0 +1,64 @@
+# Replace each TODO with agrees, different_form, conflicts or cannot_check.
+# agrees, different_form, conflicts: add quote and where. conflicts, cannot_check: add note.
+# different_form may add overclaim: true, with a note.
+# open_question: verify the paper itself poses the question as open (author-stated, not inferred).
+# data_supports (claims with a table): yes, no or unclear; no and unclear need a note.
+schema_version: review-0.1
+paper_id: PMC13447110
+claims_sha256: 250e16393d242fccbad59c09049c3e274f40f717a8dcfd58cf8dc599806d1f38
+claims_content_sha256: b62463f866217d12b3906b244053fcd3cc6f9e6021d6702e20d9a8e277e5f084
+provenance:
+  reviewer: cconvalexius
+  reviewer_id: 161522450
+  model: claude-opus-5
+  reviewed_at: '2026-12-12'
+verdicts:
+- claim_id: PMC13447110.c09
+  verdict: agrees
+  quote: CRISPRa targeted to the Cln3 promoter produced an approximately threefold increase in Cln3 expression in stimulated MNK-3 cells and an ~2.1-fold increase in the baseline condition (Fig. 6b, left).
+  where: Results, CLN3 contributes to ILC3 inflammatory capacity (Figure 6b)
+  note: 'The paper splits this measurement by stimulation state: the approximately threefold rise is in stimulated MNK-3 cells and the ~2.1-fold rise is the baseline condition. The entry gives both numbers as separate claims (c08 and c09) but both carry context ctx_mnk3, so which claim is the stimulated one cannot be told from the entry itself.'
+- claim_id: PMC13447110.c11
+  verdict: agrees
+  quote: These genes were enriched for pathways involved in lymphocyte differentiation, activation and proliferation and included Il23r, Cd74 and Fas (upregulated) and inflammatory serine protease genes Gzmb and Gzmc (downregulated) (Fig. 6d and Extended Data Fig. 8b).
+  where: Results, CLN3 contributes to ILC3 inflammatory capacity (Figure 6d)
+- claim_id: PMC13447110.c13
+  verdict: agrees
+  quote: The observed changes included upregulation of Nos2, which encodes a protein previously implicated in limitation of ILC3-driven intestinal inflammation63.
+  where: Results, CLN3 contributes to ILC3 inflammatory capacity (Extended Data Figure 8c,d)
+- claim_id: PMC13447110.c18
+  verdict: agrees
+  quote: CLN3 overexpression, as confirmed by reverse transcription quantitative PCR (RT–qPCR) and immunoblotting (Extended Data Fig. 8e,f), significantly reduced secretion of IL-17, IL-22, and GM-CSF by stimulated MNK-3 cells, with basal IL-22 and GM-CSF secretion also reduced in the absence of stimulation (Fig. 6f and Extended Data Fig. 8g).
+  where: Results, CLN3 contributes to ILC3 inflammatory capacity (Figure 6f)
+  note: 'The direction matches: the paper reports GM-CSF secretion falling on Cln3 overexpression. The paper calls the reduction significant for stimulated cells and says basal GM-CSF was also reduced, while this claim records significance as not_reported. Claims c16 and c18 state the same subject, object and context and differ only in significance, so which condition each one stands for cannot be told from the entry.'
+- claim_id: PMC13447110.c16
+  verdict: agrees
+  quote: CLN3 overexpression, as confirmed by reverse transcription quantitative PCR (RT–qPCR) and immunoblotting (Extended Data Fig. 8e,f), significantly reduced secretion of IL-17, IL-22, and GM-CSF by stimulated MNK-3 cells, with basal IL-22 and GM-CSF secretion also reduced in the absence of stimulation (Fig. 6f and Extended Data Fig. 8g).
+  where: Results, CLN3 contributes to ILC3 inflammatory capacity (Figure 6f)
+- claim_id: PMC13447110.c06
+  verdict: agrees
+  quote: We found that Cln3 expression was downregulated upon MNK-3 cell stimulation with IL-23 and IL-1β, cytokines that are essential for ILC3 effector function62,63 (Fig. 6b, left).
+  where: Results, CLN3 contributes to ILC3 inflammatory capacity (Figure 6b)
+- claim_id: PMC13447110.c21
+  verdict: conflicts
+  quote: CLN3 overexpression, as confirmed by reverse transcription quantitative PCR (RT–qPCR) and immunoblotting (Extended Data Fig. 8e,f), significantly reduced secretion of IL-17, IL-22, and GM-CSF by stimulated MNK-3 cells, with basal IL-22 and GM-CSF secretion also reduced in the absence of stimulation (Fig. 6f and Extended Data Fig. 8g).
+  where: Results, CLN3 contributes to ILC3 inflammatory capacity (Figure 6f)
+  note: 'The paper reports that CLN3 overexpression significantly reduced IL-22 secretion, so direction increase is the opposite of the reported result. The claim also contradicts itself: predicate decreases with direction increase. The sibling GM-CSF claims c16 and c18 record the same experiment in the correct direction.'
+- claim_id: PMC13447110.c02
+  verdict: agrees
+  quote: Similar to the findings for CHiCAGO-defined PIRs, we observed positive associations between numbers of ABCC-linked enhancers per gene and gene expression (Fig. 2b).
+  where: Results, Combining ABCC and CHiCAGO to link distal elements with target genes (Figure 2b)
+  note: 'The statistic is grounded: the Figure 2b legend gives the fit as a generalized additive model with smooth term estimate e.d.f. = 2.485 and P < 2 x 10-16, which is the p value the claim records. Note that the Results sentence calls the x axis the number of ABCC-linked enhancers per gene while the panel and its legend call it the ABC numerator score summed across all predicted enhancers per gene; the claim follows the Results sentence.'
+- claim_id: PMC13447110.c08
+  verdict: agrees
+  quote: CRISPRa targeted to the Cln3 promoter produced an approximately threefold increase in Cln3 expression in stimulated MNK-3 cells and an ~2.1-fold increase in the baseline condition (Fig. 6b, left).
+  where: Results, CLN3 contributes to ILC3 inflammatory capacity (Figure 6b)
+  note: 'The paper splits this measurement by stimulation state: the approximately threefold rise is in stimulated MNK-3 cells and the ~2.1-fold rise is the baseline condition. The entry gives both numbers as separate claims (c08 and c09) but both carry context ctx_mnk3, so which claim is the stimulated one cannot be told from the entry itself.'
+- claim_id: PMC13447110.c07
+  verdict: agrees
+  quote: Notably, adjacent gene Apobr was similarly downregulated under IL-23/IL-1β stimulation (Fig. 6b, right), in line with evidence of coordinated regulation of these genes in humans based on expression quantitative trait loci65–68.
+  where: Results, CLN3 contributes to ILC3 inflammatory capacity (Figure 6b)
+- claim_id: PMC13447110.c12
+  verdict: agrees
+  quote: These genes were enriched for pathways involved in lymphocyte differentiation, activation and proliferation and included Il23r, Cd74 and Fas (upregulated) and inflammatory serine protease genes Gzmb and Gzmc (downregulated) (Fig. 6d and Extended Data Fig. 8b).
+  where: Results, CLN3 contributes to ILC3 inflammatory capacity (Figure 6d)
