@@ -1,0 +1,63 @@
+# Replace each TODO with agrees, different_form, conflicts or cannot_check.
+# agrees, different_form, conflicts: add quote and where. conflicts, cannot_check: add note.
+# different_form may add overclaim: true, with a note.
+# open_question: verify the paper itself poses the question as open (author-stated, not inferred).
+# data_supports (claims with a table): yes, no or unclear; no and unclear need a note.
+schema_version: review-0.1
+paper_id: PMC13482479
+claims_sha256: 45991fbef47135e48d1749f4b6a20b406bd07b20290bd90c8a0fb566c3f0dc69
+claims_content_sha256: dd61c36968aefccf36af1579a71a40cd58b7286812d18baa362349c5be7ee9f6
+provenance:
+  reviewer: cconvalexius
+  reviewer_id: 161522450
+  model: claude-opus-5
+  reviewed_at: '2026-12-12'
+verdicts:
+- claim_id: PMC13482479.c14
+  verdict: agrees
+  quote: Under nutrient-rich conditions (+N), Rrp8-PA is well expressed in WT cells and decreases when cells are starved for nitrogen (-N; Figure 1H, 1I).
+  where: Description (Figure 1H, 1I)
+  note: The article XML names no figure image, so `a4b fetch-figures` could not retrieve Figure 1 and the asterisk count read from the panel could not be checked independently; the finding itself is stated in the text.
+- claim_id: PMC13482479.c05
+  verdict: agrees
+  quote: Following 7 days of nitrogen starvation, rrp8 Δ cells showed reduced survival compared to WT, suggesting that Rrp8 may play an important role in mediating cell survival under nutrient-stress conditions ( Figure 1D ).
+  where: Description (Figure 1D)
+- claim_id: PMC13482479.c20
+  verdict: conflicts
+  quote: Western blot analysis revealed a noticeable decrease in Rrp8-PA protein levels during nitrogen starvation compared to nutrient-rich conditions, suggesting that Rrp8 is downregulated during nutrient stress (~50% by 3 h; Figure 1F, 1G).
+  where: Description (Figure 1F, 1G)
+  note: 'The paper reports Rrp8-PA protein falling during nitrogen starvation relative to the nutrient-rich zero-hour control, so direction increase is the opposite of the reported result. The claim also contradicts itself: predicate decreases with direction increase. Claim c09 and claim c11 record the same time course in the correct direction.'
+- claim_id: PMC13482479.c06
+  verdict: agrees
+  quote: Following nitrogen starvation, RRP8 expression markedly declined by 1 hour of starvation (>90%; Figure 1E ).
+  where: Description (Figure 1E)
+- claim_id: PMC13482479.c09
+  verdict: agrees
+  quote: Western blot analysis revealed a noticeable decrease in Rrp8-PA protein levels during nitrogen starvation compared to nutrient-rich conditions, suggesting that Rrp8 is downregulated during nutrient stress (~50% by 3 h; Figure 1F, 1G).
+  where: Description (Figure 1F, 1G)
+  note: The text states the decrease for the starvation time course as a whole and gives a number only for 3 h; the 1 h point and its asterisk count are in the panel, and the article XML names no figure image, so they could not be checked independently.
+- claim_id: PMC13482479.c16
+  verdict: cannot_check
+  note: The claim compares starved WT with the same WT under nutrient-rich conditions in the Pho8Delta60 assay. The Figure 1A legend describes only cells grown in YPD and then starved for 4 h, normalised to starved WT at 100%, and the Description reports only the starved WT, atg13 and rrp8 comparison; the nutrient-rich WT reading appears nowhere in the text. The sentence about basal phosphatase activity under nutrient-rich conditions cites Delorme-Axford et al., 2018 and is not a result of this paper. The comparison could therefore only be checked in the panel, and the article XML names no figure image, so `a4b fetch-figures` returned none.
+- claim_id: PMC13482479.c17
+  verdict: agrees
+  quote: Taken together, these data support the idea that Rrp8 is a positive regulator of autophagy flux when cells are starved for nitrogen ( Figure 1A –D).
+  where: Description (Figure 1A-D)
+- claim_id: PMC13482479.c11
+  verdict: agrees
+  quote: Western blot analysis revealed a noticeable decrease in Rrp8-PA protein levels during nitrogen starvation compared to nutrient-rich conditions, suggesting that Rrp8 is downregulated during nutrient stress (~50% by 3 h; Figure 1F, 1G).
+  where: Description (Figure 1F, 1G)
+- claim_id: PMC13482479.c19
+  verdict: agrees
+  quote: Although we observed that RRP8 /Rrp8 levels decline during nitrogen starvation, we do not currently know the mechanism(s) underlying our observations and/or what role the enzymatic activity of Rrp8 may have in this process.
+  where: Description, closing paragraph
+  note: 'The authors pose this as open in their own words: they state that they do not know the mechanisms or what role the enzymatic activity of Rrp8 plays, which is the question the claim records.'
+- claim_id: PMC13482479.c07
+  verdict: agrees
+  quote: Following nitrogen starvation, RRP8 expression markedly declined by 1 hour of starvation (>90%; Figure 1E ).
+  where: Description (Figure 1E)
+  note: The paper states that two independent primer pairs, 1-RRP8 and 2-RRP8, were used for this measurement, so the claim's separate record for the second pair matches the paper.
+- claim_id: PMC13482479.c04
+  verdict: agrees
+  quote: Consistent with our Pho8Δ60 assay results ( Figure 1A ), we observed a significant decrease of free GFP release in the rrp8 Δ cells compared to the WT at 1 and 2 h of nitrogen starvation ( Figure 1B, C).
+  where: Description (Figure 1B, C)
