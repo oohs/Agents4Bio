@@ -1,0 +1,17 @@
+schema_version: '0.4'
+registry_version: 2026.12.ensembl-verified-v0.2
+paper_id: PMC9596331
+kind: research
+pmcid: PMC9596331
+pmid: '36311389'
+doi: 10.1002/ece3.9364
+title: Two aspects of longevity are associated with rates of loss of telomeres in birds
+year: 2022
+journal: Ecology and Evolution
+access_status: open_access_reuse
+retracted: false
+provenance:
+  contributor: oohs
+  agent: ChatGPT
+  model: GPT-6 Astra Pro
+license: CC-BY-4.0

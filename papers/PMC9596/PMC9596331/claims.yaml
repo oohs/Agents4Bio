@@ -1,0 +1,839 @@
+schema_version: '0.4'
+paper_id: PMC9596331
+claims:
+- claim_id: PMC9596331.c01
+  subject:
+    kind: measured_outcome
+    label: body mass, mean adult female
+    unit: log-transformed body-mass scale; base not stated
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: maximum lifespan in nature
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: log-transformed lifespan scale; base not stated
+  direction: increase
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  backed_by:
+  - e01
+  comparison:
+    type: continuous
+  rests_on: text
+  locator:
+    section: Results
+    quote: The positive association of maximum lifespan and body mass was strong and significant (r =
+      0.768, t = 6.4, df = 28, p < .0001).
+  reported_stats:
+    test: Pearson correlation; ordinary regression of log maximum lifespan on log female mass
+    pearson_r: 0.768
+    t: 6.4
+    df: 28
+    p_value:
+      value: 0.0001
+      relation: below
+    regression_r_squared: 0.59
+    regression_f: 40.4
+    regression_df_as_printed: '1.28'
+    species_n: 30
+  notes: Correlation and regression describe the same species-level relationship and are combined. Both
+    variables are log-transformed, with base unstated. The preceding Results sentence gives R²=.59, F=40.4
+    and df literally printed as 1.28; that punctuation is retained without assuming a repaired numerator/denominator.
+    Maximum lifespan is not average sampled age. No phylogenetic adjustment is applied to this row.
+- claim_id: PMC9596331.c02
+  subject:
+    kind: measured_outcome
+    label: maximum lifespan in nature
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: log-transformed lifespan scale; base not stated
+  predicate: associated_with
+  object:
+    kind: other
+    label: phylogenetic covariance pattern
+    description: BirdTree-derived phylogenetic matrix used in MCMCglmm; rho estimates the proportion of
+      trait variance statistically accounted for by this matrix.
+  direction: not_stated
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e02
+  comparison:
+    type: continuous
+  rests_on: text
+  locator:
+    section: Results
+    quote: Maximum lifespan had a strong associations with the phylogenetic pattern (ρ = 0.805, [credible
+      intervals] CI0.95 = 0.284–0.907, N = 30).
+  reported_stats:
+    method: MCMCglmm phylogenetic variance proportion
+    rho: 0.805
+    ci:
+      low: 0.284
+      high: 0.907
+      level: 95
+    interval_type: Bayesian credible interval
+    species_n: 30
+  notes: Authors describe the phylogenetic pattern as strong. Rho is a variance-proportion parameter,
+    not a Pearson correlation. No P value or formal zero-signal comparison is reported. The credible interval
+    and qualitative magnitude do not establish a tested absence, equivalence or causal evolutionary constraint.
+    The biological units are species summaries.
+- claim_id: PMC9596331.c03
+  subject:
+    kind: measured_outcome
+    label: body mass, mean adult female
+    unit: log-transformed body-mass scale; base not stated
+  predicate: associated_with
+  object:
+    kind: other
+    label: phylogenetic covariance pattern
+    description: BirdTree-derived phylogenetic matrix used in MCMCglmm; rho estimates the proportion of
+      trait variance statistically accounted for by this matrix.
+  direction: not_stated
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e02
+  comparison:
+    type: continuous
+  rests_on: text
+  locator:
+    section: Results
+    quote: Body mass (and thus mass‐predicted lifespan) also had a strong association with phylogeny (ρ
+      = 0.907, CI0.95 = 0.414–0.994, N = 30).
+  reported_stats:
+    method: MCMCglmm phylogenetic variance proportion
+    rho: 0.907
+    ci:
+      low: 0.414
+      high: 0.994
+      level: 95
+    interval_type: Bayesian credible interval
+    species_n: 30
+  notes: Authors describe the phylogenetic pattern as strong; the authors also attribute this pattern
+    to mass-predicted lifespan. Rho is a variance-proportion parameter, not a Pearson correlation. No
+    P value or formal zero-signal comparison is reported. The credible interval and qualitative magnitude
+    do not establish a tested absence, equivalence or causal evolutionary constraint. The biological units
+    are species summaries.
+- claim_id: PMC9596331.c04
+  subject:
+    kind: measured_outcome
+    label: mass-independent maximum lifespan
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: residual on log-lifespan scale, log base not stated
+  predicate: associated_with
+  object:
+    kind: other
+    label: phylogenetic covariance pattern
+    description: BirdTree-derived phylogenetic matrix used in MCMCglmm; rho estimates the proportion of
+      trait variance statistically accounted for by this matrix.
+  direction: not_stated
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e02
+  comparison:
+    type: continuous
+  rests_on: text
+  locator:
+    section: Results
+    quote: Mass‐independent lifespan had at best a small association with phylogeny (ρ = 0.073, CI0.95
+      = 0.011–0.495, N = 30).
+  reported_stats:
+    method: MCMCglmm phylogenetic variance proportion
+    rho: 0.073
+    ci:
+      low: 0.011
+      high: 0.495
+      level: 95
+    interval_type: Bayesian credible interval
+    species_n: 30
+  notes: Authors describe the phylogenetic pattern as at best small. Rho is a variance-proportion parameter,
+    not a Pearson correlation. No P value or formal zero-signal comparison is reported. The credible interval
+    and qualitative magnitude do not establish a tested absence, equivalence or causal evolutionary constraint.
+    The biological units are species summaries.
+- claim_id: PMC9596331.c05
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere length
+    unit: kb
+  predicate: associated_with
+  object:
+    kind: other
+    label: phylogenetic covariance pattern
+    description: BirdTree-derived phylogenetic matrix used in MCMCglmm; rho estimates the proportion of
+      trait variance statistically accounted for by this matrix.
+  direction: not_stated
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e02
+  comparison:
+    type: continuous
+  rests_on: text
+  locator:
+    section: Results
+    quote: Adult telomere length and TROC had trivial to small associations with the phylogeny (respectively;
+      ρ = 0.073 and 0.062, CI0.95 = 0.017–0.497 and 0.018–0.568, N = 30).
+  reported_stats:
+    method: MCMCglmm phylogenetic variance proportion
+    rho: 0.073
+    ci:
+      low: 0.017
+      high: 0.497
+      level: 95
+    interval_type: Bayesian credible interval
+    species_n: 30
+  notes: Authors describe the phylogenetic pattern as trivial to small. Rho is a variance-proportion parameter,
+    not a Pearson correlation. No P value or formal zero-signal comparison is reported. The credible interval
+    and qualitative magnitude do not establish a tested absence, equivalence or causal evolutionary constraint.
+    The biological units are species summaries.
+- claim_id: PMC9596331.c06
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere rate of change, TROC
+    unit: kb/year as stated in Methods; signed telomere-length-versus-age slope
+  predicate: associated_with
+  object:
+    kind: other
+    label: phylogenetic covariance pattern
+    description: BirdTree-derived phylogenetic matrix used in MCMCglmm; rho estimates the proportion of
+      trait variance statistically accounted for by this matrix.
+  direction: not_stated
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e02
+  comparison:
+    type: continuous
+  rests_on: text
+  locator:
+    section: Results
+    quote: Adult telomere length and TROC had trivial to small associations with the phylogeny (respectively;
+      ρ = 0.073 and 0.062, CI0.95 = 0.017–0.497 and 0.018–0.568, N = 30).
+  reported_stats:
+    method: MCMCglmm phylogenetic variance proportion
+    rho: 0.062
+    ci:
+      low: 0.018
+      high: 0.568
+      level: 95
+    interval_type: Bayesian credible interval
+    species_n: 30
+  notes: Authors describe the phylogenetic pattern as trivial to small. Rho is a variance-proportion parameter,
+    not a Pearson correlation. No P value or formal zero-signal comparison is reported. The credible interval
+    and qualitative magnitude do not establish a tested absence, equivalence or causal evolutionary constraint.
+    The biological units are species summaries.
+- claim_id: PMC9596331.c07
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere length
+    unit: kb
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: three lifespan summaries
+    description: Maximum lifespan in nature (log-transformed), mass-predicted lifespan (fitted log-lifespan),
+      and mass-independent lifespan (log-lifespan residual). Each is correlated separately with adult
+      telomere length; this is the authors' collective null statement, not a pooled composite score.
+  direction: 'null'
+  context_id: ctx_birds
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: not_significant
+  backed_by:
+  - e01
+  comparison:
+    type: continuous
+  rests_on: both
+  locator:
+    section: Results
+    quote: Adult telomere length was not significantly correlated with maximum lifespan, mass‐predicted
+      lifespan, or mass‐independent lifespan (Figure 2a).
+    figure_or_table: Figure 2a
+  notes: The Results explicitly group these three unadjusted nonsignificant correlations. No exact raw
+    coefficient or P value is printed in that sentence; Figure 2a shows raw point estimates and 95% confidence
+    boxes. No values were digitized from the boxes, and lack of significance is not evidence of equivalence.
+    Adjusted analyses are separate claims.
+- claim_id: PMC9596331.c08
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere length
+    unit: kb
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: maximum lifespan in nature
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: log-transformed lifespan scale; base not stated
+  direction: 'null'
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: not_significant
+  backed_by:
+  - e03
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: Statistical adjustment using the BirdTree-derived phylogenetic matrix in the MCMCglmm
+        analysis.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Once the phylogenetic pattern was taken into account statistically, adult telomere length exhibited
+      trivial to moderate correlations with different estimates of lifespan (adjusted maximum lifespan,
+      r = 0.004, CI0.95 = −0.356 – 0.394; adjusted mass‐predicted lifespan, r = −0.132, CI0.95 = −0.499
+      – 0.271; adjusted mass‐independent lifespan, r = 0.108, CI0.95 = −0.232 – 0.768; all df = 27, p
+      > .20).
+    figure_or_table: Figure 2a triangles
+  reported_stats:
+    test: MCMCglmm phylogeny-adjusted correlation
+    adjusted_r: 0.004
+    ci:
+      low: -0.356
+      high: 0.394
+      level: 95
+    interval_type: reported MCMC interval, kept separate from raw Pearson confidence boxes
+    df: 27
+    p_value:
+      value: 0.2
+      relation: above
+  notes: No directional trend is asserted for this individual adjusted telomere-length relationship; the
+    printed coefficient is retained with the reported nonsignificant test. Figure 2a triangles show adjusted
+    point values, while its boxes belong to unadjusted correlations. Mass-derived longevity components
+    remain fitted values or residuals on the log-lifespan scale, not years. No causal effect or equivalence
+    is inferred.
+- claim_id: PMC9596331.c09
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere length
+    unit: kb
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: mass-predicted maximum lifespan
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: fitted log-lifespan value, log base not stated
+  direction: 'null'
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: not_significant
+  backed_by:
+  - e03
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: Statistical adjustment using the BirdTree-derived phylogenetic matrix in the MCMCglmm
+        analysis.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Once the phylogenetic pattern was taken into account statistically, adult telomere length exhibited
+      trivial to moderate correlations with different estimates of lifespan (adjusted maximum lifespan,
+      r = 0.004, CI0.95 = −0.356 – 0.394; adjusted mass‐predicted lifespan, r = −0.132, CI0.95 = −0.499
+      – 0.271; adjusted mass‐independent lifespan, r = 0.108, CI0.95 = −0.232 – 0.768; all df = 27, p
+      > .20).
+    figure_or_table: Figure 2a triangles
+  reported_stats:
+    test: MCMCglmm phylogeny-adjusted correlation
+    adjusted_r: -0.132
+    ci:
+      low: -0.499
+      high: 0.271
+      level: 95
+    interval_type: reported MCMC interval, kept separate from raw Pearson confidence boxes
+    df: 27
+    p_value:
+      value: 0.2
+      relation: above
+  notes: No directional trend is asserted for this individual adjusted telomere-length relationship; the
+    printed coefficient is retained with the reported nonsignificant test. Figure 2a triangles show adjusted
+    point values, while its boxes belong to unadjusted correlations. Mass-derived longevity components
+    remain fitted values or residuals on the log-lifespan scale, not years. No causal effect or equivalence
+    is inferred.
+- claim_id: PMC9596331.c10
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere length
+    unit: kb
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: mass-independent maximum lifespan
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: residual on log-lifespan scale, log base not stated
+  direction: 'null'
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: not_significant
+  backed_by:
+  - e03
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: Statistical adjustment using the BirdTree-derived phylogenetic matrix in the MCMCglmm
+        analysis.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Once the phylogenetic pattern was taken into account statistically, adult telomere length exhibited
+      trivial to moderate correlations with different estimates of lifespan (adjusted maximum lifespan,
+      r = 0.004, CI0.95 = −0.356 – 0.394; adjusted mass‐predicted lifespan, r = −0.132, CI0.95 = −0.499
+      – 0.271; adjusted mass‐independent lifespan, r = 0.108, CI0.95 = −0.232 – 0.768; all df = 27, p
+      > .20).
+    figure_or_table: Figure 2a triangles
+  reported_stats:
+    test: MCMCglmm phylogeny-adjusted correlation
+    adjusted_r: 0.108
+    ci:
+      low: -0.232
+      high: 0.768
+      level: 95
+    interval_type: reported MCMC interval, kept separate from raw Pearson confidence boxes
+    df: 27
+    p_value:
+      value: 0.2
+      relation: above
+  notes: No directional trend is asserted for this individual adjusted telomere-length relationship; the
+    printed coefficient is retained with the reported nonsignificant test. Figure 2a triangles show adjusted
+    point values, while its boxes belong to unadjusted correlations. Mass-derived longevity components
+    remain fitted values or residuals on the log-lifespan scale, not years. No causal effect or equivalence
+    is inferred.
+- claim_id: PMC9596331.c11
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere length
+    unit: kb
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: body mass, mean adult female
+    unit: log-transformed body-mass scale; base not stated
+  direction: decrease
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: not_significant
+  backed_by:
+  - e01
+  comparison:
+    type: continuous
+  rests_on: text
+  locator:
+    section: Results
+    quote: It is noteworthy that the adults of large species tended to have shorter telomeres, but at
+      a moderate correlation at best (unadjusted for phylogeny, r = −0.249, t = 1.4, N = 30, p = .18).
+  reported_stats:
+    test: unadjusted Pearson correlation
+    pearson_r: -0.249
+    t: 1.4
+    species_n: 30
+    p_value: 0.18
+  notes: The negative direction follows the authors' explicit tendency for larger species to have shorter
+    adult telomeres, despite P=.18. The positive printed t=1.4 is retained without sign repair. This is
+    the direct body-mass relationship, distinct from the named mass-predicted lifespan component. Body
+    mass is mean adult female mass and log-transformed; telomere-source sex is not established.
+- claim_id: PMC9596331.c12
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere rate of change, TROC
+    unit: kb/year as stated in Methods; signed telomere-length-versus-age slope
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: maximum lifespan in nature
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: log-transformed lifespan scale; base not stated
+  direction: increase
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  backed_by:
+  - e01
+  comparison:
+    type: continuous
+  rests_on: both
+  locator:
+    section: Results
+    quote: TROC was significantly positively correlated with lifespan (r = 0.497, t = 3.0, df = 28, p
+      < .01), and this pattern was similar but not significant when the phylogenetic pattern was taken
+      into account (adjusted r = 0.366, CI0.95 = −0.057 – 0.637, df = 27, p = .12) (Figure 2b).
+    figure_or_table: Figure 2b raw correlation boxes
+  reported_stats:
+    test: unadjusted Pearson correlation
+    pearson_r: 0.497
+    df: 28
+    p_value:
+      value: 0.01
+      relation: below
+    t: 3.0
+  notes: 'TROC is the signed adult telomere-length-versus-age slope, excluding ages 0–1; it is not an
+    absolute positive loss rate. Thus higher TROC generally means less negative shortening, and its sign
+    is not reversed. The source states kb/year; Appendix aTROC supplies no unit legend, so its values
+    were not rescaled. Species-level association does not establish that telomere maintenance causes longer
+    life. '
+- claim_id: PMC9596331.c13
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere rate of change, TROC
+    unit: kb/year as stated in Methods; signed telomere-length-versus-age slope
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: maximum lifespan in nature
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: log-transformed lifespan scale; base not stated
+  direction: increase
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: not_significant
+  backed_by:
+  - e03
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: Statistical adjustment using the BirdTree-derived phylogenetic matrix in the MCMCglmm
+        analysis.
+  rests_on: both
+  locator:
+    section: Results
+    quote: TROC was significantly positively correlated with lifespan (r = 0.497, t = 3.0, df = 28, p
+      < .01), and this pattern was similar but not significant when the phylogenetic pattern was taken
+      into account (adjusted r = 0.366, CI0.95 = −0.057 – 0.637, df = 27, p = .12) (Figure 2b).
+    figure_or_table: Figure 2b triangles
+  reported_stats:
+    test: MCMCglmm phylogeny-adjusted correlation
+    adjusted_r: 0.366
+    df: 27
+    p_value: 0.12
+    ci:
+      low: -0.057
+      high: 0.637
+      level: 95
+    interval_type: reported MCMC interval, distinct from raw Pearson confidence boxes
+  notes: 'TROC is the signed adult telomere-length-versus-age slope, excluding ages 0–1; it is not an
+    absolute positive loss rate. Thus higher TROC generally means less negative shortening, and its sign
+    is not reversed. The source states kb/year; Appendix aTROC supplies no unit legend, so its values
+    were not rescaled. Species-level association does not establish that telomere maintenance causes longer
+    life. The stated sign is retained because the authors explicitly describe the positive pattern or
+    its change to a slight negative association; nonsignificance is retained separately. '
+- claim_id: PMC9596331.c14
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere rate of change, TROC
+    unit: kb/year as stated in Methods; signed telomere-length-versus-age slope
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: mass-predicted maximum lifespan
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: fitted log-lifespan value, log base not stated
+  direction: increase
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: not_significant
+  backed_by:
+  - e01
+  comparison:
+    type: continuous
+  rests_on: both
+  locator:
+    section: Results
+    quote: TROC exhibited a small to medium positive association with mass‐predicted lifespan that was
+      not significant (r = 0.288, t = 1.6, df = 28, p = .12), and with phylogenetic “adjustment” this
+      association turned slightly negative (adjusted r = −0.145, CI0.95 = −0.522 – 0.225, df = 27, p >
+      .20).
+    figure_or_table: Figure 2b raw correlation boxes
+  reported_stats:
+    test: unadjusted Pearson correlation
+    pearson_r: 0.288
+    df: 28
+    p_value: 0.12
+    t: 1.6
+  notes: TROC is the signed adult telomere-length-versus-age slope, excluding ages 0–1; it is not an absolute
+    positive loss rate. Thus higher TROC generally means less negative shortening, and its sign is not
+    reversed. The source states kb/year; Appendix aTROC supplies no unit legend, so its values were not
+    rescaled. Species-level association does not establish that telomere maintenance causes longer life.
+    The stated sign is retained because the authors explicitly describe the positive pattern or its change
+    to a slight negative association; nonsignificance is retained separately. Mass-predicted lifespan
+    is the fitted value from the log-lifespan/log-mass regression, not independently measured lifespan
+    in years.
+- claim_id: PMC9596331.c15
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere rate of change, TROC
+    unit: kb/year as stated in Methods; signed telomere-length-versus-age slope
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: mass-predicted maximum lifespan
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: fitted log-lifespan value, log base not stated
+  direction: decrease
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: not_significant
+  backed_by:
+  - e03
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: Statistical adjustment using the BirdTree-derived phylogenetic matrix in the MCMCglmm
+        analysis.
+  rests_on: both
+  locator:
+    section: Results
+    quote: TROC exhibited a small to medium positive association with mass‐predicted lifespan that was
+      not significant (r = 0.288, t = 1.6, df = 28, p = .12), and with phylogenetic “adjustment” this
+      association turned slightly negative (adjusted r = −0.145, CI0.95 = −0.522 – 0.225, df = 27, p >
+      .20).
+    figure_or_table: Figure 2b triangles
+  reported_stats:
+    test: MCMCglmm phylogeny-adjusted correlation
+    adjusted_r: -0.145
+    df: 27
+    p_value:
+      value: 0.2
+      relation: above
+    ci:
+      low: -0.522
+      high: 0.225
+      level: 95
+    interval_type: reported MCMC interval, distinct from raw Pearson confidence boxes
+  notes: TROC is the signed adult telomere-length-versus-age slope, excluding ages 0–1; it is not an absolute
+    positive loss rate. Thus higher TROC generally means less negative shortening, and its sign is not
+    reversed. The source states kb/year; Appendix aTROC supplies no unit legend, so its values were not
+    rescaled. Species-level association does not establish that telomere maintenance causes longer life.
+    The stated sign is retained because the authors explicitly describe the positive pattern or its change
+    to a slight negative association; nonsignificance is retained separately. Mass-predicted lifespan
+    is the fitted value from the log-lifespan/log-mass regression, not independently measured lifespan
+    in years.
+- claim_id: PMC9596331.c16
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere rate of change, TROC
+    unit: kb/year as stated in Methods; signed telomere-length-versus-age slope
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: mass-independent maximum lifespan
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: residual on log-lifespan scale, log base not stated
+  direction: increase
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  backed_by:
+  - e01
+  comparison:
+    type: continuous
+  rests_on: both
+  locator:
+    section: Results
+    quote: TROC and mass‐independent lifespan exhibited a moderate but significant positive correlation
+      (r = 0.432, t = 2.5, df = 28, p = .02), and the effect size of this association was slightly lower
+      but still significant when the phylogenetic pattern was taken into account statistically (adjusted
+      r = 0.327, CI0.95 = 0.037–0.661, df = 27, p = .04).
+    figure_or_table: Figure 2b raw correlation boxes
+  reported_stats:
+    test: unadjusted Pearson correlation
+    pearson_r: 0.432
+    df: 28
+    p_value: 0.02
+    t: 2.5
+  notes: TROC is the signed adult telomere-length-versus-age slope, excluding ages 0–1; it is not an absolute
+    positive loss rate. Thus higher TROC generally means less negative shortening, and its sign is not
+    reversed. The source states kb/year; Appendix aTROC supplies no unit legend, so its values were not
+    rescaled. Species-level association does not establish that telomere maintenance causes longer life.
+    Mass-independent lifespan is a log-lifespan regression residual; the authors interpret it as a pace-of-life
+    component, but no physiological aging rate or reproductive-effort variable is directly measured.
+- claim_id: PMC9596331.c17
+  subject:
+    kind: measured_outcome
+    label: adult erythrocyte telomere rate of change, TROC
+    unit: kb/year as stated in Methods; signed telomere-length-versus-age slope
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: mass-independent maximum lifespan
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: residual on log-lifespan scale, log base not stated
+  direction: increase
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  backed_by:
+  - e03
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: Statistical adjustment using the BirdTree-derived phylogenetic matrix in the MCMCglmm
+        analysis.
+  rests_on: both
+  locator:
+    section: Results
+    quote: TROC and mass‐independent lifespan exhibited a moderate but significant positive correlation
+      (r = 0.432, t = 2.5, df = 28, p = .02), and the effect size of this association was slightly lower
+      but still significant when the phylogenetic pattern was taken into account statistically (adjusted
+      r = 0.327, CI0.95 = 0.037–0.661, df = 27, p = .04).
+    figure_or_table: Figure 2b triangles
+  reported_stats:
+    test: MCMCglmm phylogeny-adjusted correlation
+    adjusted_r: 0.327
+    df: 27
+    p_value: 0.04
+    ci:
+      low: 0.037
+      high: 0.661
+      level: 95
+    interval_type: reported MCMC interval, distinct from raw Pearson confidence boxes
+  notes: TROC is the signed adult telomere-length-versus-age slope, excluding ages 0–1; it is not an absolute
+    positive loss rate. Thus higher TROC generally means less negative shortening, and its sign is not
+    reversed. The source states kb/year; Appendix aTROC supplies no unit legend, so its values were not
+    rescaled. Species-level association does not establish that telomere maintenance causes longer life.
+    Mass-independent lifespan is a log-lifespan regression residual; the authors interpret it as a pace-of-life
+    component, but no physiological aging rate or reproductive-effort variable is directly measured.
+- claim_id: PMC9596331.c18
+  subject:
+    kind: pathway_or_process
+    label: telomere maintenance
+    id: GO:0000723
+  predicate: associated_with
+  object:
+    kind: phenotype
+    label: life span determination trait
+    id: OBA:VT0005372
+  direction: not_stated
+  context_id: ctx_birds
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e01
+  - e03
+  supported_by_claims:
+  - PMC9596331.c16
+  - PMC9596331.c17
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: Our analysis that controlled for the effects of body size suggested that enhanced telomere
+      maintenance has coevolved with longevity in birds independently of body size, and this differently,
+      even in closely related species.
+  notes: The authors interpret the residual-longevity/TROC association as coevolution of enhanced telomere
+    maintenance and longevity independently of size. This paper measures compiled telomere length and
+    signed age slopes, not telomerase activity, a maintenance intervention or selection history directly.
+    The interpretation does not establish a causal lifespan effect, and it is restricted to the comparative
+    bird data.
+- claim_id: PMC9596331.c19
+  subject:
+    kind: pathway_or_process
+    label: replicative senescence
+    id: GO:0090399
+  predicate: increases
+  object:
+    kind: phenotype
+    label: life span determination trait
+    id: OBA:VT0005372
+  direction: not_stated
+  context_id: ctx_birds
+  claim_type: open_question
+  asserted_strength: causal
+  author_certainty: speculated
+  backed_by:
+  - e01
+  - e03
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: In the light of our results, postulating that large birds use replication senescence, as larger
+      mammals do, as a mechanism favoring long lifespan is still an unanswered question.
+  notes: The authors explicitly leave unresolved whether large birds use replicative senescence as a mechanism
+    favoring long lifespan, as proposed for larger mammals. This is an unanswered mechanism question,
+    not a measured senescence or cancer outcome. The neighboring broader question about unspecified anti-aging/anti-cancer
+    mechanisms has no named resolved mechanism endpoint and is not converted into an invented edge.
