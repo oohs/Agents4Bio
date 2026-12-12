@@ -1,0 +1,18 @@
+schema_version: '0.4'
+registry_version: 2026.12.ensembl-verified-v0.2
+paper_id: PMC7938172
+kind: research
+pmcid: PMC7938172
+pmid: '33678022'
+doi: 10.1098/rstb.2019.0732
+title: 'Oxidative stress and senescence in social insects: a significant but inconsistent
+  link?'
+year: 2021
+journal: Philosophical transactions of the Royal Society of London. Series B, Biological
+  sciences
+access_status: open_access_reuse
+retracted: false
+provenance:
+  contributor: oohs
+  agent: ChatGPT
+  model: GPT-6 Astra Pro
