@@ -1,0 +1,1341 @@
+schema_version: '0.4'
+paper_id: PMC7652303
+claims:
+- claim_id: PMC7652303.c01
+  subject:
+    kind: disease
+    label: neoplasm
+    id: MONDO:0005070
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Mammalia
+    id: NCBITaxon:40674
+  direction: present
+  context_id: ctx_all
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Results
+    quote: Of the 852 necropsies in this dataset, we report 112 records of neoplasia and 83 records of
+      malignancy.
+  significance: not_tested
+  reported_stats:
+    numerator: 112
+    denominator: 852
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. The denominator is the complete 37-species dataset, not
+    the 29-category modeling subset.
+- claim_id: PMC7652303.c02
+  subject:
+    kind: disease
+    label: cancer
+    id: MONDO:0004992
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Mammalia
+    id: NCBITaxon:40674
+  direction: present
+  context_id: ctx_all
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Results
+    quote: Of the 852 necropsies in this dataset, we report 112 records of neoplasia and 83 records of
+      malignancy.
+  significance: not_tested
+  reported_stats:
+    numerator: 83
+    denominator: 852
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. The denominator is the complete 37-species dataset, not
+    the 29-category modeling subset.
+- claim_id: PMC7652303.c03
+  subject:
+    kind: disease
+    label: neoplasm
+    id: MONDO:0005070
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Mammalia
+    id: NCBITaxon:40674
+  direction: present
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1; Supplementary Table S1
+    quote: Neoplasia prevalence ranged from 0–60.7% (Fig. 1), with an estimated mean of 12.5%.
+  significance: not_tested
+  reported_stats:
+    mean_prevalence_percent: 12.5
+    minimum_prevalence_percent: 0
+    maximum_prevalence_percent: 60.7
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. Mean and range are author-reported across eligible species;
+    no weighting is assumed.
+- claim_id: PMC7652303.c04
+  subject:
+    kind: disease
+    label: cancer
+    id: MONDO:0004992
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Mammalia
+    id: NCBITaxon:40674
+  direction: present
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table S1
+    quote: Malignancy prevalence ranged from 0–54%, with a mean of 9% (Supplementary Table S1).
+  significance: not_tested
+  reported_stats:
+    mean_prevalence_percent: 9
+    minimum_prevalence_percent: 0
+    maximum_prevalence_percent: 54
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. Mean and range are author-reported across eligible species;
+    no weighting is assumed.
+- claim_id: PMC7652303.c05
+  subject:
+    kind: disease
+    label: neoplasm
+    id: MONDO:0005070
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Didelphis virginiana
+    id: NCBITaxon:9267
+  direction: present
+  context_id: ctx_opossum
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1; Supplementary Table S1 row 11
+    quote: In our dataset, the Virginia opossum, Didelphis virginiana had the highest prevalence of neoplasia
+      (n = 17/28; 60.7%).
+  significance: not_tested
+  reported_stats:
+    numerator: 17
+    denominator: 28
+    prevalence_percent: 60.7
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation.
+- claim_id: PMC7652303.c06
+  subject:
+    kind: disease
+    label: neoplasm
+    id: MONDO:0005070
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Cynomys ludovicianus
+    id: NCBITaxon:45480
+  direction: present
+  context_id: ctx_prairie
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1; Supplementary Table S1 row 9
+    quote: The animal with the second highest prevalence of neoplasia was the Prairie dog, Cynomys ludovicianus
+      (n = 14/31; 45%).
+  significance: not_tested
+  reported_stats:
+    numerator: 14
+    denominator: 31
+    prevalence_percent: 45
+  notes: 'Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. The Latin species is retained. The claimed second rank is
+    not encoded as a new comparison: the combined-elephant category is printed at 47.06% in S1 and plotted
+    above prairie dog; see d02. The paper also uses black-footed prairie dog wording in Discussion, whereas
+    this Latin taxon is black-tailed prairie dog.'
+- claim_id: PMC7652303.c07
+  subject:
+    kind: disease
+    label: neoplasm
+    id: MONDO:0005070
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Alces alces
+    id: NCBITaxon:9852
+  direction: present
+  context_id: ctx_moose
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Figure 1 (neoplasia); Supplementary Table S1, moose and white-tailed gnu rows
+    quote: Additionally, we find no reports of neoplasia or malignancy in moose and white-tailed gnus,
+      large-bodied species of the Artiodactyla order.
+  significance: not_tested
+  reported_stats:
+    numerator: 0
+    denominator: 13
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. Zero is the observed count, not proof that the species cannot
+    develop this condition.
+- claim_id: PMC7652303.c08
+  subject:
+    kind: disease
+    label: cancer
+    id: MONDO:0004992
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Alces alces
+    id: NCBITaxon:9852
+  direction: present
+  context_id: ctx_moose
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Supplementary Table S1, moose and white-tailed gnu rows
+    quote: Additionally, we find no reports of neoplasia or malignancy in moose and white-tailed gnus,
+      large-bodied species of the Artiodactyla order.
+  significance: not_tested
+  reported_stats:
+    numerator: 0
+    denominator: 13
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. Zero is the observed count, not proof that the species cannot
+    develop this condition.
+- claim_id: PMC7652303.c09
+  subject:
+    kind: disease
+    label: neoplasm
+    id: MONDO:0005070
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Connochaetes gnou
+    id: NCBITaxon:59528
+  direction: present
+  context_id: ctx_gnu
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Figure 1 (neoplasia); Supplementary Table S1, moose and white-tailed gnu rows
+    quote: Additionally, we find no reports of neoplasia or malignancy in moose and white-tailed gnus,
+      large-bodied species of the Artiodactyla order.
+  significance: not_tested
+  reported_stats:
+    numerator: 0
+    denominator: 16
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. Zero is the observed count, not proof that the species cannot
+    develop this condition.
+- claim_id: PMC7652303.c10
+  subject:
+    kind: disease
+    label: cancer
+    id: MONDO:0004992
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Connochaetes gnou
+    id: NCBITaxon:59528
+  direction: present
+  context_id: ctx_gnu
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Supplementary Table S1, moose and white-tailed gnu rows
+    quote: Additionally, we find no reports of neoplasia or malignancy in moose and white-tailed gnus,
+      large-bodied species of the Artiodactyla order.
+  significance: not_tested
+  reported_stats:
+    numerator: 0
+    denominator: 16
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. Zero is the observed count, not proof that the species cannot
+    develop this condition.
+- claim_id: PMC7652303.c11
+  subject:
+    kind: disease
+    label: cancer
+    id: MONDO:0004992
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Dasypus novemcinctus
+    id: NCBITaxon:9361
+  direction: present
+  context_id: ctx_armadillo
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table S1 row 14
+    quote: Interestingly, Armadillos, Dasypus novemcinctus, had no reports of malignancy in 67 necropsies.
+  significance: not_tested
+  reported_stats:
+    numerator: 0
+    denominator: 67
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. Two benign neoplasms are separately reported in S1; this
+    is not a zero-neoplasia finding.
+- claim_id: PMC7652303.c12
+  subject:
+    kind: disease
+    label: neoplasm
+    id: MONDO:0005070
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Sarcophilus harrisii
+    id: NCBITaxon:9305
+  direction: present
+  context_id: ctx_devil
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1; Supplementary Table S1 row 16
+    quote: Though Tasmanian Devils have a relatively high prevalence of neoplasia (44%, 8 of 18), because
+      these animals were housed within a zoo, there are no transmissible facial tumors in our dataset
+      [15].
+  significance: not_tested
+  reported_stats:
+    numerator: 8
+    denominator: 18
+    prevalence_percent: 44
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation.
+- claim_id: PMC7652303.c13
+  subject:
+    kind: measured_outcome
+    label: transmissible facial-tumor diagnosis
+    measures:
+      kind: disease
+      label: cancer
+      id: MONDO:0004992
+    unit: affected animals
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Sarcophilus harrisii
+    id: NCBITaxon:9305
+  direction: present
+  context_id: ctx_devil
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: text
+  locator:
+    section: Results
+    quote: Though Tasmanian Devils have a relatively high prevalence of neoplasia (44%, 8 of 18), because
+      these animals were housed within a zoo, there are no transmissible facial tumors in our dataset
+      [15].
+  significance: not_tested
+  reported_stats:
+    numerator: 0
+    denominator: 18
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. This explicitly stated absence applies only to the included
+    captive cohort; the cancer measure names the broad disease category, while the readout specifies transmissible
+    facial tumors.
+- claim_id: PMC7652303.c14
+  subject:
+    kind: measured_outcome
+    label: bronchoalveolar carcinoma diagnosis
+    measures:
+      kind: disease
+      label: cancer
+      id: MONDO:0004992
+    unit: affected animals
+  predicate: occurs_in
+  object:
+    kind: other
+    label: Virginia opossums with diagnosed neoplasia in the reported subtype summary
+    description: Didelphis virginiana; the Discussion reports a 15-diagnosis denominator for this subtype
+      frequency, separate from the 28-necropsy prevalence cohort.
+  direction: present
+  context_id: ctx_opossum
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: For example, we found the most commonly diagnosed neoplastic condition in Virginia opossums
+      was bronchoalveolar carcinoma (53%; 8 out of 15 diagnosed neoplasia).
+  significance: not_tested
+  reported_stats:
+    numerator: 8
+    denominator: 15
+    frequency_percent: 53
+  notes: The author-selected histopathologic subtype is retained without equating it to a modern, narrower
+    human minimally-invasive lung-adenocarcinoma category. No subtype proportion is recalculated from
+    all 28 necropsies.
+- claim_id: PMC7652303.c15
+  subject:
+    kind: disease
+    label: cancer
+    id: MONDO:0004992
+  predicate: occurs_in
+  object:
+    kind: other
+    label: combined African and Asian elephant necropsy population
+    description: Loxodonta africana and Elephas maximus, explicitly pooled because of small samples.
+  direction: present
+  context_id: ctx_elephant
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Discussion, The elephant in the room
+    figure_or_table: Supplementary Table S1 row 39; Table S2 row 2
+    quote: 'Malignancy was found in 4 out of 17 elephant necropsies (24% prevalence of malignancy, 95%
+      CI: 7–50%).'
+  significance: not_tested
+  reported_stats:
+    numerator: 4
+    denominator: 17
+    prevalence_percent: 24
+    ci:
+      low: 7
+      high: 50
+      level: 95
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. CI and percentage reproduce the rounded main-text values;
+    the table provides more decimals. The pooled group must not be relabeled as African elephants alone
+    from S2.
+- claim_id: PMC7652303.c16
+  subject:
+    kind: disease
+    label: neoplasm
+    id: MONDO:0005070
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Phascolarctos cinereus
+    id: NCBITaxon:38626
+  direction: present
+  context_id: ctx_koala
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Discussion, The elephant in the room
+    figure_or_table: Supplementary Table S1 row 20, contemporary columns
+    quote: For example, our dataset showed an increase in koala neoplasia prevalence from 3.8% [2] to
+      42% (n = 20/48, including 15 malignant).
+  significance: not_tested
+  reported_stats:
+    numerator: 20
+    denominator: 48
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. Contemporary-period denominator, not the 74 combined-period
+    koalas represented in the species plots/model.
+- claim_id: PMC7652303.c17
+  subject:
+    kind: disease
+    label: cancer
+    id: MONDO:0004992
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: Phascolarctos cinereus
+    id: NCBITaxon:38626
+  direction: present
+  context_id: ctx_koala
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Discussion, The elephant in the room
+    figure_or_table: Supplementary Table S1 row 20, contemporary columns
+    quote: For example, our dataset showed an increase in koala neoplasia prevalence from 3.8% [2] to
+      42% (n = 20/48, including 15 malignant).
+  significance: not_tested
+  reported_stats:
+    numerator: 15
+    denominator: 48
+  notes: Retrospective captive-population necropsy prevalence; not prospective incidence, age-adjusted
+    risk, causal longevity or necessarily death caused by cancer. Finite samples and uneven historical
+    tissue surveillance limit interpretation. Contemporary-period denominator, not the 74 combined-period
+    koalas represented in the species plots/model.
+- claim_id: PMC7652303.c18
+  subject:
+    kind: disease
+    label: neoplasm
+    id: MONDO:0005070
+  predicate: occurs_in
+  object:
+    kind: other
+    label: historical koala necropsy population
+    description: Phascolarctos cinereus records from 1964–1978; 26 necropsied animals.
+  direction: present
+  context_id: ctx_koala
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Discussion, The elephant in the room
+    figure_or_table: Supplementary Table S1 row 20, historical columns
+    quote: For example, our dataset showed an increase in koala neoplasia prevalence from 3.8% [2] to
+      42% (n = 20/48, including 15 malignant).
+  significance: not_tested
+  reported_stats:
+    numerator: 1
+    denominator: 26
+    prevalence_percent: 3.8
+  notes: Historical occurrence, separate from contemporary20/48 in c16. The authors describe an increase
+    from3.8% to42%, but provide no period-comparison test; Procedure24 therefore retains occurrences rather
+    than a tested comparative edge. Surveillance and cohort composition differ. Combined21/74 neoplasia
+    and16/74 malignancy are distinct period-pooled summaries. KoRV remains a proposed explanation, not
+    a measured infection or intervention in this analysis.
+- claim_id: PMC7652303.c19
+  subject:
+    kind: measured_outcome
+    label: adult body mass
+    unit: g
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: necropsy malignancy prevalence
+    measures:
+      kind: disease
+      label: cancer
+      id: MONDO:0004992
+    unit: percent of necropsied animals
+  direction: 'null'
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Figure 2A; Table 1A; Supplementary Table S3 rows 3/26
+    quote: Consistent with previous reports on Peto’s Paradox [2], we found no relationship between neoplasia/malignancy
+      and body mass and/or lifespan, even when phylogenetic history was included in the model.
+  significance: not_significant
+  reported_stats:
+    test: PGLS coefficient test
+    t: -0.176
+    p_value: 0.862
+    p_adjust: 1
+    adjustment_method: Bonferroni, Table S3 final malignancy models
+    lambda: 0.99
+    adjusted_r_squared: 0.001
+    table_s3_raw_p: 0.8616
+    table_s3_lambda: 0.998
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+  notes: PGLS estimates use species/category summaries of captive necropsy prevalence, not individual
+    prospective cancer incidence or intervention effects. Phylogenetic covariance is included; no age/sex
+    adjustment is reported. The total-necropsy sensitivity fits are distinct models, not silently added
+    covariates. Main Table1 supplies the rounded P/lambda; S3 gives .8616/.998 and corrected P=1. Negative
+    fitted slope does not establish an author-stated directional trend; the stated null is retained.
+- claim_id: PMC7652303.c20
+  subject:
+    kind: measured_outcome
+    label: necropsy malignancy prevalence
+    measures:
+      kind: disease
+      label: cancer
+      id: MONDO:0004992
+    unit: percent of necropsied animals
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: species maximum lifespan
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: years
+  direction: 'null'
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Figure 2B; Table 1A; Supplementary Table S3 rows 6–7/27
+    quote: Consistent with previous reports on Peto’s Paradox [2], we found no relationship between neoplasia/malignancy
+      and body mass and/or lifespan, even when phylogenetic history was included in the model.
+  significance: not_significant
+  reported_stats:
+    test: PGLS coefficient test with body mass
+    t: -1.455
+    p_value: 0.157
+    p_adjust: 0.471
+    adjustment_method: Bonferroni, Table S3 final malignancy models
+    lambda: 1
+    adjusted_r_squared: 0.005
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+    - kind: measured_outcome
+      label: adult body mass
+      unit: g
+  notes: PGLS estimates use species/category summaries of captive necropsy prevalence, not individual
+    prospective cancer incidence or intervention effects. Phylogenetic covariance is included; no age/sex
+    adjustment is reported. The total-necropsy sensitivity fits are distinct models, not silently added
+    covariates. This is the body-mass-adjusted lifespan result. The unadjusted S3 lifespan model has a
+    different P=.244 and is not substituted here; neither is significant.
+- claim_id: PMC7652303.c21
+  subject:
+    kind: measured_outcome
+    label: necropsy malignancy prevalence
+    measures:
+      kind: disease
+      label: cancer
+      id: MONDO:0004992
+    unit: percent of necropsied animals
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: litter size
+    unit: offspring per litter
+  direction: increase
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C; Table 1A; Supplementary Table S3 rows 8–9/28
+    quote: We found a significant relationship with litter size and neoplasia prevalence (t = 2.736, P
+      = 0.01) and malignancy (t = 3.081, P = 0.005) (Table 1A).
+  significance: significant
+  reported_stats:
+    test: PGLS coefficient test with body mass
+    t: 3.081
+    p_value: 0.005
+    p_adjust: 0.015
+    adjustment_method: Bonferroni, Table S3 final malignancy models
+    lambda: 0.99
+    adjusted_r_squared: 0.212
+    table_s3_raw_p: 0.0048
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+    - kind: measured_outcome
+      label: adult body mass
+      unit: g
+  notes: PGLS estimates use species/category summaries of captive necropsy prevalence, not individual
+    prospective cancer incidence or intervention effects. Phylogenetic covariance is included; no age/sex
+    adjustment is reported. The total-necropsy sensitivity fits are distinct models, not silently added
+    covariates. Positive association remains significant with the reported Bonferroni P=.015. The authors
+    discuss an allocation trade-off and antagonistic pleiotropy as possible explanations; no allele, resource
+    allocation or cancer-defense mechanism is tested. S3 has different litter-only and necropsy-adjusted
+    fits. Main and final-table log-litter labels are preserved without silently imposing that transform
+    on the neoplasia graphic.
+- claim_id: PMC7652303.c22
+  subject:
+    kind: measured_outcome
+    label: adult body mass
+    unit: g
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: necropsy neoplasia prevalence
+    measures:
+      kind: disease
+      label: neoplasm
+      id: MONDO:0005070
+    unit: percent of necropsied animals
+  direction: 'null'
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Supplementary Figure S4; Supplementary Table S3 row 15
+    quote: Consistent with previous reports on Peto’s Paradox [2], we found no relationship between neoplasia/malignancy
+      and body mass and/or lifespan, even when phylogenetic history was included in the model.
+  significance: not_significant
+  reported_stats:
+    test: PGLS coefficient test
+    t: 0.2851
+    p_value: 0.778
+    lambda: 0.974
+    adjusted_r_squared: 0.003
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+  notes: PGLS estimates use species/category summaries of captive necropsy prevalence, not individual
+    prospective cancer incidence or intervention effects. Phylogenetic covariance is included; no age/sex
+    adjustment is reported. The total-necropsy sensitivity fits are distinct models, not silently added
+    covariates. The small positive coefficient is not recoded as a significant relationship. SI S2–S4
+    heading/axes/model wording identifies neoplasia although one general caption sentence says malignancy;
+    fraction-scale ticks are shown under a percent label. Exact statistics come from stored table values,
+    not digitized lines.
+- claim_id: PMC7652303.c23
+  subject:
+    kind: measured_outcome
+    label: species maximum lifespan
+    measures:
+      kind: phenotype
+      label: life span determination trait
+      id: OBA:VT0005372
+    unit: years
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: necropsy neoplasia prevalence
+    measures:
+      kind: disease
+      label: neoplasm
+      id: MONDO:0005070
+    unit: percent of necropsied animals
+  direction: 'null'
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Supplementary Figure S3; Supplementary Table S3 rows 18–19
+    quote: Consistent with previous reports on Peto’s Paradox [2], we found no relationship between neoplasia/malignancy
+      and body mass and/or lifespan, even when phylogenetic history was included in the model.
+  significance: not_significant
+  reported_stats:
+    test: PGLS coefficient test with body mass
+    t: -1.255
+    p_value: 0.2205
+    lambda: 0.971
+    adjusted_r_squared: 0.06
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+    - kind: measured_outcome
+      label: adult body mass
+      unit: g
+  notes: PGLS estimates use species/category summaries of captive necropsy prevalence, not individual
+    prospective cancer incidence or intervention effects. Phylogenetic covariance is included; no age/sex
+    adjustment is reported. The total-necropsy sensitivity fits are distinct models, not silently added
+    covariates. The displayed S3 plot is a life-history association, while these exact numerical terms
+    are from the body-mass-adjusted S3 table model. Unadjusted lifespan P=.4854 is a separate fit. No
+    common predictor log base is inferred solely from the graphic label.
+- claim_id: PMC7652303.c24
+  subject:
+    kind: measured_outcome
+    label: litter size
+    unit: offspring per litter
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: necropsy neoplasia prevalence
+    measures:
+      kind: disease
+      label: neoplasm
+      id: MONDO:0005070
+    unit: percent of necropsied animals
+  direction: increase
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure S2; Supplementary Table S3 rows 20–21
+    quote: We found a significant relationship with litter size and neoplasia prevalence (t = 2.736, P
+      = 0.01) and malignancy (t = 3.081, P = 0.005) (Table 1A).
+  significance: significant
+  reported_stats:
+    test: PGLS coefficient test with body mass
+    t: 2.736
+    p_value: 0.01
+    table_s3_raw_p: 0.011
+    lambda: 0.93
+    adjusted_r_squared: 0.1687
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+    - kind: measured_outcome
+      label: adult body mass
+      unit: g
+  notes: PGLS estimates use species/category summaries of captive necropsy prevalence, not individual
+    prospective cancer incidence or intervention effects. Phylogenetic covariance is included; no age/sex
+    adjustment is reported. The total-necropsy sensitivity fits are distinct models, not silently added
+    covariates. The main P=.01 and table P=.011 are reported with their source precision. No adjusted
+    P is supplied for this neoplasia term. The SI litter axis is unlogged LitterSize, unlike the main
+    malignancy display. The authors propose, but do not test, reproductive allocation or pleiotropic mechanisms.
+- claim_id: PMC7652303.c25
+  subject:
+    kind: measured_outcome
+    label: necropsy malignancy prevalence
+    measures:
+      kind: disease
+      label: cancer
+      id: MONDO:0004992
+    unit: percent of necropsied animals
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: litter size
+    unit: offspring per litter
+  direction: increase
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table S3 row 11
+    quote: However, this relationship only trended toward significance when we removed the Virginia opossum
+      from the analyses (Supplementary Table S3).
+  significance: not_significant
+  reported_stats:
+    test: PGLS litter-only sensitivity coefficient test
+    t: 1.436
+    p_value: 0.1629
+    coefficient: 0.031
+    lambda: 0.99
+    adjusted_r_squared: 0.0379
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+  notes: PGLS estimates use species/category summaries of captive necropsy prevalence, not individual
+    prospective cancer incidence or intervention effects. Phylogenetic covariance is included; no age/sex
+    adjustment is reported. The total-necropsy sensitivity fits are distinct models, not silently added
+    covariates. The authors explicitly describe the remaining relationship as a trend; its positive coefficient
+    and nonsignificance are retained without calling it a significant or near-threshold effect. This excludes
+    Virginia opossum and is not the same body-mass-adjusted model as the primary result.
+- claim_id: PMC7652303.c26
+  subject:
+    kind: measured_outcome
+    label: litter size
+    unit: offspring per litter
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: necropsy neoplasia prevalence
+    measures:
+      kind: disease
+      label: neoplasm
+      id: MONDO:0005070
+    unit: percent of necropsied animals
+  direction: increase
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table S3 row 23
+    quote: However, this relationship only trended toward significance when we removed the Virginia opossum
+      from the analyses (Supplementary Table S3).
+  significance: not_significant
+  reported_stats:
+    test: PGLS litter-only sensitivity coefficient test
+    t: 0.885
+    p_value: 0.3842
+    coefficient: 0.025
+    lambda: 0.96
+    adjusted_r_squared: 0.029
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+  notes: PGLS estimates use species/category summaries of captive necropsy prevalence, not individual
+    prospective cancer incidence or intervention effects. Phylogenetic covariance is included; no age/sex
+    adjustment is reported. The total-necropsy sensitivity fits are distinct models, not silently added
+    covariates. The authors explicitly describe the remaining relationship as a trend; its positive coefficient
+    and nonsignificance are retained without calling it a significant or near-threshold effect. This excludes
+    Virginia opossum and is not the same body-mass-adjusted model as the primary result.
+- claim_id: PMC7652303.c27
+  subject:
+    kind: measured_outcome
+    label: necropsy malignancy prevalence
+    measures:
+      kind: disease
+      label: cancer
+      id: MONDO:0004992
+    unit: percent of necropsied animals
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: placental invasiveness categories
+    description: Epitheliochorial, endotheliochorial, hemochorial and marsupial reference categories;
+      categorical grouping, not a continuous physiological invasiveness measurement.
+  direction: 'null'
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: both
+  locator:
+    section: Abstract, Results
+    figure_or_table: Figure 3; Table 1B; Supplementary Table S3 row 29
+    quote: We find no evidence for an association between placental depth and malignancy prevalence (P
+      = 0.618, Adj. R2 = 0.068).
+  significance: not_significant
+  reported_stats:
+    test: PGLS omnibus placental-category test
+    p_value: 0.618
+    table_s3_p_value: 0.6179
+    lambda: 1
+    adjusted_r_squared: 0.068
+  comparison:
+    type: multi_level
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+  notes: PGLS estimates use species/category summaries of captive necropsy prevalence, not individual
+    prospective cancer incidence or intervention effects. Phylogenetic covariance is included; no age/sex
+    adjustment is reported. The total-necropsy sensitivity fits are distinct models, not silently added
+    covariates. Main Table1B lists dummy contrasts rather than the omnibus P; the latter is given in the
+    Abstract and S3. Lack of detected difference is not equivalence.
+- claim_id: PMC7652303.c28
+  subject:
+    kind: measured_outcome
+    label: necropsy neoplasia prevalence
+    measures:
+      kind: disease
+      label: neoplasm
+      id: MONDO:0005070
+    unit: percent of necropsied animals
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: placental invasiveness categories
+    description: Epitheliochorial, endotheliochorial, hemochorial and marsupial reference categories;
+      categorical grouping, not a continuous physiological invasiveness measurement.
+  direction: 'null'
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: both
+  locator:
+    section: Figure 3 legend
+    figure_or_table: Supplementary Table S3 row 34, columns A/C–E; Supplementary Figure S5
+    quote: We found no association between degree of placentation and malignancy or neoplasia (also see
+      Supplementary Fig. S5).
+  significance: significant
+  reported_stats:
+    test: PGLS omnibus placental-category test
+    p_value: 0.04675
+    lambda: 0.97
+    adjusted_r_squared: 0.097
+    read_from_figure: true
+  comparison:
+    type: multi_level
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+  notes: 'PGLS estimates use species/category summaries of captive necropsy prevalence, not individual
+    prospective cancer incidence or intervention effects. Phylogenetic covariance is included; no age/sex
+    adjustment is reported. The total-necropsy sensitivity fits are distinct models, not silently added
+    covariates. Within-paper discrepancy d01: direction follows the canonical no-association sentence,
+    while significance follows the exact printed omnibus P=.04675 under Procedure26. This is not resolved
+    by the nonsignificant dummy contrasts, which test different hypotheses. No refit, correction or extra
+    panel-derived claim is made.'
+- claim_id: PMC7652303.c29
+  subject:
+    kind: other
+    label: three eutherian placental-category contrasts
+    description: 'Each versus marsupials: epitheliochorial t=-1.226, P=.232; endotheliochorial t=-.928,
+      P=.3625; hemochorial t=-1.188, P=.2463 (main Table1B). S3 more precise P values are .2317, .36246,
+      .24626.'
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: necropsy malignancy prevalence
+    measures:
+      kind: disease
+      label: cancer
+      id: MONDO:0004992
+    unit: percent of necropsied animals
+  direction: 'null'
+  context_id: ctx_species
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: figure
+  locator:
+    section: Table 1B and Supplementary Table S3
+    figure_or_table: Table 1B; Supplementary Table S3 rows 30–32
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: marsupial placentation reference category
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+  notes: Grouped table-only null under Procedure31; each category has its own coefficient test, not a
+    pooled effect. Exact individual t/P values are retained in the set description. No biological direction
+    is inferred from nonsignificant coefficient signs. These contrasts do not replace the separate omnibus
+    test.
+- claim_id: PMC7652303.c30
+  subject:
+    kind: other
+    label: three eutherian placental-category contrasts
+    description: 'Each versus marsupials: epitheliochorial t=-1.2351, P=.22827; endotheliochorial t=-.71,
+      P=.4843; hemochorial t=-1.2361, P=.2279. All three exact contrasts are nonsignificant.'
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: necropsy neoplasia prevalence
+    measures:
+      kind: disease
+      label: neoplasm
+      id: MONDO:0005070
+    unit: percent of necropsied animals
+  direction: 'null'
+  context_id: ctx_species
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: figure
+  locator:
+    section: Supplementary Table S3
+    figure_or_table: Supplementary Table S3 rows 35–37
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: marsupial placentation reference category
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: PGLS covariance from the updated mammalian super-tree; maximum-likelihood lambda fitted
+        in CAPER.
+  notes: Grouped table-only null under Procedure31; each category has its own coefficient test, not a
+    pooled effect. Exact individual t/P values are retained in the set description. No biological direction
+    is inferred from nonsignificant coefficient signs. These contrasts do not replace the separate omnibus
+    test.
+- claim_id: PMC7652303.c31
+  subject:
+    kind: disease
+    label: cancer
+    id: MONDO:0004992
+  predicate: occurs_in
+  object:
+    kind: other
+    label: four-species subset grouped by placental type
+    description: The subset matching an earlier comparison contains endotheliochorial and epitheliochorial
+      mammals; the authors report separate means for these two groups but do not name the four species
+      in this result sentence.
+  direction: present
+  context_id: ctx_species
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: text
+  locator:
+    section: Discussion, Placenta invasiveness is not a predictor of cancer risk
+    figure_or_table: Figure 3 (broader display cited by authors)
+    quote: Indeed, when we restricted our data to include only those four mammals (Fig. 3), we also observed
+      greater malignant prevalence in the more invasive endotheliochorial placenta type (9.1% mean malignancy)
+      than epitheliochorial (3.4% mean malignancy).
+  significance: not_tested
+  reported_stats:
+    endotheliochorial_mean_prevalence_percent: 9.1
+    epitheliochorial_mean_prevalence_percent: 3.4
+    species_subset_n: 4
+  notes: Grouped numerical occurrence summary in the four-species subset. The authors descriptively order
+    the endotheliochorial mean9.1% above the epitheliochorial mean3.4%; no current subset test, P, CI
+    or adjusted model is supplied. Procedure24 therefore retains both reported means without an untested
+    comparative edge. This does not establish a significant relationship in the full29-category analysis.
+    Main Figure3 does not separately label a subset test; text is the actual source of these means.
+- claim_id: PMC7652303.c32
+  subject:
+    kind: organism
+    label: Koala retrovirus
+    id: NCBITaxon:394239
+  predicate: associated_with
+  object:
+    kind: disease
+    label: neoplasm
+    id: MONDO:0005070
+  direction: not_stated
+  context_id: ctx_koala
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - e11
+  rests_on: text
+  locator:
+    section: Discussion, The elephant in the room
+    quote: This increase in koala neoplasia prevalence is likely due to the Koala retrovirus (KoRV) that
+      was discovered in 2006 [42].
+  notes: Authors propose KoRV infection as an explanation for the observed period increase. This analysis
+    did not measure individual infection status or manipulate the virus; surveillance changes and cohort
+    composition are unresolved. The causal strength records the author interpretation, not a demonstrated
+    causal result.
+  supported_by_claims:
+  - PMC7652303.c16
+  - PMC7652303.c18
+- claim_id: PMC7652303.c33
+  subject:
+    kind: anatomy
+    label: placenta
+    id: UBERON:0001987
+  predicate: associated_with
+  object:
+    kind: disease
+    label: cancer
+    id: MONDO:0004992
+  direction: not_stated
+  context_id: ctx_species
+  claim_type: open_question
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - e16
+  rests_on: text
+  locator:
+    section: Discussion, Placenta invasiveness is not a predictor of cancer risk
+    quote: Future studies are needed to test the relationship between cancer risk and placenta morphology
+      and/or placenta interdigitation [47].
+  notes: Authors ask whether placental morphology, including interdigitation, relates to cancer risk.
+    This remains distinct from the tested depth/invasiveness categories; no answered morphological or
+    mechanistic result is implied.
+- claim_id: PMC7652303.c34
+  subject:
+    kind: organism
+    label: Dasypus novemcinctus
+    id: NCBITaxon:9361
+  predicate: associated_with
+  object:
+    kind: disease
+    label: cancer
+    id: MONDO:0004992
+  direction: not_stated
+  context_id: ctx_armadillo
+  claim_type: open_question
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - e07
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: These results warrant further investigation to determine if armadillos and other large-bodied
+      Artiodactyla are better at suppressing cancer compared with other species.
+  notes: Authors leave open whether armadillos possess stronger cancer-suppression mechanisms than other
+    species. Observed zero malignant diagnoses is not itself a functional suppression assay or proof of
+    complete resistance.
+- claim_id: PMC7652303.c35
+  subject:
+    kind: organism
+    label: Artiodactyla
+    id: NCBITaxon:91561
+  predicate: associated_with
+  object:
+    kind: disease
+    label: cancer
+    id: MONDO:0004992
+  direction: not_stated
+  context_id: ctx_all
+  claim_type: open_question
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - e01
+  - e05
+  - e06
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: These results warrant further investigation to determine if armadillos and other large-bodied
+      Artiodactyla are better at suppressing cancer compared with other species.
+  notes: Question is limited to the authors’ large-bodied artiodactyl examples, motivated by moose and
+    white-tailed gnu records. The resolved order identifies their clade, not a claim that all members
+    were tested or have a common protective mechanism.
+discrepancies:
+- discrepancy_id: d01
+  kind: within_paper
+  statements:
+  - quote: We found no association between degree of placentation and malignancy or neoplasia (also see
+      Supplementary Fig. S5).
+    locator:
+      section: Figure 3 legend
+      figure_or_table: Figure 3
+  - quote: The Neoplasia omnibus row prints P=.04675, ML lambda=.97 and adjusted R2=.097; the three individual
+      eutherian-category contrasts below it have P>.05.
+    locator:
+      section: Supplementary Table S3
+      figure_or_table: S3_pgls_models row 34, columns A/C–E; rows 35–37
+    read_from_figure: true
+  claim_ids:
+  - PMC7652303.c28
+- discrepancy_id: d02
+  kind: within_paper
+  statements:
+  - quote: The animal with the second highest prevalence of neoplasia was the Prairie dog, Cynomys ludovicianus
+      (n = 14/31; 45%).
+    locator:
+      section: Results
+      figure_or_table: Figure 1
+  - quote: The combined African/Asian elephant row reports neoplasia 47.06% (8/17), while the prairie
+      dog row reports45.16% (14/31); Figure1 also places the elephant bar above the prairie-dog bar. The
+      elephant row pools two species.
+    locator:
+      section: Supplementary Tables S1/S2 and Figure 1
+      figure_or_table: S1_table_95CI rows9/39, column J; S2_LHtable rows2/24; Figure1
+    read_from_figure: true
+  claim_ids:
+  - PMC7652303.c06

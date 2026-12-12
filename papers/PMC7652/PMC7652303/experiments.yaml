@@ -1,0 +1,387 @@
+schema_version: '0.4'
+paper_id: PMC7652303
+models: []
+contexts:
+- context_id: ctx_all
+  taxon: NCBITaxon:40674
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Animals younger than 1 year, stillbirths and perinatal deaths excluded. Individual age
+    distribution and age adjustment are not reported; literature maximum lifespan is a species trait,
+    not age at necropsy.
+  strain_or_population: Retrospective SDZG necropsy records from 1964–1978 and 1987–2015; zoo and Safari
+    Park managed populations. in_silico denotes record abstraction/analysis of observed pathology, not
+    simulated tumors. Sex composition is not reported.
+- context_id: ctx_species
+  taxon: NCBITaxon:40674
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Animals younger than 1 year, stillbirths and perinatal deaths excluded. Individual age
+    distribution and age adjustment are not reported; literature maximum lifespan is a species trait,
+    not age at necropsy.
+  strain_or_population: 29 modeled mammalian categories with at least 10 necropsies each (800 necropsies).
+    Asian and African elephants pooled as one category. PGLS uses species summaries; animal counts are
+    not independent species replicates. Captive exposures, age/sex composition and period-dependent detection
+    remain potential confounders. Unselected S1 rows contain unresolved coding/count/CI inconsistencies;
+    published inputs and models were not repaired.
+- context_id: ctx_opossum
+  taxon: NCBITaxon:9267
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Animals younger than 1 year, stillbirths and perinatal deaths excluded. Individual age
+    distribution and age adjustment are not reported; literature maximum lifespan is a species trait,
+    not age at necropsy.
+  strain_or_population: Retrospective SDZG necropsy records from 1964–1978 and 1987–2015; zoo and Safari
+    Park managed populations. in_silico denotes record abstraction/analysis of observed pathology, not
+    simulated tumors. Sex composition is not reported.
+- context_id: ctx_prairie
+  taxon: NCBITaxon:45480
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Animals younger than 1 year, stillbirths and perinatal deaths excluded. Individual age
+    distribution and age adjustment are not reported; literature maximum lifespan is a species trait,
+    not age at necropsy.
+  strain_or_population: Retrospective SDZG necropsy records from 1964–1978 and 1987–2015; zoo and Safari
+    Park managed populations. in_silico denotes record abstraction/analysis of observed pathology, not
+    simulated tumors. Sex composition is not reported.
+- context_id: ctx_moose
+  taxon: NCBITaxon:9852
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Animals younger than 1 year, stillbirths and perinatal deaths excluded. Individual age
+    distribution and age adjustment are not reported; literature maximum lifespan is a species trait,
+    not age at necropsy.
+  strain_or_population: Retrospective SDZG necropsy records from 1964–1978 and 1987–2015; zoo and Safari
+    Park managed populations. in_silico denotes record abstraction/analysis of observed pathology, not
+    simulated tumors. Sex composition is not reported.
+- context_id: ctx_gnu
+  taxon: NCBITaxon:59528
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Animals younger than 1 year, stillbirths and perinatal deaths excluded. Individual age
+    distribution and age adjustment are not reported; literature maximum lifespan is a species trait,
+    not age at necropsy.
+  strain_or_population: Retrospective SDZG necropsy records from 1964–1978 and 1987–2015; zoo and Safari
+    Park managed populations. in_silico denotes record abstraction/analysis of observed pathology, not
+    simulated tumors. Sex composition is not reported.
+- context_id: ctx_armadillo
+  taxon: NCBITaxon:9361
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Animals younger than 1 year, stillbirths and perinatal deaths excluded. Individual age
+    distribution and age adjustment are not reported; literature maximum lifespan is a species trait,
+    not age at necropsy.
+  strain_or_population: Retrospective SDZG necropsy records from 1964–1978 and 1987–2015; zoo and Safari
+    Park managed populations. in_silico denotes record abstraction/analysis of observed pathology, not
+    simulated tumors. Sex composition is not reported.
+- context_id: ctx_devil
+  taxon: NCBITaxon:9305
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Animals younger than 1 year, stillbirths and perinatal deaths excluded. Individual age
+    distribution and age adjustment are not reported; literature maximum lifespan is a species trait,
+    not age at necropsy.
+  strain_or_population: Retrospective SDZG necropsy records from 1964–1978 and 1987–2015; zoo and Safari
+    Park managed populations. in_silico denotes record abstraction/analysis of observed pathology, not
+    simulated tumors. Sex composition is not reported.
+- context_id: ctx_koala
+  taxon: NCBITaxon:38626
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Animals younger than 1 year, stillbirths and perinatal deaths excluded. Individual age
+    distribution and age adjustment are not reported; literature maximum lifespan is a species trait,
+    not age at necropsy.
+  strain_or_population: Retrospective SDZG necropsy records from 1964–1978 and 1987–2015; zoo and Safari
+    Park managed populations. in_silico denotes record abstraction/analysis of observed pathology, not
+    simulated tumors. Sex composition is not reported.
+- context_id: ctx_elephant
+  taxon: NCBITaxon:9780
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Animals younger than 1 year, stillbirths and perinatal deaths excluded. Individual age
+    distribution and age adjustment are not reported; literature maximum lifespan is a species trait,
+    not age at necropsy.
+  strain_or_population: 'Asian elephant Elephas maximus and African elephant Loxodonta africana records
+    pooled because samples were small: 17 necropsies. Family taxon denotes this explicit two-species group.
+    S2 uses an African-elephant label for the pooled data. Both sexes and individual ages are not resolved
+    here.'
+experiments:
+- experiment_id: e01
+  locator: Methods, Data collection and Estimates of cancer prevalence; Results. Pathology records were
+    reviewed by a veterinary pathologist and epidemiologist. Contemporary records cover all major organs;
+    historic histopathology sampled selected tissues. Neoplasia includes benign and malignant growth;
+    unspecified historic neoplasms were classified malignant per S1 footnote. These are prevalence observations,
+    not prospective incidence or necessarily cancer mortality.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_all
+  reported_n: 852 necropsied animals; 37 reported mammalian species in 11 orders
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
+- experiment_id: e02
+  locator: Results; Figure 1; S1/S2. Descriptive species prevalence, mean and range. Exact confidence
+    intervals via PropCIs. The paper does not state how the reported across-species means were weighted.
+    Baseline life-history rows are covariates, not separately tested outcomes.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_species
+  reported_n: 29 mammalian categories; 800 necropsies; at least 10 animals/category
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
+- experiment_id: e03
+  locator: Results and Discussion; Figure 1; S1 row11/S2 row37. Neoplasia prevalence uses 28 necropsies.
+    Bronchoalveolar-carcinoma discussion uses a separate denominator of 15 diagnosed neoplasia; do not
+    substitute 28.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_opossum
+  reported_n: 28 necropsied opossums overall; source-stated 15-diagnosis subset for the bronchoalveolar-carcinoma
+    frequency
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
+- experiment_id: e04
+  locator: Results and Discussion; Figure 1; S1 row9/S2 row24. Retain the source Latin species Cynomys
+    ludovicianus; its Discussion common-name wording differs from the taxonomy label.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_prairie
+  reported_n: 31
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
+- experiment_id: e05
+  locator: Results and Discussion; Figure 1; S1 row38/S2 row22. Zero reported neoplasia and malignancy
+    in this finite necropsy sample, not demonstrated species-wide resistance.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_moose
+  reported_n: 13
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
+- experiment_id: e06
+  locator: Results and Discussion; Figure 1; S1 row35/S2 row38. Zero reported neoplasia and malignancy
+    in this finite sample.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_gnu
+  reported_n: 16
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
+- experiment_id: e07
+  locator: Results and Discussion; S1 row14/S2 row3. No malignancy; S1 separately reports two benign neoplasms.
+    Discussion no-cancer wording is restricted to malignancy, not all neoplasia.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_armadillo
+  reported_n: 67
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
+- experiment_id: e08
+  locator: Results; Figure 1; S1 row16/S2 row34. Captive Tasmanian devils; hyperplastic thyroid foci removed
+    from the neoplasia definition. The stated absence of transmissible facial tumors is cohort-specific.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_devil
+  reported_n: 18
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
+- experiment_id: e09
+  locator: Discussion, The elephant in the room; S1 row39/S2 row2. Combined African and Asian elephants.
+    S1/S2 give aggregate diagnoses and prevalence; the printed rounded malignant CI is 7–50%. Multiple
+    tumor types can occur in one animal.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_elephant
+  reported_n: 17
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
+- experiment_id: e10
+  locator: Discussion, The elephant in the room; S1 row20, contemporary columns F–H. 1987–2015 koala necropsies;
+    counts differ from the combined-period 74-animal summary used in species models. Some animals had
+    more than one tumor type.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_koala
+  reported_n: 48
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
+- experiment_id: e11
+  locator: Discussion, The elephant in the room; S1 row20. Historical 1964–1978 versus contemporary 1987–2015
+    record strata; no period-comparison test, individual infection analysis or age/sex adjustment is reported.
+    Contemporary tissue surveillance was more complete. Combined counts (21/74 neoplasia, 16/74 malignancy)
+    are compatible with the separate period summaries.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_koala
+  reported_n: Historical 26 koalas; contemporary 48; combined 74
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
+- experiment_id: e12
+  locator: Results; Table1A; Figure2A; S3 rows3,15,26. Primary adult-mass PGLS uses phylogenetic covariance.
+    The selected model has no total-necropsy covariate; alternative count-adjusted fits are reported separately
+    in S3. Main Figure2 labels log body mass; S3 calls it ln. Supplement S4 labels Log Body Mass; its
+    plotted base is unstated.
+  assay: UNRESOLVED:phylogenetic generalized least-squares comparative analysis
+  design: comparative_phylogenetic
+  context_id: ctx_species
+  reported_n: 29 mammalian categories, 800 necropsies; each category has at least 10 records
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S3_pgls_models;
+      S2_LHtable)
+  datasets:
+  - use: reused
+    described_as: PanTHERIA species-level life-history traits
+    source_kind: repository
+    repository: PanTHERIA
+    locatable: false
+  - use: reused
+    described_as: AnAge species-level longevity/life-history traits
+    source_kind: repository
+    repository: AnAge
+    locatable: false
+- experiment_id: e13
+  locator: Results; Table1A; Figure2B; S3 rows6–7,18–19,27. Life-history models include body mass and
+    phylogenetic covariance. Main Table1 states body-mass control. S3 final malignancy model says ln(lifespan),
+    while intermediate rows label lifespan without an explicit log transform. No total-necropsy covariate
+    in these selected models. Maximum lifespan is not necropsy age.
+  assay: UNRESOLVED:phylogenetic generalized least-squares comparative analysis
+  design: comparative_phylogenetic
+  context_id: ctx_species
+  reported_n: 29 mammalian categories, 800 necropsies; species, not animals, are model units
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S3_pgls_models;
+      S2_LHtable)
+  datasets:
+  - use: reused
+    described_as: PanTHERIA species-level life-history traits
+    source_kind: repository
+    repository: PanTHERIA
+    locatable: false
+  - use: reused
+    described_as: AnAge species-level longevity/life-history traits
+    source_kind: repository
+    repository: AnAge
+    locatable: false
+- experiment_id: e14
+  locator: Results; Table1A; Figure2C; S3 rows8–9,20–21,28. Litter models include body mass and phylogenetic
+    covariance. Final malignancy label and main plot use log litter size; intermediate S3 labels omit
+    ln. Neoplasia S2 graphic uses unlogged LitterSize. Do not impose a single transform on both outcomes
+    or interpret reported slopes as a common scale. Count-adjusted variants are separate.
+  assay: UNRESOLVED:phylogenetic generalized least-squares comparative analysis
+  design: comparative_phylogenetic
+  context_id: ctx_species
+  reported_n: 29 mammalian categories, 800 necropsies; model-specific independent animal n is not applicable
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S3_pgls_models;
+      S2_LHtable)
+  datasets:
+  - use: reused
+    described_as: PanTHERIA species-level life-history traits
+    source_kind: repository
+    repository: PanTHERIA
+    locatable: false
+  - use: reused
+    described_as: AnAge species-level longevity/life-history traits
+    source_kind: repository
+    repository: AnAge
+    locatable: false
+- experiment_id: e15
+  locator: 'Results; S3 rows11/23: noVO is explicitly defined as removal of Virginia opossum. Litter-only
+    PGLS sensitivity models; no body-mass or total-necropsy covariate is shown. Their coefficients are
+    distinct from the primary mass-adjusted models. The positive trends are retained despite nonsignificance.'
+  assay: UNRESOLVED:phylogenetic generalized least-squares comparative analysis
+  design: comparative_phylogenetic
+  context_id: ctx_species
+  reported_n: 28 categories after excluding Virginia opossum from the 29-category dataset
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S3_pgls_models)
+  datasets:
+  - use: reused
+    described_as: PanTHERIA species-level life-history traits
+    source_kind: repository
+    repository: PanTHERIA
+    locatable: false
+  - use: reused
+    described_as: AnAge species-level longevity/life-history traits
+    source_kind: repository
+    repository: AnAge
+    locatable: false
+- experiment_id: e16
+  locator: Results; Figure3; Table1B; S3 rows29–37; S5. PGLS uses dummy placental categories with marsupials
+    as reference. Omnibus tests differ from individual dummy contrasts. S5 native graphic orders endo/epi/hemo/marsupial;
+    its caption copies a different order. Neoplasia displays use fraction-scale ticks under a percent
+    label. Placenta inputs are published classifications [25,26]; no age/sex or body-mass adjustment is
+    stated.
+  assay: UNRESOLVED:phylogenetic generalized least-squares comparative analysis
+  design: comparative_phylogenetic
+  context_id: ctx_species
+  reported_n: '29 categories: 5 epitheliochorial, 7 endotheliochorial, 10 hemochorial, 7 marsupial; 800
+    necropsies'
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S3_pgls_models;
+      S2_LHtable)
+- experiment_id: e17
+  locator: Discussion, Placenta invasiveness is not a predictor of cancer risk; Figure3. Authors report
+    descriptive mean malignancy in the four-species subset by two placenta types. No new test, P or confidence
+    interval is provided for that restricted comparison. It is distinct from the 29-category phylogenetic
+    analysis.
+  assay: OBI:0002564
+  design: retrospective_cohort
+  context_id: ctx_species
+  reported_n: 4 species matching an earlier comparison; exact subset names/counts not stated in this result
+    sentence
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: eoaa015_supplementary_data.zip / supplementary_tables_V2.xlsx (S1_table_95CI; S2_LHtable)
