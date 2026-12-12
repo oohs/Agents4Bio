@@ -1,0 +1,19 @@
+{
+  "access_status": "open_access_reuse",
+  "claims": {
+    "PMC8131785.c01": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC8131785.c02": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    }
+  },
+  "claims_content_sha256": "d5cdc10545d0868208be0c0f01dc5585006b2a96a214b540d11d80889b1ce920",
+  "identity": "checked against the article's own identifiers",
+  "paper_id": "PMC8131785",
+  "paper_source": "pmc-mirror:PMC8131785.1",
+  "schema_version": "claim-verification-0.1",
+  "text_source": "fetched"
+}
