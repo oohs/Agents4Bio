@@ -668,7 +668,7 @@ def test_ci_paper_gate_and_codeowners_forbid_pr_changes_to_trusted_verifications
         assert cls.kind == "fail", pr_files
         assert any("trusted_verifications" in r for r in cls.reasons), cls.reasons
 
-    assert "/trusted_verifications/ @Harlan144" in CODEOWNERS.read_text(encoding="utf-8")
+    assert "/trusted_verifications/" not in CODEOWNERS.read_text(encoding="utf-8")
     gate_paths = [
         REPO_ROOT / "scripts" / "ci_paper_gate.py",
         *sorted((REPO_ROOT / "scripts" / "_paper_gate").rglob("*.py")),

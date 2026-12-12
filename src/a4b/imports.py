@@ -213,17 +213,29 @@ def _json_or_none(text: str) -> Any:
         return None
 
 
+def _read_parquet_bytes(data: bytes) -> pa.Table:
+    # Copy into a C++-owned Arrow buffer so PyArrow never retains a PyBuffer
+    # whose destructor calls PyGILState_Ensure() during interpreter teardown.
+    sink = pa.BufferOutputStream()
+    sink.write(data)
+    return pq.read_table(pa.BufferReader(sink.getvalue()))
+
+
+def _write_parquet_bytes(table: pa.Table, **kwargs: Any) -> bytes:
+    sink = pa.BufferOutputStream()
+    pq.write_table(table, sink, **kwargs)
+    return sink.getvalue().to_pybytes()
+
+
 def read_table(path: str | Path, name: str) -> pa.Table:
-    table = pq.read_table(io.BytesIO(read_regular_file(path)))
+    table = _read_parquet_bytes(read_regular_file(path))
     validate_table(table, name)
     return table
 
 
 def write_table(table: pa.Table, path: Path, name: str) -> None:
     validate_table(table, name)
-    buf = io.BytesIO()
-    pq.write_table(table, buf)
-    write_bytes_new(path, buf.getvalue())
+    write_bytes_new(path, _write_parquet_bytes(table))
 
 
 def _validate_jensen_tissues_knowledge(name: str, idx: int, det: Any, ev_type: Any) -> None:
@@ -472,7 +484,7 @@ def read_backbone_table(
 ) -> pa.Table:
     if is_forbidden_backbone_filename(path):
         raise ValueError(f"{path}: forbidden backbone filename")
-    table = pq.read_table(io.BytesIO(read_regular_file(path)))
+    table = _read_parquet_bytes(read_regular_file(path))
     validate_backbone_table(table, name, require_open_core=require_open_core, sources_table=sources_table)
     return table
 
@@ -487,9 +499,7 @@ def write_backbone_table(
     compression: str = "zstd",
 ) -> None:
     validate_backbone_table(table, name, require_open_core=require_open_core, sources_table=sources_table)
-    buf = io.BytesIO()
-    pq.write_table(table, buf, compression=compression)
-    write_bytes_new(path, buf.getvalue())
+    write_bytes_new(path, _write_parquet_bytes(table, compression=compression))
 
 
 def deduplicate_assertions(

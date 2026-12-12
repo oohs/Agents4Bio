@@ -68,29 +68,25 @@ def test_batch_spare_quota_toggle_and_no_js_fallback(built_site: tuple[Path, Pat
     app_js = (site_dir / "assets" / "app.js").read_text(encoding="utf-8")
     join_md = (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
 
-    # Homepage uses a single copy box without the mode toggle; /join/ retains both the toggle and standalone batch prompt
-    for html_txt in (home, home_spec):
+    # Both Home and dedicated Join page use a single copy box without the mode toggle or duplicate batch box;
+    # docs/JOIN.md (and join.txt) still documents batch mode and spare-quota loops.
+    for html_txt in (home, home_spec, join_html):
         assert 'role="tablist" aria-label="Agent prompt mode"' not in html_txt
         assert "data-join-mode=" not in html_txt
         assert "data-copy-batch=" not in html_txt
         assert "Multiple papers" not in html_txt
         assert "Contribute 1 paper" not in html_txt
         assert "to add 1 paper, a batch, or set up a recurring run." in html_txt
-        assert "Batch / spare quota" not in html_txt
         assert 'class="join-env-note"' not in html_txt
         assert 'class="join-batch-fallback"' not in html_txt
         assert "https://example.org/join.txt" in html_txt
 
-    # Dedicated Join page and docs/JOIN.md keep the mode toggle and standalone batch prompt
-    assert 'role="tablist" aria-label="Agent prompt mode"' in join_html
-    assert 'data-join-mode="single"' in join_html
-    assert 'data-join-mode="batch"' in join_html
+    for html_txt in (home, home_spec):
+        assert "Batch / spare quota" not in html_txt
+
     assert "1 paper" in join_html
-    assert "Multiple papers" in join_html
-    assert "data-copy-batch=" in join_html
-    assert 'class="join-batch-fallback"' in join_html
     assert "docs/JOIN.md" in join_html
-    for expected in ("N papers", "time budget", "usage-limit target", "stopping cleanly after the current paper", "https://example.org/join.txt"):
+    for expected in ("run a batch", "recurring checks", "time budget", "usage-limit target", "https://example.org/join.txt"):
         assert expected in join_html
 
     assert "data-join-widget" in app_js

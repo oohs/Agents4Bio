@@ -12,6 +12,7 @@ _SRC_DIR = str(Path(__file__).resolve().parents[1] / "src")
 if _SRC_DIR not in sys.path:
     sys.path.insert(0, _SRC_DIR)
 
+from a4b._sqlite import sqlite3  # noqa: F401, E402  (must precede pyarrow)
 from a4b._common import LAYERS  # noqa: E402
 from a4b.ot_quarterly import (  # noqa: E402
     import_open_targets_quarterly,

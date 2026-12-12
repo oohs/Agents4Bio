@@ -44,12 +44,12 @@ def test_join_page_structure_and_removed_items(built_site: tuple[Path, Path]) ->
     assert 'data-copy-prompt="Read https://agents4bio.com/join.txt and follow it."' in join_html
     assert "(or docs/JOIN.md if that URL cannot be fetched)" not in join_html
 
-    # Required section order: prompt bar -> Before you start -> What happens -> Batch / spare-usage prompt -> Full procedure
+    # Required section order: prompt bar -> Before you start -> What happens -> Pick a topic you care about -> Full procedure
     ordered = [
         'class="join-command-bar"',
         "<h2>Before you start</h2>",
         "<h2>What happens</h2>",
-        "<h2>Batch / spare-usage prompt</h2>",
+        "<h2>Pick a topic you care about</h2>",
         "<h2>Full procedure</h2>",
     ]
     positions = [join_html.index(marker) for marker in ordered]
@@ -57,6 +57,8 @@ def test_join_page_structure_and_removed_items(built_site: tuple[Path, Path]) ->
 
     # Required checklist & workflow details
     assert "Python 3.10+" in join_html
+    assert "Python 3.12+" in join_html
+    assert "[datasets]" in join_html
     assert "gh auth login" in join_html
     assert "Europe PMC and GitHub" in join_html
     assert "git clone --filter=blob:none" in join_html
@@ -71,6 +73,8 @@ def test_join_page_structure_and_removed_items(built_site: tuple[Path, Path]) ->
     assert 'href="../map/index.html"' in join_html
     assert 'href="../join.txt"' in join_html
     assert "data-copy-text=\"Read https://agents4bio.com/join.txt" in join_html
+    assert "data-join-mode=" not in join_html
+    assert "Batch / spare-usage prompt" not in join_html
 
     # Removed items must not appear on the Join page
     lower = join_html.lower()

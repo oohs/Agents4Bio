@@ -6,6 +6,7 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import sqlite3
@@ -1147,6 +1148,78 @@ def test_import_open_targets_quarterly_script_subprocess_smoke(tmp_path: Path) -
     verified = json.loads(verify_proc.stdout)
     assert verified["current_release"] == "2026-03"
     assert verified["releases"] == ["2026-03"]
+
+
+def test_import_open_targets_quarterly_subprocess_load_order_and_clean_exit(tmp_path: Path) -> None:
+    script = REPO_ROOT / "scripts" / "import_open_targets_quarterly.py"
+    env_src = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    env_src["PYTHONPATH"] = f"{REPO_ROOT / 'src'}{os.pathsep}{REPO_ROOT / 'scripts'}"
+
+    load_ok = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import import_open_targets_quarterly, sqlite3, pyarrow; sqlite3.connect(':memory:').close(); print('ok')",
+        ],
+        cwd=str(tmp_path),
+        env=env_src,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert load_ok.returncode == 0 and load_ok.stdout.strip() == "ok", load_ok.stderr
+
+    load_order_guard = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import pyarrow, import_open_targets_quarterly, sqlite3; print('ok')",
+        ],
+        cwd=str(tmp_path),
+        env=env_src,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if load_order_guard.returncode:
+        assert "Import a4b (or sqlite3) before pyarrow" in load_order_guard.stderr, load_order_guard.stderr
+    else:
+        assert load_order_guard.stdout.strip() == "ok"
+
+    raw = _make_raw_slice(tmp_path / "raw", release="2026-03")
+    out_root = tmp_path / "q_out"
+    import_open_targets_quarterly(out_root=out_root, release="2026-03", raw_dirs=[raw])
+
+    for i in range(5):
+        verify_proc = subprocess.run(
+            [sys.executable, str(script), "--out-root", str(out_root), "--verify", "--json"],
+            cwd=str(tmp_path),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert verify_proc.returncode == 0, f"verify iter {i} rc={verify_proc.returncode}: {verify_proc.stderr}"
+        assert verify_proc.stderr == "", verify_proc.stderr
+        assert json.loads(verify_proc.stdout)["current_release"] == "2026-03"
+
+    read_proc = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            (
+                "import sys; from a4b.imports import read_table; "
+                "t = read_table(sys.argv[1], 'assertions'); assert t.num_rows > 0"
+            ),
+            str(out_root / "current" / "tables" / "assertions.parquet"),
+        ],
+        cwd=str(tmp_path),
+        env=env_src,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert read_proc.returncode == 0, f"read_table rc={read_proc.returncode}: {read_proc.stderr}"
+    assert read_proc.stderr == "", read_proc.stderr
 
 
 def test_quarterly_guards_meta_cwd_empty_scores_older_quarter_and_conflicts(

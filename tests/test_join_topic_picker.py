@@ -241,7 +241,8 @@ def test_join_widget_includes_topic_picker_on_home_and_join(
         parser.feed(html_txt)
         assert parser.input is None
 
-    assert f'data-display-single="{default_prompt}"' in join_html
+    assert "data-display-single" not in join_html
+    assert "data-join-mode" not in join_html
     assert "data-display-single" not in home_html
     assert "data-join-mode" not in home_html
 

@@ -5,44 +5,28 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
 import re
-import sys
 import time
 from typing import Any
 import unicodedata
 from urllib.parse import quote as url_quote
 from xml.sax.saxutils import escape as xml_escape
 
+from a4b._formatting import (
+    PUBLIC_SITE_URL,
+    load_node_ids as _load_node_ids,
+    public_site_url as _public_site_url,
+    safe_https_url as _safe_https_url,
+)
 from a4b._sqlite import sqlite3
 
 FEED_MAX_ENTRIES = 50
 SQLITE_TIMEOUT_MS = 250
 ATOM_CONTENT_TYPE = "application/atom+xml; charset=utf-8"
 CACHE_CONTROL_PUBLIC = "public, max-age=300"
-PUBLIC_SITE_URL = "https://agents4bio.com"
 ENTITY_CURIE_MAX_LEN = 64
-
-
-def _load_node_ids() -> Any:
-    mod = sys.modules.get("a4b.server.node_ids")
-    if mod is not None:
-        return mod
-    path = Path(__file__).resolve().parent / "server" / "node_ids.py"
-    if path.is_file():
-        spec = importlib.util.spec_from_file_location("a4b.server.node_ids", path)
-        if spec is None or spec.loader is None:
-            raise RuntimeError(f"Could not load node_ids helpers from {path}")
-        mod = importlib.util.module_from_spec(spec)
-        sys.modules["a4b.server.node_ids"] = mod
-        spec.loader.exec_module(mod)
-        return mod
-    import a4b.server.node_ids as node_ids_mod
-
-    return node_ids_mod
-
 
 _node_ids = _load_node_ids()
 
@@ -131,22 +115,6 @@ def _clean_text(value: Any) -> str:
         return ""
     cleaned = _strip_xml_disallowed(str(value))
     return " ".join(cleaned.split()).strip()
-
-
-def _safe_https_url(url: Any) -> str | None:
-    if not isinstance(url, str):
-        return None
-    clean = url.strip()
-    if not clean.startswith("https://"):
-        return None
-    if any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in clean):
-        return None
-    return clean
-
-
-def _public_site_url(site_url: str | None) -> str:
-    safe = _safe_https_url(site_url)
-    return safe.rstrip("/") if safe else PUBLIC_SITE_URL
 
 
 def _is_demo_paper(paper_id: str) -> bool:

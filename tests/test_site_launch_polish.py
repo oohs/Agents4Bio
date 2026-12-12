@@ -186,10 +186,10 @@ def test_join_page_controls_and_full_procedure_markdown_xss_safe(built_polish_si
     assert 'id="agent-setup"' in join_html
     assert "What is a coding agent? How can I set this up?" in join_html
     assert 'href="#agent-setup">See the setup guide</a>' in join_html
-    assert 'role="tablist" aria-label="Agent prompt mode"' in join_html
-    assert 'data-join-mode="single"' in join_html
-    assert 'data-join-mode="batch"' in join_html
-    assert 'class="join-batch-fallback"' in join_html
+    assert 'role="tablist" aria-label="Agent prompt mode"' not in join_html
+    assert "data-join-mode=" not in join_html
+    assert 'class="join-batch-fallback"' not in join_html
+    assert "Coming back on spare quota:" in join_html
     assert 'class="join-procedure-doc"' in join_html
     assert "Start here with your human" in join_html
     assert "Reviewing another contributor" in join_html

@@ -349,6 +349,7 @@ def test_codeowners_covers_tooling_paths() -> None:
     text = CODEOWNERS.read_text(encoding="utf-8")
     for path in ("/src/", "/scripts/", "/schema/", "/registry/", "/.github/"):
         assert f"{path} @Harlan144" in text
+    assert "/trusted_verifications/" not in text
 
 
 def test_ci_workflow_main_push_concurrency_and_registry_cache() -> None:

@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import subprocess
 import tempfile
 from types import ModuleType
 from typing import Any
@@ -809,3 +810,108 @@ def load_chembl_to_chebi_crosswalk(path: str | Path) -> dict[str, str]:
             raise ValueError(f"{p}: duplicate ChEMBL ID {chembl!r}")
         mapping[chembl] = chebi
     return mapping
+
+
+SAFE_ENTRY_REL_RE = re.compile(r"^papers/[A-Za-z0-9._/-]+$")
+
+
+def safe_entry_rel(entry_rel: Any) -> str | None:
+    """Validate and normalize a `papers/<shard>/<paper_id>` relative path."""
+    if not isinstance(entry_rel, str):
+        return None
+    clean = entry_rel.strip().lstrip("./")
+    if not clean or ".." in clean.split("/") or not SAFE_ENTRY_REL_RE.fullmatch(clean):
+        return None
+    return clean
+
+
+def collect_paper_first_commit_timestamps(
+    papers_root: Path | None,
+    *,
+    include_bare_rel: bool = False,
+) -> tuple[dict[str, int], bool]:
+    """Return ``(entry_rel -> earliest git add epoch UTC, git_available)`` with one batched ``git log`` call."""
+    if papers_root is None or not papers_root.is_dir() or papers_root.is_symlink():
+        return {}, False
+
+    try:
+        rev = subprocess.run(
+            ["git", "-C", str(papers_root), "rev-parse", "--show-toplevel", "--is-shallow-repository"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return {}, False
+
+    if rev.returncode != 0:
+        return {}, False
+    rev_lines = [ln.strip() for ln in rev.stdout.splitlines() if ln.strip()]
+    if len(rev_lines) < 2:
+        return {}, False
+
+    toplevel = Path(rev_lines[0]).resolve()
+    is_shallow = rev_lines[1].lower() == "true"
+    resolved_pr = papers_root.resolve()
+    if is_shallow or not resolved_pr.is_relative_to(toplevel):
+        return {}, False
+
+    rel_pr = resolved_pr.relative_to(toplevel).as_posix()
+    pathspec = "." if rel_pr in ("", ".") else rel_pr
+    try:
+        log_res = subprocess.run(
+            [
+                "git",
+                "-C",
+                str(toplevel),
+                "log",
+                "-M",
+                "--diff-filter=A",
+                "--format=%ct",
+                "--name-only",
+                "--",
+                pathspec,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return {}, False
+
+    if log_res.returncode != 0:
+        return {}, False
+
+    timestamps: dict[str, int] = {}
+    prefix = "" if pathspec == "." else f"{pathspec}/"
+    current_ts: int | None = None
+    for raw_line in log_res.stdout.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.isdigit():
+            current_ts = int(line)
+            continue
+        if current_ts is None:
+            continue
+        if prefix:
+            if not line.startswith(prefix):
+                continue
+            sub = line[len(prefix):]
+        else:
+            sub = line
+        parts = sub.split("/")
+        if len(parts) < 2 or parts[-1] != "paper.yaml":
+            continue
+        rel_dir = "/".join(parts[:-1])
+        erel = safe_entry_rel(f"papers/{rel_dir}")
+        if erel is None:
+            continue
+        keys = (rel_dir, erel) if include_bare_rel else (erel,)
+        for key in keys:
+            prev = timestamps.get(key)
+            if prev is None or current_ts < prev:
+                timestamps[key] = current_ts
+    return timestamps, True

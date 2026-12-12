@@ -110,7 +110,7 @@ def test_grouped_nav_active_states_and_app_js_safety(built_kan228_site: tuple[Pa
         ("index.html", None, None),
         ("map/index.html", "Map", 'href="../map/index.html" class="is-active"'),
         ("papers/index.html", "Map", 'href="../papers/index.html" class="is-active"'),
-        ("desk/index.html", "Map", None),
+        ("desk/index.html", "Map", 'href="../desk/index.html" class="is-active"'),
         ("live/index.html", None, 'class="nav-live-link is-active"'),
         ("points/index.html", "People", 'href="../points/index.html" class="is-active"'),
         ("contributors/fakeonepaper/index.html", "People", None),
@@ -132,8 +132,8 @@ def test_grouped_nav_active_states_and_app_js_safety(built_kan228_site: tuple[Pa
             "About",
         ]
         assert 'class="nav-live-dot"' in nav_html
-        assert '<span class="nav-drop-title">Diseases</span>' not in nav_html
-        assert 'desk/index.html' not in nav_html
+        assert '<span class="nav-drop-title">Diseases</span>' in nav_html
+        assert 'desk/index.html' in nav_html
         assert 'class="nav-github-link"' in nav_html
         assert 'href="https://github.com/Harlan144/Agents4Bio"' in nav_html
         assert 'class="nav-cta nav-cta-support' in nav_html
@@ -209,7 +209,8 @@ def test_live_and_about_pages_and_points_rules_anchor(
     assert "https://pequalnp.com" in about_html
     assert "DNA damage drives cancer" in about_html
     assert "heterochromatin loss drives aging" not in about_html
-    assert 'href="../desk/index.html"' not in about_html
+    about_main = about_html.split("<main", 1)[1].split("</main>", 1)[0]
+    assert 'href="../desk/index.html"' not in about_main
     assert "LMNA" in about_html
     assert "volcano plot" in about_html
     assert "Open Targets" in about_html
@@ -269,7 +270,34 @@ def test_live_and_about_pages_and_points_rules_anchor(
     assert "static_only" in about_html
     assert "isolated no-network containers" not in about_html
     assert "docs/SPONSORS.md" in about_html
-    about_main = about_html.split("<main", 1)[1].split("</main>", 1)[0]
+    reg_counts = web_build._load_registry_about_counts(REPO_ROOT)
+    assert f"{reg_counts['sources']:,}-source registry" in about_html
+    assert f"{reg_counts['species_taxa']:,} species taxa" in about_html
+    assert f"{reg_counts['species_files']:,} model-organism gene" in about_html
+    assert f"{reg_counts['open_core_set_terms']:,} open-core set" in about_html
+    for backbone in (
+        "Jensen COMPARTMENTS and TISSUES",
+        "GWAS Catalog",
+        "GTEx v10",
+        "GOA",
+        "ChEMBL / ChEBI",
+        "Complex Portal / FamPlex / Reactome / Cellosaurus",
+        "registry/registry_v1_sources.yaml",
+    ):
+        assert backbone in about_html
+    for stats_phrase in (
+        "PyDESeq2",
+        "Cox survival",
+        "10x single-cell pseudobulk",
+        "house-rule covariates",
+        "standardized effects",
+        "empirical specificity",
+        "data-scale",
+        "declarative dataset specs",
+        "Route C",
+        "OS/container containment",
+    ):
+        assert stats_phrase in about_html
     assert "&mdash;" not in about_main
     assert "\u2014" not in about_main
     assert " -- " not in about_main

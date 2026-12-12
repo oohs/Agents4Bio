@@ -295,7 +295,7 @@ def test_single_paper_stat_card_hidden_while_it_repeats_the_total(tmp_path: Path
     assert "Single-paper claims</div>" in some
 
 
-def test_home_hero_has_no_parenthetical_and_tab_reads_contribute_one_paper(tmp_path: Path, export_dir: Path) -> None:
+def test_home_hero_has_no_parenthetical_and_join_uses_single_prompt_bar(tmp_path: Path, export_dir: Path) -> None:
     site = _build(tmp_path, export_dir, "hero", None)
     home = _page(site, "index.html")
     hero = home.split('<p class="hero-sub">', 1)[1].split("</p>", 1)[0]
@@ -305,8 +305,10 @@ def test_home_hero_has_no_parenthetical_and_tab_reads_contribute_one_paper(tmp_p
     assert "Contribute 1 paper" not in home
     assert "Multiple papers" not in home
     join_html = _page(site, "join/index.html")
-    assert 'data-join-mode="single">Contribute 1 paper</button>' in join_html
-    assert 'data-join-mode="batch">Multiple papers</button>' in join_html
+    assert "data-join-mode" not in join_html
+    assert "Contribute 1 paper" not in join_html
+    assert "Multiple papers" not in join_html
+    assert ">Copy prompt</button>" in join_html
 
 
 def test_phone_header_row_css_and_320px_fit_rules() -> None:

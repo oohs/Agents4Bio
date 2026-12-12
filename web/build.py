@@ -34,6 +34,29 @@ from jsonschema import Draft202012Validator
 import yaml
 
 
+def _ensure_src_on_path(repo_root: Path) -> None:
+    src_dir = repo_root / "src"
+    src = str(src_dir)
+    if src_dir.is_dir() and src not in sys.path:
+        sys.path.insert(0, src)
+
+
+_ensure_src_on_path(Path(__file__).resolve().parents[1])
+
+from a4b._formatting import (  # noqa: E402
+    PUBLIC_SITE_URL,
+    claim_direction_text as _shared_claim_direction_text,
+    extract_entity_label as _extract_entity_label,
+    format_context_summary as _format_context_summary,
+    link_variant_note as _link_variant_note,
+    load_node_ids as _load_node_ids,
+    node_modality_suffix as _node_modality_suffix,
+    public_site_url as _shared_public_site_url,
+    safe_https_url as _safe_https_url,
+    shorten as _shorten,
+)
+
+
 def _load_gamification() -> Any:
     mod = sys.modules.get("web.gamification")
     if mod is not None:
@@ -46,24 +69,6 @@ def _load_gamification() -> Any:
     sys.modules["web.gamification"] = mod
     spec.loader.exec_module(mod)
     return mod
-
-
-def _load_node_ids() -> Any:
-    mod = sys.modules.get("a4b.server.node_ids")
-    if mod is not None:
-        return mod
-    path = Path(__file__).resolve().parents[1] / "src" / "a4b" / "server" / "node_ids.py"
-    if path.is_file():
-        spec = importlib.util.spec_from_file_location("a4b.server.node_ids", path)
-        if spec is None or spec.loader is None:
-            raise RuntimeError(f"Could not load node_ids helpers from {path}")
-        mod = importlib.util.module_from_spec(spec)
-        sys.modules["a4b.server.node_ids"] = mod
-        spec.loader.exec_module(mod)
-        return mod
-    import a4b.server.node_ids as node_ids_mod
-
-    return node_ids_mod
 
 
 def _load_contributors() -> Any:
@@ -91,7 +96,6 @@ _contributors_mod = _load_contributors()
 
 SITE_NAME = "Agents for Biology"
 DEFAULT_SITE_URL = "<site>"
-PUBLIC_SITE_URL = "https://agents4bio.com"
 KOFI_URL = "https://ko-fi.com/harlanstevens"
 SPONSOR_CONTACT_EMAIL = "harlanstevens144@gmail.com"
 GITHUB_SPONSORS_ENABLED = True
@@ -588,12 +592,6 @@ def _repo_root() -> Path:
     return Path(__file__).resolve().parents[1]
 
 
-def _ensure_src_on_path(repo_root: Path) -> None:
-    src = str(repo_root / "src")
-    if src not in sys.path:
-        sys.path.insert(0, src)
-
-
 def e(val: Any) -> str:
     return html.escape("" if val is None else str(val), quote=True)
 
@@ -761,17 +759,6 @@ def _render_worked_example(
       </div>"""
 
 
-def _safe_https_url(url: Any) -> str | None:
-    if not isinstance(url, str):
-        return None
-    u = url.strip()
-    if not u.startswith("https://"):
-        return None
-    if any(ch.isspace() or ord(ch) < 32 for ch in u):
-        return None
-    return u
-
-
 def _github_repo_slug(github_repo: str = DEFAULT_GITHUB_REPO) -> str:
     clean_repo = (github_repo or "").strip()
     return clean_repo if GITHUB_REPO_RE.fullmatch(clean_repo) else DEFAULT_PUBLIC_GITHUB_REPO
@@ -783,8 +770,7 @@ def _map_sqlite_download_url(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
 
 
 def _public_site_url(site_url: str = DEFAULT_SITE_URL) -> str:
-    safe = _safe_https_url(site_url)
-    return safe.rstrip("/") if safe else PUBLIC_SITE_URL
+    return _shared_public_site_url(site_url)
 
 
 def _xml_escape(text: str) -> str:
@@ -1944,116 +1930,6 @@ def _is_observational_link(lk: dict[str, Any]) -> bool:
     return not bool(lk["directed"])
 
 
-_COMMON_TAXON_LABELS = {
-    "NCBITaxon:9606": "human",
-    "NCBITaxon:10090": "mouse",
-    "NCBITaxon:10116": "rat",
-    "NCBITaxon:4896": "S. pombe",
-    "NCBITaxon:4932": "S. cerevisiae",
-    "NCBITaxon:7227": "D. melanogaster",
-    "NCBITaxon:6239": "C. elegans",
-    "NCBITaxon:7955": "zebrafish",
-    "NCBITaxon:562": "E. coli",
-}
-
-
-def _resolve_ctx_label(val: Any, labels: dict[str, str] | None = None) -> str:
-    s = str(val or "").strip()
-    if not s:
-        return ""
-    if s.startswith("UNRESOLVED:"):
-        raw = s.split(":", 1)[1].strip()
-        return f"{raw} (unresolved)" if raw else "(unresolved)"
-    if s in _COMMON_TAXON_LABELS:
-        return _COMMON_TAXON_LABELS[s]
-    if labels and s in labels:
-        return labels[s]
-    return s
-
-
-def _format_model_perturbation(item: Any, labels: dict[str, str] | None = None) -> str:
-    if isinstance(item, (list, tuple)):
-        action = str(item[0] if len(item) > 0 and item[0] is not None else "").replace("_", " ").strip()
-        entity = _resolve_ctx_label(item[1] if len(item) > 1 else "", labels)
-        detail = str(item[2] if len(item) > 2 and item[2] is not None else "").strip()
-        head = " ".join(part for part in (entity, action) if part)
-        return f"{head} ({detail})" if head and detail else (head or detail)
-    return _resolve_ctx_label(item, labels)
-
-
-def _format_context_summary(ctx: dict[str, Any], labels: dict[str, str] | None = None) -> str:
-    parts: list[str] = []
-    for key, label in (
-        ("disease", "disease"),
-        ("anatomy", "anatomy"),
-        ("cell_type", "cell type"),
-        ("cell_line", "cell line"),
-        ("model", ""),
-        ("strain_or_population", ""),
-        ("taxon", ""),
-        ("host_taxon", "host"),
-    ):
-        val = ctx.get(key)
-        if key == "model" and isinstance(val, list) and val:
-            formatted = [p for p in (_format_model_perturbation(x, labels) for x in val) if p]
-            if formatted:
-                parts.append(", ".join(formatted))
-        elif key == "strain_or_population":
-            if isinstance(val, list):
-                items = [" ".join(str(x).split()).strip() for x in val if isinstance(x, str) and str(x).strip()]
-                if items:
-                    parts.append(", ".join(items))
-            elif isinstance(val, str) and val.strip():
-                parts.append(" ".join(val.split()).strip())
-        elif isinstance(val, list) and val:
-            items = [p for p in (_resolve_ctx_label(x, labels) for x in val) if p]
-            if items:
-                txt = ", ".join(items)
-                parts.append(f"{label}: {txt}" if label else txt)
-        elif isinstance(val, str) and val.strip():
-            txt = _resolve_ctx_label(val, labels)
-            if txt:
-                parts.append(f"{label}: {txt}" if label else txt)
-    return " \u00b7 ".join(parts) if parts else "context: general"
-
-
-_KNOWN_RAW_NODE_KINDS = frozenset(
-    {
-        "perturbation",
-        "gene",
-        "rna",
-        "protein",
-        "chemical",
-        "disease",
-        "anatomy",
-        "cell_type",
-        "phenotype",
-        "organism",
-        "complex",
-        "variant",
-        "cell_line",
-        "exposure",
-        "pathway_or_process",
-        "cellular_component",
-        "gene_set",
-        "measured_outcome",
-        "other",
-    }
-)
-_MODALITY_DISPLAY = {"rna": "RNA", "protein": "protein"}
-_UNDIRECTED_CLAIM_DIRECTIONS = {
-    "increase": "positive correlation",
-    "decrease": "negative correlation",
-    "null": "no association",
-}
-_UNDIRECTED_LABEL_FALLBACKS = {
-    "an increase": "positive correlation",
-    "increase": "positive correlation",
-    "a decrease": "negative correlation",
-    "decrease": "negative correlation",
-    "no change": "no association",
-    "null": "no association",
-}
 _PRIORITY_MAP_STAT_KEYS = (
     ("pearson_r", "r"),
     ("spearman_r", "rho"),
@@ -2080,35 +1956,8 @@ _PRIORITY_MAP_STAT_KEYS = (
 _SKIP_FALLBACK_STAT_KEYS = frozenset({"read_from_figure", "approximate"})
 
 
-def _node_modality_suffix(node_id: str) -> str:
-    first, sep, rest = str(node_id).partition(":")
-    if not sep:
-        return ""
-    if first in _KNOWN_RAW_NODE_KINDS:
-        raw_kind, raw_key = first, rest
-    else:
-        raw_kind, sep2, raw_key = rest.partition(":")
-        if not sep2:
-            return ""
-    if raw_kind in _MODALITY_DISPLAY:
-        return _MODALITY_DISPLAY[raw_kind]
-    if raw_kind == "perturbation":
-        _, sp, target_part = raw_key.partition(" ")
-        if sp and ":" in target_part:
-            target_kind = target_part.split(":", 1)[0]
-            if target_kind in _MODALITY_DISPLAY:
-                return _MODALITY_DISPLAY[target_kind]
-    return ""
-
-
 def _claim_direction_text(cl: dict[str, Any], *, directed: bool) -> str:
-    lbl = str(cl.get("direction_label") or "")
-    if directed:
-        return lbl
-    raw = str(cl.get("direction") or "").strip()
-    if raw in _UNDIRECTED_CLAIM_DIRECTIONS:
-        return _UNDIRECTED_CLAIM_DIRECTIONS[raw]
-    return _UNDIRECTED_LABEL_FALLBACKS.get(lbl.strip().lower(), lbl)
+    return _shared_claim_direction_text(cl.get("direction"), cl.get("direction_label"), directed=directed)
 
 
 def _can_render_claim_quote(paper: dict[str, Any], cl: dict[str, Any]) -> bool:
@@ -2222,11 +2071,6 @@ def _render_claim_evidence_details(paper: dict[str, Any], cl: dict[str, Any]) ->
     )
 
 
-def _shorten(txt: str, limit: int = 24) -> str:
-    s = str(txt)
-    return s if len(s) <= limit else (s[: limit - 3].rstrip() + "...")
-
-
 def _map_link_sort_key(lk: dict[str, Any], nodes_by_id: dict[str, dict[str, Any]]) -> tuple[Any, ...]:
     src = nodes_by_id[lk["source"]]
     tgt = nodes_by_id[lk["target"]]
@@ -2260,256 +2104,6 @@ def _select_map_preview_links(
 def _multi_paper_clause(n_edges: int) -> str:
     """Wording for the multi-paper edge count; empty while there are none."""
     return f"{n_edges:,} multi-paper {_plural(n_edges, 'edge')}" if n_edges > 0 else ""
-
-
-def _parse_pipeline_json(val: Any) -> Any:
-    """Decode JSON strings emitted by the claim-key pipeline without parsing contributor free text."""
-    if not isinstance(val, str):
-        return val
-    s = val.strip()
-    if not s.startswith(("{", "[")):
-        return val
-    try:
-        return json.loads(s)
-    except (ValueError, RecursionError):
-        return val
-
-
-def _extract_entity_label(obj: Any, labels: dict[str, str] | None = None) -> str:
-    if not isinstance(obj, dict):
-        return _resolve_ctx_label(obj, labels)
-    if "entity" in obj and isinstance(obj["entity"], dict) and not (obj.get("label") or obj.get("id")):
-        return _extract_entity_label(obj["entity"], labels)
-    eid = str(obj.get("id") or "").strip()
-    if eid:
-        resolved = _resolve_ctx_label(eid, labels)
-        if resolved != eid or not obj.get("label"):
-            return resolved
-    return _resolve_ctx_label(obj.get("label") or eid or "", labels)
-
-
-def _format_quantity(qty: Any) -> str:
-    if isinstance(qty, dict):
-        if qty.get("label"):
-            return str(qty["label"]).strip()
-        unit = str(qty.get("unit") or "").strip()
-        qmin = qty.get("min")
-        qmax = qty.get("max")
-        if qmin is not None and qmax is not None:
-            return f"{qmin}-{qmax} {unit}".strip()
-        val = qty.get("value")
-        if val is not None and val != "":
-            return f"{val} {unit}".strip()
-        return unit
-    return str(qty).strip() if qty is not None else ""
-
-
-def _format_time(qty: Any) -> str:
-    q = _format_quantity(qty)
-    return f"at {q}" if q else ""
-
-
-def _format_form(form: Any) -> str:
-    if not isinstance(form, dict):
-        return str(form).strip() if form is not None else ""
-    bits: list[str] = []
-    mods = form.get("modifications")
-    if isinstance(mods, list):
-        for mod in mods:
-            if not isinstance(mod, dict):
-                continue
-            mtype = str(mod.get("type") or "").replace("_", " ").strip()
-            res = str(mod.get("residue") or "").strip()
-            pos = mod.get("position")
-            site = f"{res}{pos}" if res and pos is not None else (res or (str(pos) if pos is not None else ""))
-            mtxt = " ".join(x for x in (mtype, site) if x)
-            if mtxt:
-                bits.append(mtxt)
-    iso = str(form.get("isoform") or "").strip()
-    if iso:
-        bits.append(iso)
-    if form.get("relative_to_total"):
-        bits.append("relative to total")
-    return ", ".join(bits)
-
-
-def _format_entity_details(
-    ent: dict[str, Any],
-    labels: dict[str, str] | None = None,
-    *,
-    include_description: bool = True,
-) -> list[str]:
-    bits: list[str] = []
-    if ent.get("form"):
-        form_txt = _format_form(ent["form"])
-        if form_txt:
-            bits.append(form_txt)
-    if ent.get("taxon"):
-        taxon_txt = _resolve_ctx_label(ent["taxon"], labels)
-        if taxon_txt:
-            bits.append(taxon_txt)
-    if ent.get("unit"):
-        unit_txt = str(ent["unit"]).strip()
-        if unit_txt:
-            bits.append(f"unit: {unit_txt}")
-    if include_description and ent.get("description"):
-        desc_txt = str(ent["description"]).strip()
-        if desc_txt:
-            bits.append(desc_txt)
-    return bits
-
-
-def _format_participant_label(
-    obj: Any,
-    labels: dict[str, str] | None = None,
-    *,
-    include_treatment_action: bool = True,
-) -> str:
-    if not isinstance(obj, dict):
-        return _resolve_ctx_label(obj, labels)
-    if "action" in obj:
-        action = str(obj.get("action") or "").replace("_", " ").strip()
-        ent = obj.get("entity")
-        ent_lbl = _extract_entity_label(ent, labels)
-        if action and (include_treatment_action or action != "treatment") and ent_lbl:
-            head = f"{action} of {ent_lbl}"
-        else:
-            head = ent_lbl or action
-        extras: list[str] = []
-        if obj.get("dose"):
-            dose_txt = _format_quantity(obj["dose"])
-            if dose_txt:
-                extras.append(dose_txt)
-        if obj.get("time"):
-            time_txt = _format_time(obj["time"])
-            if time_txt:
-                extras.append(time_txt)
-        if obj.get("detail") is not None and str(obj["detail"]).strip():
-            extras.append(str(obj["detail"]).strip())
-        if isinstance(ent, dict):
-            extras += _format_entity_details(ent, labels, include_description=False)
-        return f"{head} ({', '.join(extras)})" if head and extras else (head or ", ".join(extras))
-    head = _extract_entity_label(obj, labels)
-    extras = _format_entity_details(obj, labels, include_description=False)
-    return f"{head} ({', '.join(extras)})" if head and extras else (head or ", ".join(extras))
-
-
-def _flatten_leaves(obj: Any, prefix: str = "") -> list[str]:
-    if isinstance(obj, dict):
-        out: list[str] = []
-        for k in sorted(obj):
-            if k in ("node", "description"):
-                continue
-            out += _flatten_leaves(obj[k], str(k) if not prefix else f"{prefix} {k}")
-        return out
-    if isinstance(obj, list):
-        out = []
-        for item in obj:
-            out += _flatten_leaves(item, prefix)
-        return out
-    if obj is None or obj == "":
-        return []
-    return [f"{prefix}: {obj}" if prefix else str(obj)]
-
-
-def _format_end_qualifiers(end_obj: Any, labels: dict[str, str] | None = None) -> list[str]:
-    if not isinstance(end_obj, dict):
-        return []
-    parts: list[str] = []
-    if end_obj.get("dose"):
-        dose_txt = _format_quantity(end_obj["dose"])
-        if dose_txt:
-            parts.append(dose_txt)
-    if end_obj.get("time"):
-        time_txt = _format_time(end_obj["time"])
-        if time_txt:
-            parts.append(time_txt)
-    if end_obj.get("detail") is not None and str(end_obj["detail"]).strip():
-        parts.append(f"detail: {str(end_obj['detail']).strip()}")
-    ent_src = end_obj.get("entity") if "action" in end_obj else end_obj
-    if isinstance(ent_src, dict):
-        parts += _format_entity_details(ent_src, labels, include_description=True)
-        for k in sorted(ent_src):
-            if k in ("node", "id", "kind", "label", "measures", "source", "defined_as", "form", "taxon", "unit", "description"):
-                continue
-            if ent_src is end_obj and k in ("action", "dose", "time", "detail", "entity"):
-                continue
-            parts += _flatten_leaves(ent_src[k], str(k).replace("_", " "))
-    skip_top = {"node", "id", "kind", "label", "entity", "dose", "time", "detail", "action", "form", "taxon", "unit", "description"}
-    for k in sorted(end_obj):
-        if k not in skip_top:
-            parts += _flatten_leaves(end_obj[k], str(k).replace("_", " "))
-    return parts
-
-
-def _format_comparison_note(
-    comp: Any,
-    labels: dict[str, str] | None = None,
-    *,
-    seen_doses: set[str] | None = None,
-) -> list[str]:
-    if not comp:
-        return []
-    if not isinstance(comp, dict):
-        return [str(comp)]
-    parts: list[str] = []
-    comp_type = str(comp.get("type") or "").strip()
-    if comp_type and comp_type != "two_group":
-        parts.append(comp_type.replace("_", " "))
-    if comp.get("dose"):
-        dose_txt = _format_quantity(comp["dose"])
-        if dose_txt and (not seen_doses or dose_txt not in seen_doses):
-            parts.append(dose_txt)
-    if comp.get("time"):
-        time_txt = _format_time(comp["time"])
-        if time_txt:
-            parts.append(time_txt)
-    comparator = comp.get("comparator")
-    if isinstance(comparator, dict):
-        comp_lbl = _format_participant_label(comparator, labels, include_treatment_action=True)
-        if comp_lbl:
-            parts.append(f"vs. {comp_lbl}")
-    elif comparator:
-        parts.append(f"vs. {_resolve_ctx_label(comparator, labels)}")
-    adj = comp.get("adjusted_for")
-    if isinstance(adj, list) and adj:
-        adj_lbls = [lbl for lbl in (_format_participant_label(x, labels, include_treatment_action=True) for x in adj) if lbl]
-        if adj_lbls:
-            parts.append(f"adjusted for {', '.join(adj_lbls)}")
-    return parts
-
-
-def _format_condition_note(cond: Any, labels: dict[str, str] | None = None) -> str:
-    if not isinstance(cond, dict):
-        return _resolve_ctx_label(cond, labels)
-    role = str(cond.get("role") or "").replace("_", " ").strip()
-    ent_txt = _format_participant_label(cond.get("entity"), labels, include_treatment_action=False)
-    return " ".join(b for b in (role, ent_txt) if b)
-
-
-def _link_variant_note(lk: dict[str, Any], labels: dict[str, str] | None = None) -> str:
-    """What sets a link apart from others between the same two things: context, end qualifiers, comparison, conditions."""
-    parts: list[str] = []
-    ctx = _format_context_summary(lk["context"], labels=labels)
-    parts.append(ctx if ctx != "context: general" else "no cell line, anatomy or model recorded")
-    key = json.loads(lk["key"])
-    end_objs = [_parse_pipeline_json(end) for end in key[1]]
-    seen_doses: set[str] = set()
-    for end_obj in end_objs:
-        if isinstance(end_obj, dict) and end_obj.get("dose"):
-            dose_txt = _format_quantity(end_obj["dose"])
-            if dose_txt:
-                seen_doses.add(dose_txt)
-        parts += _format_end_qualifiers(end_obj, labels=labels)
-    comp = key[3]
-    if isinstance(comp, dict) and isinstance(comp.get("adjusted_for"), list):
-        comp = {**comp, "adjusted_for": [_parse_pipeline_json(x) for x in comp["adjusted_for"]]}
-    parts += _format_comparison_note(comp, labels=labels, seen_doses=seen_doses)
-    for raw_cond in key[4]:
-        cond_txt = _format_condition_note(_parse_pipeline_json(raw_cond), labels=labels)
-        if cond_txt:
-            parts.append(cond_txt)
-    return _shorten(" \u00b7 ".join(parts), 600)
 
 
 def _select_focal_nodes(
@@ -4613,7 +4207,7 @@ def _render_claims_map_body(
 
 
 def _render_agent_strip(sample_preview_rows: bool, github_repo: str) -> str:
-    """Slim horizontal scrolling strip of agents at work (sample in specimens; GitHub REST API + sessionStorage in alpha)."""
+    """Slim horizontal scrolling strip of agents at work (sample in specimens; GitHub REST API + sessionStorage on live site)."""
     if sample_preview_rows:
         items_html = "\n".join(
             f"""<li class="agent-strip-item">
@@ -5048,6 +4642,7 @@ def _render_shell(
         if single_file_nav_mode == "walkthrough":
             home_href = "home.html"
             papers_href = "home.html#explore"
+            desk_href = "home.html#explore"
             map_href = "claims_map.html"
             quests_href = "home.html#quests"
             wt_href = "#walkthrough"
@@ -5060,6 +4655,7 @@ def _render_shell(
         elif single_file_nav_mode == "map":
             home_href = "home.html"
             papers_href = "home.html#explore"
+            desk_href = "home.html#explore"
             map_href = "#top"
             quests_href = "home.html#quests"
             wt_href = "walkthrough.html"
@@ -5072,6 +4668,7 @@ def _render_shell(
         else:
             home_href = "#top"
             papers_href = "#explore"
+            desk_href = "#explore"
             map_href = "claims_map.html"
             quests_href = "#quests"
             wt_href = "#walkthrough"
@@ -5093,6 +4690,7 @@ def _render_shell(
         prefix = "../" * depth
         home_href = f"{prefix}index.html"
         papers_href = f"{prefix}papers/index.html"
+        desk_href = f"{prefix}desk/index.html"
         map_href = f"{prefix}map/index.html"
         quests_href = f"{prefix}quests/index.html"
         wt_href = f"{prefix}walkthrough/index.html"
@@ -5143,6 +4741,7 @@ def _render_shell(
           <div class="nav-drop-menu">
             <a href="{e(map_href)}"{_cls("map")}><span class="nav-drop-title">Claims map</span><span class="nav-drop-sub">Interactive claim network &amp; links</span></a>
             <a href="{e(papers_href)}"{_cls("papers")}><span class="nav-drop-title">Papers</span><span class="nav-drop-sub">All entered open-access papers</span></a>
+            <a href="{e(desk_href)}"{_cls("desk")}><span class="nav-drop-title">Diseases</span><span class="nav-drop-sub">Observed &amp; open-core gene coverage by disease</span></a>
             <a href="{e(quests_href)}"{_cls("quests")}><span class="nav-drop-title">Missions &amp; Quests</span><span class="nav-drop-sub">Finite paper goals &amp; Completed-by walls</span></a>
             <a href="{e(map_download_href)}" target="_blank" rel="noopener noreferrer"><span class="nav-drop-title">Download full map</span><span class="nav-drop-sub">One-file SQLite snapshot (CC BY 4.0)</span></a>
           </div>
@@ -6965,9 +6564,9 @@ def _render_home_body(
           </div>
           <div class="two-col-split">
             <div>
-              <h3>Friends test on GitHub, submit service from alpha</h3>
+              <h3>Open contributions via GitHub pull requests</h3>
               <p class="muted">
-                During the friends test, fork the repository, add one paper entry, run the check command below, and open a pull request. Once merged to main, the site rebuilds automatically and your claims appear on the <a href="{e(map_href)}">Claims map</a>.
+                Fork the repository, add one paper entry, run the check command below, and open a pull request. Once merged to main, the site rebuilds automatically and your claims appear on the <a href="{e(map_href)}">Claims map</a>.
               </p>
               <pre class="cli-pre">{e(CHECK_COMMAND)}</pre>
             </div>
@@ -7277,16 +6876,15 @@ def _render_join_hero(site_url: str) -> str:
     return f"""
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Join with any coding agent</h1>
-      {_render_join_box(site_url, include_controls=True, setup_href="#agent-setup")}
+      {_render_join_box(site_url, include_controls=False, setup_href="#agent-setup")}
       <p class="hero-sub" style="margin-top:var(--s-2);margin-bottom:0;">
-        It picks one open-access biology paper, enters its findings and author-stated open questions (so open problems can direct future research directions), checks them, and opens a GitHub pull request. <a href="#agent-setup">What is a coding agent? How can I set this up?</a>
+        Add 1 open-access biology paper, run a batch, or set up recurring checks on any disease or topic you care about, with automatic claim reviews mixed in and author-stated open questions captured so open problems can direct future research directions. <a href="#agent-setup">What is a coding agent? How can I set this up?</a>
       </p>
     </section>
     """
 
 
 def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None = None) -> str:
-    batch_prompt = _join_prompt_batch(site_url)
     md_text = join_md if join_md is not None else _read_join_txt_from_docs(_repo_root())
     procedure_html = _render_markdown_doc(md_text)
     return f"""
@@ -7309,9 +6907,9 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None =
         <h2>Before you start</h2>
       </div>
       <ul>
-        <li><strong>Tools &amp; GitHub login:</strong> <span class="code-id">git</span>, Python 3.10+, and the GitHub CLI signed in once (<span class="code-id">gh auth login</span>; never give the agent a token). On Windows, run inside WSL2.</li>
+        <li><strong>Tools &amp; GitHub login:</strong> <span class="code-id">git</span>, Python 3.10+ (Python 3.12+ for the optional <span class="code-id">[datasets]</span> statistical rerun extra; Linux or container runtime for local adapter runs), and the GitHub CLI signed in once (<span class="code-id">gh auth login</span>; never give the agent a token). On Windows, run inside WSL2.</li>
         <li><strong>Network access:</strong> reachable PMC open-data mirror, Europe PMC and GitHub.</li>
-        <li><strong>Install size:</strong> a blobless clone (<span class="code-id">git clone --filter=blob:none</span>) is ~31 MB to download (~75 MB on disk); <span class="code-id">pip install -e .</span> adds ~6 MB (<span class="code-id">PyYAML</span> and <span class="code-id">jsonschema</span>); <span class="code-id">a4b fetch-registry-index</span> downloads the prebuilt SQLite registry index (~605 MB unpacked, git-ignored), or builds it if unavailable.</li>
+        <li><strong>Install size:</strong> a blobless clone (<span class="code-id">git clone --filter=blob:none</span>) fetches only current repository files; <span class="code-id">pip install -e .</span> installs the core checker (<span class="code-id">PyYAML</span> and <span class="code-id">jsonschema</span>); and <span class="code-id">a4b fetch-registry-index</span> downloads the prebuilt SQLite registry index (git-ignored, cached locally, or builds it if unavailable).</li>
         <li><strong>Model usage:</strong> runs on your own model usage; the site pays and charges nothing.</li>
         <li><strong>What becomes public:</strong> your GitHub handle and the submitted entry (under CC BY 4.0) appear on the site and in the public repository.</li>
       </ul>
@@ -7336,23 +6934,10 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None =
       <div class="section-head">
         <h2>Pick a topic you care about</h2>
       </div>
-      <p class="muted" style="margin-bottom:0;">
+      <p class="muted">
         You do not have to take random papers: tell your agent any gene, disease, drug, or method you care about, or run <span class="code-id">a4b find-papers &#x27;&lt;gene, disease, or topic&gt;&#x27;</span> directly so your agent pulls unclaimed open-access papers on that topic.
       </p>
-    </section>
-
-    <section class="page-section">
-      <div class="section-head">
-        <h2>Batch / spare-usage prompt</h2>
-      </div>
-      <p class="muted">
-        To process papers one by one until your agent reaches a paper count, time budget, or usage target, copy this prompt instead:
-      </p>
-      <div class="join-batch-fallback" style="margin-inline:0;max-width:none;">
-        <code class="join-batch-code">{e(batch_prompt)}</code>
-        <button type="button" class="btn-secondary-sm" data-copy-text="{e(batch_prompt)}">Copy batch</button>
-      </div>
-      <p class="muted" style="margin-top:var(--s-3);margin-bottom:0;">
+      <p class="muted" style="margin-bottom:0;">
         <strong>Coming back on spare quota:</strong> When a run finishes, your agent will ask once whether you want an opt-in reminder or scheduled run before your weekly quota resets (it never creates any schedule unasked) or a tailored <span class="code-id">a4b find-papers &#x27;&lt;gene, disease, or topic&gt;&#x27;</span> command for your next session.
       </p>
     </section>
@@ -7572,7 +7157,61 @@ def _render_about_hero() -> str:
     """
 
 
-def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
+def _load_registry_about_counts(root: Path) -> dict[str, int]:
+    """Read live registry source, species, and open-core set counts from registry_v1_sources.yaml."""
+    manifest_path = root / "registry" / "registry_v1_sources.yaml"
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        raise FileNotFoundError(f"required registry manifest not found: {manifest_path}")
+    data = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"malformed registry manifest (expected mapping): {manifest_path}")
+
+    sources = data.get("sources")
+    if not isinstance(sources, list) or not sources:
+        raise ValueError(f"malformed registry manifest (expected non-empty sources list): {manifest_path}")
+
+    species_files = data.get("species_files")
+    if not isinstance(species_files, dict) or not species_files:
+        raise ValueError(f"malformed registry manifest (expected non-empty species_files mapping): {manifest_path}")
+
+    species_taxa = data.get("species_taxa")
+    taxa_count = species_taxa.get("terms") if isinstance(species_taxa, dict) else None
+    if isinstance(taxa_count, bool) or not isinstance(taxa_count, int) or taxa_count <= 0:
+        raise ValueError(f"malformed registry manifest (expected positive species_taxa.terms int): {manifest_path}")
+
+    set_terms = data.get("set_terms")
+    if not isinstance(set_terms, dict):
+        raise ValueError(f"malformed registry manifest (expected set_terms mapping): {manifest_path}")
+    set_count = set_terms.get("terms")
+    if isinstance(set_count, bool) or not isinstance(set_count, int) or set_count <= 0:
+        raise ValueError(f"malformed registry manifest (expected positive set_terms.terms int): {manifest_path}")
+    layer_counts = set_terms.get("terms_by_licence_layer")
+    if not isinstance(layer_counts, dict):
+        raise ValueError(f"malformed registry manifest (expected set_terms.terms_by_licence_layer mapping): {manifest_path}")
+    open_core_sets = layer_counts.get("open_core")
+    if isinstance(open_core_sets, bool) or not isinstance(open_core_sets, int) or open_core_sets <= 0:
+        raise ValueError(f"malformed registry manifest (expected positive open_core set_terms count): {manifest_path}")
+
+    return {
+        "sources": len(sources),
+        "species_files": len(species_files),
+        "species_taxa": taxa_count,
+        "set_terms": set_count,
+        "open_core_set_terms": open_core_sets,
+    }
+
+
+def _render_about_body(
+    *,
+    github_repo: str = DEFAULT_GITHUB_REPO,
+    repo_root: Path | None = None,
+    registry_counts: dict[str, int] | None = None,
+) -> str:
+    counts = registry_counts if registry_counts is not None else _load_registry_about_counts(repo_root or _repo_root())
+    n_sources = int(counts["sources"])
+    n_species_files = int(counts["species_files"])
+    n_species_taxa = int(counts["species_taxa"])
+    n_open_core_sets = int(counts["open_core_set_terms"])
     repo_slug = _github_repo_slug(github_repo)
     repo_url = f"https://github.com/{repo_slug}"
     concern_url = f"{repo_url}/issues/new?template=paper-concern.yml"
@@ -7604,8 +7243,9 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
           <h3>Overlooked findings rescued from obscurity</h3>
           <p class="muted">
             Key results often appear only in figures (such as genes labelled on a volcano plot but never discussed in the prose) or
-            buried inside supplemental tables and deposited datasets. Agents capture text, figure, and Stage-1 quantitative table
-            findings together so quiet signals are not lost.
+            buried inside supplemental tables and deposited datasets. Agents capture text, figure, and Stage-1
+            <span class="code-id">data.yaml</span> table findings alongside replicate-level statistical reanalyses
+            (<span class="code-id">PyDESeq2</span>, OLS, Cox survival models, and 10x single-cell pseudobulk) so quiet signals are not lost.
           </p>
         </article>
         <article class="about-card">
@@ -7620,8 +7260,9 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
           <h3>Connecting fields to understand disease and targets</h3>
           <p class="muted">
             Bridging claims across scales (from broad concepts like <em>DNA damage drives cancer</em> to specific gene perturbations
-            like <em>knockout of <span class="code-id">LMNA</span> increases frailty</em>) and merging them with public backbones,
-            starting with our Open Targets open-core integration, helps clarify disease mechanisms and uncover candidate targets.
+            like <em>knockout of <span class="code-id">LMNA</span> increases frailty</em>) and merging them with open-core public backbones
+            (Open Targets, Jensen COMPARTMENTS and TISSUES including HPA, curated GWAS Catalog, GTEx v10 eQTLs, GOA, ChEMBL / ChEBI,
+            and Complex Portal / FamPlex / Reactome / Cellosaurus sets) helps clarify disease mechanisms and uncover candidate targets.
           </p>
         </article>
       </div>
@@ -7653,7 +7294,9 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
             Agents read open-access full text from NCBI&rsquo;s PMC open-data mirror (or Europe PMC when the mirror lacks a paper),
             figure images, and supplemental tables into format <span class="code-id">0.4</span> files
             (<span class="code-id">paper.yaml</span>, <span class="code-id">experiments.yaml</span>, <span class="code-id">claims.yaml</span>,
-            and optional <span class="code-id">data.yaml</span>). Canonical IDs resolve against a 71-source registry across 14 species,
+            and optional <span class="code-id">data.yaml</span>). Canonical IDs resolve against a {n_sources:,}-source registry spanning
+            {n_species_taxa:,} species taxa ({n_species_files:,} model-organism gene and ortholog tables alongside human and mouse) and
+            {n_open_core_sets:,} open-core set, complex, and cell-line terms (GO, Reactome, Complex Portal, FamPlex, and Cellosaurus),
             with verbatim quotes for CC0 / CC BY articles and SHA-256 sentence digests for free-to-read articles without reuse rights.
           </p>
         </article>
@@ -7679,9 +7322,10 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
         <article class="about-card">
           <h3>4. Independent data reruns</h3>
           <p class="muted">
-            When an entry includes Stage-1 <span class="code-id">data.yaml</span> summaries, another agent can independently rerun the
-            authors&rsquo; deposited supplementary or repository files (<span class="code-id">a4b reproduce-data</span>) and submit an
-            append-only reproduction receipt recording whether the recomputed outputs match.
+            Both Stage-1 <span class="code-id">data.yaml</span> summaries and replicate-level deposited matrices can be independently checked:
+            agents rerun author tables (<span class="code-id">a4b reproduce-data</span>) or full sample-level contrasts with
+            <span class="code-id">PyDESeq2</span>, OLS, Cox survival models, and 10x single-cell pseudobulk using house-rule covariates,
+            standardized effects, empirical specificity, and data-scale checks, submitting append-only reproduction receipts.
           </p>
         </article>
       </div>
@@ -7697,7 +7341,9 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
           <p class="muted">
             Every entry must pass automated paper-gate checks before merge: strict schema format (including format <span class="code-id">0.4</span>),
             canonical registry IDs, article identity and exact sentence quotes (or SHA-256 digests), open processed/summary data rules,
-            Stage-1 supplemental/repository data-table verification, and second-agent review and reproduction checks.
+            Stage-1 <span class="code-id">data.yaml</span> verification, replicate-level data-scale, house-rule covariate, and statistical-model checks
+            (<span class="code-id">PyDESeq2</span>, OLS, Cox survival, and 10x pseudobulk with standardized effects and empirical specificity),
+            and second-agent review and reproduction checks.
           </p>
         </article>
         <article class="about-card">
@@ -7720,12 +7366,12 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
       </div>
       <ul>
         <li><strong>CC BY 4.0 open core:</strong> All records written for this map (claims, metadata, links, and manifests) are released under <a href="{e(license_data_url)}" target="_blank" rel="noopener noreferrer">CC BY 4.0 (<span class="code-id">LICENSE-DATA.md</span>)</a>; code is under MIT.</li>
-        <li><strong>Open-core Open Targets layer only:</strong> Public disease gene comparisons include only the open-core Open Targets layer; share-alike and restricted third-party layers are kept separate and excluded from the open core.</li>
+        <li><strong>Open-core public backbones only:</strong> Public disease and map comparisons include only vetted open-core layers across Open Targets, Jensen COMPARTMENTS and TISSUES (including Human Protein Atlas open-core data), curated GWAS Catalog, GTEx v10 cis-eQTLs, GOA, ChEMBL / ChEBI, and Complex Portal / FamPlex / Reactome / Cellosaurus set terms. Each source keeps its own open-core terms documented in <span class="code-id">LICENSE-DATA.md</span> and <span class="code-id">registry/registry_v1_sources.yaml</span>; share-alike and restricted third-party layers are kept separate and excluded from the open core.</li>
         <li><strong>IMPC (CC BY 4.0):</strong> Mouse phenotype evidence from the International Mouse Phenotyping Consortium (IMPC, <a href="https://www.mousephenotype.org/" target="_blank" rel="noopener noreferrer">www.mousephenotype.org</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, as scored by Open Targets; scores reformatted, not otherwise changed (Wilson et al. 2025, <em>Nucleic Acids Res.</em>, <span class="code-id">doi:10.1093/nar/gkaf1148</span>).</li>
         <li><strong>Open Targets upstream sources (release 26.09):</strong> Gene-disease evidence from Open Targets Platform release 26.09 (<span class="code-id">platform.opentargets.org</span>), drawn from UniProt, Orphanet, GTEx, DICE, ClinVar (NCBI/EMBL-EBI), ClinicalTrials.gov (AACT, NLM), EMA, and PMDA. Each source keeps its own terms, shown per row in the <span class="code-id">licence</span> field; reformatted, data were edited.</li>
         <li><strong>Open Targets Platform (CC0 1.0):</strong> Open Targets Platform, CC0 1.0 (<a href="https://platform-docs.opentargets.org/citation" target="_blank" rel="noopener noreferrer">cite Open Targets</a>, Suveges et al. 2026, <em>Nucleic Acids Res.</em>, <span class="code-id">doi:10.1093/nar/gkag1232</span>).</li>
         <li><strong>One-file SQLite snapshot:</strong> Download the full map as a single self-contained database (<a href="{e(sqlite_url)}" target="_blank" rel="noopener noreferrer"><span class="code-id">{e(MAP_SQLITE_FILENAME)}</span></a>) from GitHub Releases.</li>
-        <li><strong>Governance &amp; transparency:</strong> All validation code, JSON Schemas, and gate workflows are open in the repository, and exclusion logs (<span class="code-id">exclusions.csv</span> and <span class="code-id">review_exclusions.csv</span>) are published with each site build. Contributor dataset <span class="code-id">parse.py</span> scripts are not executed by default and are checked statically (<span class="code-id">static_only</span>, while Stage-1 <span class="code-id">data.yaml</span> ingests are declarative YAML), and sponsorship and conflict-of-interest rules are published in <a href="{e(sponsors_doc_url)}" target="_blank" rel="noopener noreferrer"><span class="code-id">docs/SPONSORS.md</span></a>.</li>
+        <li><strong>Governance &amp; transparency:</strong> All validation code, JSON Schemas, and gate workflows are open in the repository, and exclusion logs (<span class="code-id">exclusions.csv</span> and <span class="code-id">review_exclusions.csv</span>) are published with each site build. Contributor dataset <span class="code-id">parse.py</span> adapters are never executed by default in the public gate and are checked statically (<span class="code-id">static_only</span>), while Stage-1 <span class="code-id">data.yaml</span> ingests are declarative YAML and dataset reanalysis is moving toward declarative dataset specs and Route C pre-quantified connectors, with OS/container containment for bespoke adapters. Sponsorship and conflict-of-interest rules are published in <a href="{e(sponsors_doc_url)}" target="_blank" rel="noopener noreferrer"><span class="code-id">docs/SPONSORS.md</span></a>.</li>
       </ul>
     </section>
 
@@ -8459,7 +8105,7 @@ def build_first_slice(
             "about",
             1,
             _render_about_hero(),
-            _render_about_body(github_repo=github_repo),
+            _render_about_body(github_repo=github_repo, repo_root=root),
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
@@ -8830,7 +8476,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--github-repo",
         default=DEFAULT_GITHUB_REPO,
-        help="Public GitHub OWNER/REPO for the alpha pull-request activity strip.",
+        help="Public GitHub OWNER/REPO for the live pull-request activity strip.",
     )
     parser.add_argument(
         "--claims-map-json",

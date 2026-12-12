@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from a4b._common import (
+    SAFE_ENTRY_REL_RE as _SAFE_ENTRY_REL_RE,
+    collect_paper_first_commit_timestamps,
+)
 from a4b._sqlite import sqlite3
 import csv
 from datetime import datetime, timezone
@@ -43,7 +47,6 @@ DATA_LICENSE_NOTE = "CC BY 4.0 (see LICENSE-DATA.md)"
 _SHORT_SHA_RE = re.compile(r"^[0-9a-fA-F]{7,40}$")
 _GITHUB_REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 _RELEASE_TAG_RE = re.compile(r"^[A-Za-z0-9._-]+$")
-_SAFE_ENTRY_REL_RE = re.compile(r"^papers/[A-Za-z0-9._/-]+$")
 _PMCID_RE = re.compile(r"^PMC\d+$")
 _DOI_RE = re.compile(r"^10\.\d{4,9}/[A-Za-z0-9._;()/:-]+$")
 _MONDO_ID_RE = re.compile(r"^MONDO:\d+$")
@@ -404,88 +407,6 @@ def _read_method_perf_rows_from_papers_root(
                 )
             )
     return rows
-
-
-def _collect_paper_first_commit_timestamps(papers_root: Path | None) -> dict[str, int]:
-    """Return earliest git-add UTC epoch seconds keyed by relative folder and `papers/<rel>`."""
-    if papers_root is None or not papers_root.is_dir() or papers_root.is_symlink():
-        return {}
-    try:
-        rev = subprocess.run(
-            ["git", "-C", str(papers_root), "rev-parse", "--show-toplevel", "--is-shallow-repository"],
-            capture_output=True,
-            text=True,
-            timeout=5,
-            check=False,
-        )
-    except (OSError, subprocess.SubprocessError):
-        return {}
-    if rev.returncode != 0:
-        return {}
-    rev_lines = [ln.strip() for ln in rev.stdout.splitlines() if ln.strip()]
-    if len(rev_lines) < 2:
-        return {}
-    toplevel = Path(rev_lines[0]).resolve()
-    if rev_lines[1].lower() == "true":
-        return {}
-    resolved_pr = papers_root.resolve()
-    if not resolved_pr.is_relative_to(toplevel):
-        return {}
-    rel_pr = resolved_pr.relative_to(toplevel).as_posix()
-    pathspec = "." if rel_pr in ("", ".") else rel_pr
-    try:
-        log_res = subprocess.run(
-            [
-                "git",
-                "-C",
-                str(toplevel),
-                "log",
-                "-M",
-                "--diff-filter=A",
-                "--format=%ct",
-                "--name-only",
-                "--",
-                pathspec,
-            ],
-            capture_output=True,
-            text=True,
-            timeout=10,
-            check=False,
-        )
-    except (OSError, subprocess.SubprocessError):
-        return {}
-    if log_res.returncode != 0:
-        return {}
-
-    timestamps: dict[str, int] = {}
-    prefix = "" if pathspec == "." else f"{pathspec}/"
-    current_ts: int | None = None
-    for raw_line in log_res.stdout.splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        if line.isdigit():
-            current_ts = int(line)
-            continue
-        if current_ts is None:
-            continue
-        if prefix:
-            if not line.startswith(prefix):
-                continue
-            sub = line[len(prefix) :]
-        else:
-            sub = line
-        parts = sub.split("/")
-        if len(parts) < 2 or parts[-1] != "paper.yaml":
-            continue
-        rel_dir = "/".join(parts[:-1])
-        for key in (rel_dir, f"papers/{rel_dir}"):
-            if not _SAFE_ENTRY_REL_RE.fullmatch(f"papers/{rel_dir}"):
-                continue
-            prev = timestamps.get(key)
-            if prev is None or current_ts < prev:
-                timestamps[key] = current_ts
-    return timestamps
 
 
 def _resolve_paper_added_at(
@@ -915,7 +836,7 @@ def build_map_sqlite_release(
 
     stamp = _utc_timestamp_iso(built_at, root)
     commit = _resolve_build_commit(root, build_commit)
-    git_timestamps = _collect_paper_first_commit_timestamps(papers_root_path)
+    git_timestamps, _ = collect_paper_first_commit_timestamps(papers_root_path, include_bare_rel=True)
     paper_dir_rels: dict[str, str] = {}
     claim_feed_meta: dict[str, tuple[str | None, str | None, str | None]] = {}
     covered_claim_meta_pids: set[str] = set()

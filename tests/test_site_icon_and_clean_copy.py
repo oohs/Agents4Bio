@@ -91,6 +91,7 @@ def test_tagline_and_internal_format_jargon_removed_while_join_md_untouched(
         site_dir / "papers" / "index.html",
         site_dir / "map" / "index.html",
         site_dir / "walkthrough" / "index.html",
+        site_dir / "about" / "index.html",
         site_dir / "desk" / "index.html",
         site_dir / "points" / "index.html",
         site_dir / "join" / "index.html",
@@ -98,10 +99,13 @@ def test_tagline_and_internal_format_jargon_removed_while_join_md_untouched(
         spec_dir / "claims_map.html",
         spec_dir / "walkthrough.html",
     ]
+    prelaunch_re = re.compile(r"(friends\s+test|from\s+alpha|during\s+the\s+friends\s+test)", re.IGNORECASE)
     for page in pages:
         txt = page.read_text(encoding="utf-8")
         match = jargon_re.search(txt)
         assert match is None, f"unexpected jargon/tagline {match.group(0)!r} in {page}"
+        prelaunch_match = prelaunch_re.search(txt)
+        assert prelaunch_match is None, f"unexpected pre-launch copy {prelaunch_match.group(0)!r} in {page}"
         visible_txt = re.sub(r"<script.*?</script>|<style.*?</style>", " ", txt, flags=re.S)
         seed_match = visible_seed_re.search(visible_txt)
         assert seed_match is None, f"unexpected visitor-facing {seed_match.group(0)!r} in {page}"
@@ -116,3 +120,15 @@ def test_missing_favicon_fails_loudly(tmp_path: Path) -> None:
     empty_assets.mkdir()
     with pytest.raises(FileNotFoundError, match="favicon.svg"):
         web_build._load_favicon_assets(empty_assets)
+
+
+def test_about_registry_counts_fail_loudly_when_missing_or_malformed(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError, match="registry_v1_sources.yaml"):
+        web_build._load_registry_about_counts(tmp_path)
+
+    reg_dir = tmp_path / "registry"
+    reg_dir.mkdir()
+    manifest = reg_dir / "registry_v1_sources.yaml"
+    manifest.write_text("sources: []\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="sources"):
+        web_build._load_registry_about_counts(tmp_path)

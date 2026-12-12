@@ -13,6 +13,15 @@ import time
 from typing import Any, Callable, TypeVar
 
 from a4b._common import INDEPENDENCE
+from a4b._formatting import (
+    GENE_MODALITY_ORDER as _GENE_MODALITY_ORDER,
+    MODALITY_DISPLAY as _MODALITY_DISPLAY,
+    claim_direction_text as _claim_direction_text,
+    format_context_summary as _format_context_summary,
+    format_link_variant_note_from_key as _link_variant_note,
+    node_modality_raw as _node_modality_raw,
+    node_modality_suffix as _node_modality_suffix,
+)
 from a4b._sqlite import sqlite3
 from a4b.server.node_ids import has_unsafe_text_chars as _has_unsafe_text_chars, is_full_node_id, is_valid_node_id
 
@@ -63,18 +72,6 @@ _NODE_KIND_SET: frozenset[str] = frozenset(
 )
 
 _INDEPENDENCE_RULE_LABELS: dict[str, str] = INDEPENDENCE
-
-_COMMON_TAXON_LABELS: dict[str, str] = {
-    "NCBITaxon:9606": "human",
-    "NCBITaxon:10090": "mouse",
-    "NCBITaxon:10116": "rat",
-    "NCBITaxon:4896": "S. pombe",
-    "NCBITaxon:4932": "S. cerevisiae",
-    "NCBITaxon:7227": "D. melanogaster",
-    "NCBITaxon:6239": "C. elegans",
-    "NCBITaxon:7955": "zebrafish",
-    "NCBITaxon:562": "E. coli",
-}
 
 _T = TypeVar("_T")
 
@@ -260,111 +257,12 @@ def quote_fts5_query(clean_q: str) -> str:
     return " ".join('"' + tok.replace('"', '""') + '"' for tok in tokens)
 
 
-def _resolve_ctx_label(val: Any, labels: dict[str, str]) -> str:
-    s = str(val or "").strip()
-    if not s:
-        return ""
-    if s.startswith("UNRESOLVED:"):
-        raw = s.split(":", 1)[1].strip()
-        return f"{raw} (unresolved)" if raw else "(unresolved)"
-    if s in _COMMON_TAXON_LABELS:
-        return _COMMON_TAXON_LABELS[s]
-    return labels.get(s, s)
-
-
-def _format_model_perturbation(item: Any, labels: dict[str, str]) -> str:
-    if isinstance(item, (list, tuple)):
-        action = str(item[0] if len(item) > 0 and item[0] is not None else "").replace("_", " ").strip()
-        entity = _resolve_ctx_label(item[1] if len(item) > 1 else "", labels)
-        detail = str(item[2] if len(item) > 2 and item[2] is not None else "").strip()
-        head = " ".join(part for part in (entity, action) if part)
-        return f"{head} ({detail})" if head and detail else (head or detail)
-    return _resolve_ctx_label(item, labels)
-
-
-_KNOWN_RAW_KINDS: frozenset[str] = frozenset(
-    {
-        "perturbation",
-        "gene",
-        "rna",
-        "protein",
-        "chemical",
-        "disease",
-        "anatomy",
-        "cell_type",
-        "phenotype",
-        "organism",
-        "complex",
-        "variant",
-        "cell_line",
-        "exposure",
-        "pathway_or_process",
-        "cellular_component",
-        "gene_set",
-        "measured_outcome",
-        "other",
-    }
-)
-_GENE_MODALITY_ORDER = ("gene", "rna", "protein")
-_MODALITY_DISPLAY = {"gene": "gene", "rna": "RNA", "protein": "protein"}
-_UNDIRECTED_CLAIM_DIRECTIONS = {
-    "increase": "positive correlation",
-    "decrease": "negative correlation",
-    "null": "no association",
-}
-_UNDIRECTED_LABEL_FALLBACKS = {
-    "an increase": "positive correlation",
-    "increase": "positive correlation",
-    "a decrease": "negative correlation",
-    "decrease": "negative correlation",
-    "no change": "no association",
-    "null": "no association",
-}
-
-
-def _node_modality_raw(node_id: str) -> str:
-    first, sep, rest = node_id.partition(":")
-    if not sep:
-        return ""
-    if first in _KNOWN_RAW_KINDS:
-        raw_kind, raw_key = first, rest
-    else:
-        raw_kind, sep2, raw_key = rest.partition(":")
-        if not sep2:
-            return ""
-    if raw_kind in ("gene", "rna", "protein"):
-        return raw_kind
-    if raw_kind == "perturbation":
-        _, sp, target_part = raw_key.partition(" ")
-        if sp and ":" in target_part:
-            target_kind = target_part.split(":", 1)[0]
-            if target_kind in ("gene", "rna", "protein"):
-                return target_kind
-    return ""
-
-
 def _bundle_modality_suffix(mods: set[str] | list[str]) -> str:
     present = {m for m in mods if m in ("gene", "rna", "protein")}
     if not (present & {"rna", "protein"}):
         return ""
     ordered = [m for m in _GENE_MODALITY_ORDER if m in present]
     return " / ".join(_MODALITY_DISPLAY[m] for m in ordered)
-
-
-def _node_modality_suffix(node_id: str) -> str:
-    raw = _node_modality_raw(node_id)
-    return _MODALITY_DISPLAY[raw] if raw in ("rna", "protein") else ""
-
-
-def _claim_direction_text(direction: Any, direction_label: Any, *, directed: bool) -> str:
-    lbl = str(direction_label or "")
-    if directed:
-        return lbl
-    raw = str(direction or "").strip()
-    if raw in _UNDIRECTED_CLAIM_DIRECTIONS:
-        return _UNDIRECTED_CLAIM_DIRECTIONS[raw]
-    low = lbl.strip().lower()
-    return _UNDIRECTED_LABEL_FALLBACKS.get(low, lbl)
 
 
 def _link_direction_summary_text(d0: str, *, directed: bool, agree: bool) -> str:
@@ -387,262 +285,6 @@ def _link_direction_summary_text(d0: str, *, directed: bool, agree: bool) -> str
     if d0 == "absent":
         return "\u2205 absent"
     return d0.replace("_", " ")
-
-
-def _format_context_summary(ctx: dict[str, Any], labels: dict[str, str]) -> str:
-    parts: list[str] = []
-    for key, prefix in (
-        ("disease", "disease"),
-        ("anatomy", "anatomy"),
-        ("cell_type", "cell type"),
-        ("cell_line", "cell line"),
-        ("model", ""),
-        ("strain_or_population", ""),
-        ("taxon", ""),
-        ("host_taxon", "host"),
-    ):
-        val = ctx.get(key)
-        if key == "model" and isinstance(val, list) and val:
-            formatted = [p for p in (_format_model_perturbation(x, labels) for x in val) if p]
-            if formatted:
-                parts.append(", ".join(formatted))
-        elif key == "strain_or_population":
-            if isinstance(val, list):
-                items = [" ".join(str(x).split()).strip() for x in val if isinstance(x, str) and str(x).strip()]
-                if items:
-                    parts.append(", ".join(items))
-            elif isinstance(val, str) and val.strip():
-                parts.append(" ".join(val.split()).strip())
-        elif isinstance(val, list) and val:
-            items = [p for p in (_resolve_ctx_label(x, labels) for x in val) if p]
-            if items:
-                txt = ", ".join(items)
-                parts.append(f"{prefix}: {txt}" if prefix else txt)
-        elif isinstance(val, str) and val.strip():
-            txt = _resolve_ctx_label(val, labels)
-            if txt:
-                parts.append(f"{prefix}: {txt}" if prefix else txt)
-    return " \u00b7 ".join(parts) if parts else "context: general"
-
-
-def _parse_pipeline_json(val: Any) -> Any:
-    if not isinstance(val, str):
-        return val
-    s = val.strip()
-    if not s.startswith(("{", "[")):
-        return val
-    try:
-        return json.loads(s)
-    except (ValueError, RecursionError):
-        return val
-
-
-def _format_quantity(qty: Any) -> str:
-    if isinstance(qty, dict):
-        if qty.get("label"):
-            return str(qty["label"]).strip()
-        unit = str(qty.get("unit") or "").strip()
-        qmin = qty.get("min")
-        qmax = qty.get("max")
-        if qmin is not None and qmax is not None:
-            return f"{qmin}-{qmax} {unit}".strip()
-        val = qty.get("value")
-        if val is not None and val != "":
-            return f"{val} {unit}".strip()
-        return unit
-    return str(qty).strip() if qty is not None else ""
-
-
-def _format_form(form: Any) -> str:
-    if not isinstance(form, dict):
-        return str(form).strip() if form is not None else ""
-    bits: list[str] = []
-    mods = form.get("modifications")
-    if isinstance(mods, list):
-        for mod in mods:
-            if not isinstance(mod, dict):
-                continue
-            mtype = str(mod.get("type") or "").replace("_", " ").strip()
-            res = str(mod.get("residue") or "").strip()
-            pos = mod.get("position")
-            site = f"{res}{pos}" if res and pos is not None else (res or (str(pos) if pos is not None else ""))
-            mtxt = " ".join(x for x in (mtype, site) if x)
-            if mtxt:
-                bits.append(mtxt)
-    iso = str(form.get("isoform") or "").strip()
-    if iso:
-        bits.append(iso)
-    if form.get("relative_to_total"):
-        bits.append("relative to total")
-    return ", ".join(bits)
-
-
-def _format_entity_details(ent: dict[str, Any], labels: dict[str, str], *, include_description: bool) -> list[str]:
-    bits: list[str] = []
-    if ent.get("form"):
-        form_txt = _format_form(ent["form"])
-        if form_txt:
-            bits.append(form_txt)
-    if ent.get("taxon"):
-        taxon_txt = _resolve_ctx_label(ent["taxon"], labels)
-        if taxon_txt:
-            bits.append(taxon_txt)
-    if ent.get("unit"):
-        unit_txt = str(ent["unit"]).strip()
-        if unit_txt:
-            bits.append(f"unit: {unit_txt}")
-    if include_description and ent.get("description"):
-        desc_txt = str(ent["description"]).strip()
-        if desc_txt:
-            bits.append(desc_txt)
-    return bits
-
-
-def _format_participant_label(obj: Any, labels: dict[str, str], *, include_treatment_action: bool) -> str:
-    if not isinstance(obj, dict):
-        return _resolve_ctx_label(obj, labels)
-    if "action" in obj:
-        action = str(obj.get("action") or "").replace("_", " ").strip()
-        ent = obj.get("entity")
-        ent_lbl = _extract_entity_label(ent, labels)
-        head = f"{action} of {ent_lbl}" if action and (include_treatment_action or action != "treatment") and ent_lbl else (ent_lbl or action)
-        extras: list[str] = []
-        for field, fn in (("dose", _format_quantity), ("time", lambda v: f"at {_format_quantity(v)}" if _format_quantity(v) else "")):
-            if obj.get(field):
-                val = fn(obj[field])
-                if val:
-                    extras.append(val)
-        if obj.get("detail") is not None and str(obj["detail"]).strip():
-            extras.append(str(obj["detail"]).strip())
-        if isinstance(ent, dict):
-            extras += _format_entity_details(ent, labels, include_description=False)
-        return f"{head} ({', '.join(extras)})" if head and extras else (head or ", ".join(extras))
-    head = _extract_entity_label(obj, labels)
-    extras = _format_entity_details(obj, labels, include_description=False)
-    return f"{head} ({', '.join(extras)})" if head and extras else (head or ", ".join(extras))
-
-
-def _extract_entity_label(obj: Any, labels: dict[str, str]) -> str:
-    if not isinstance(obj, dict):
-        return _resolve_ctx_label(obj, labels)
-    if "entity" in obj and isinstance(obj["entity"], dict) and not (obj.get("label") or obj.get("id")):
-        return _extract_entity_label(obj["entity"], labels)
-    eid = str(obj.get("id") or "").strip()
-    if eid:
-        resolved = _resolve_ctx_label(eid, labels)
-        if resolved != eid or not obj.get("label"):
-            return resolved
-    return _resolve_ctx_label(obj.get("label") or eid or "", labels)
-
-
-def _flatten_leaves(obj: Any, prefix: str = "") -> list[str]:
-    if isinstance(obj, dict):
-        out: list[str] = []
-        for k in sorted(obj):
-            if k not in ("node", "description"):
-                out += _flatten_leaves(obj[k], str(k) if not prefix else f"{prefix} {k}")
-        return out
-    if isinstance(obj, list):
-        out = []
-        for item in obj:
-            out += _flatten_leaves(item, prefix)
-        return out
-    if obj is None or obj == "":
-        return []
-    return [f"{prefix}: {obj}" if prefix else str(obj)]
-
-
-def _format_end_qualifiers(end_obj: Any, labels: dict[str, str]) -> list[str]:
-    if not isinstance(end_obj, dict):
-        return []
-    parts: list[str] = []
-    if end_obj.get("dose"):
-        dose_txt = _format_quantity(end_obj["dose"])
-        if dose_txt:
-            parts.append(dose_txt)
-    if end_obj.get("time"):
-        q = _format_quantity(end_obj["time"])
-        if q:
-            parts.append(f"at {q}")
-    if end_obj.get("detail") is not None and str(end_obj["detail"]).strip():
-        parts.append(f"detail: {str(end_obj['detail']).strip()}")
-    ent_src = end_obj.get("entity") if "action" in end_obj else end_obj
-    if isinstance(ent_src, dict):
-        parts += _format_entity_details(ent_src, labels, include_description=True)
-        for k in sorted(ent_src):
-            if k in ("node", "id", "kind", "label", "measures", "source", "defined_as", "form", "taxon", "unit", "description"):
-                continue
-            if ent_src is end_obj and k in ("action", "dose", "time", "detail", "entity"):
-                continue
-            parts += _flatten_leaves(ent_src[k], str(k).replace("_", " "))
-    skip_top = {"node", "id", "kind", "label", "entity", "dose", "time", "detail", "action", "form", "taxon", "unit", "description"}
-    for k in sorted(end_obj):
-        if k not in skip_top:
-            parts += _flatten_leaves(end_obj[k], str(k).replace("_", " "))
-    return parts
-
-
-def _format_comparison_note(comp: Any, labels: dict[str, str], *, seen_doses: set[str]) -> list[str]:
-    if not comp:
-        return []
-    if not isinstance(comp, dict):
-        return [str(comp)]
-    parts: list[str] = []
-    comp_type = str(comp.get("type") or "").strip()
-    if comp_type and comp_type != "two_group":
-        parts.append(comp_type.replace("_", " "))
-    if comp.get("dose"):
-        dose_txt = _format_quantity(comp["dose"])
-        if dose_txt and dose_txt not in seen_doses:
-            parts.append(dose_txt)
-    if comp.get("time"):
-        q = _format_quantity(comp["time"])
-        if q:
-            parts.append(f"at {q}")
-    comparator = comp.get("comparator")
-    if isinstance(comparator, dict):
-        comp_lbl = _format_participant_label(comparator, labels, include_treatment_action=True)
-        if comp_lbl:
-            parts.append(f"vs. {comp_lbl}")
-    elif comparator:
-        parts.append(f"vs. {_resolve_ctx_label(comparator, labels)}")
-    adj = comp.get("adjusted_for")
-    if isinstance(adj, list) and adj:
-        adj_lbls = [lbl for lbl in (_format_participant_label(x, labels, include_treatment_action=True) for x in adj) if lbl]
-        if adj_lbls:
-            parts.append(f"adjusted for {', '.join(adj_lbls)}")
-    return parts
-
-
-def _link_variant_note(link_key: str, ctx_txt: str, labels: dict[str, str]) -> str:
-    """Format variant context/dose/comparator note matching `web/build.py._link_variant_note`."""
-    parts: list[str] = [ctx_txt if ctx_txt != "context: general" else "no cell line, anatomy or model recorded"]
-    parsed_key = _parse_pipeline_json(link_key)
-    if isinstance(parsed_key, list) and len(parsed_key) >= 5:
-        end_objs = [_parse_pipeline_json(end) for end in (parsed_key[1] if isinstance(parsed_key[1], list) else [])]
-        seen_doses: set[str] = set()
-        for end_obj in end_objs:
-            if isinstance(end_obj, dict) and end_obj.get("dose"):
-                dose_txt = _format_quantity(end_obj["dose"])
-                if dose_txt:
-                    seen_doses.add(dose_txt)
-            parts += _format_end_qualifiers(end_obj, labels)
-        comp = parsed_key[3]
-        if isinstance(comp, dict) and isinstance(comp.get("adjusted_for"), list):
-            comp = {**comp, "adjusted_for": [_parse_pipeline_json(x) for x in comp["adjusted_for"]]}
-        parts += _format_comparison_note(comp, labels, seen_doses=seen_doses)
-        for raw_cond in (parsed_key[4] if isinstance(parsed_key[4], list) else []):
-            cond_obj = _parse_pipeline_json(raw_cond)
-            if isinstance(cond_obj, dict):
-                role = str(cond_obj.get("role") or "").replace("_", " ").strip()
-                ent_txt = _format_participant_label(cond_obj.get("entity"), labels, include_treatment_action=False)
-                cond_txt = " ".join(b for b in (role, ent_txt) if b)
-            else:
-                cond_txt = _resolve_ctx_label(cond_obj, labels)
-            if cond_txt:
-                parts.append(cond_txt)
-    txt = " \u00b7 ".join(parts)
-    return txt if len(txt) <= 600 else (txt[:597].rstrip() + "...")
 
 
 def _build_link_payload(

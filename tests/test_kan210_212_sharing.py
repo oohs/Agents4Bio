@@ -110,6 +110,8 @@ def test_og_card_asset_is_lightweight_png_and_copied_to_dist(tmp_path: Path, vie
     shutil.copytree(REPO_ROOT / "schema", fake_repo / "schema")
     shutil.copytree(REPO_ROOT / "src", fake_repo / "src")
     shutil.copytree(REPO_ROOT / "tests" / "fixtures", fake_repo / "tests" / "fixtures")
+    (fake_repo / "registry").mkdir()
+    shutil.copy2(REPO_ROOT / "registry" / "registry_v1_sources.yaml", fake_repo / "registry" / "registry_v1_sources.yaml")
     updated_og = raw + b"\x00updated"
     (fake_repo / "web" / "assets" / "og-card.png").write_bytes(updated_og)
     updated_hash = hashlib.sha256(updated_og).hexdigest()[:8]

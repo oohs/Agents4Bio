@@ -14,7 +14,6 @@ import argparse
 import collections
 import csv
 import hashlib
-import io
 import json
 import math
 import os
@@ -823,7 +822,10 @@ def _verify_parquet_payloads(
     direct_allowed = allowed_sources - {"open_targets"} - VARIANT_ONLY_SOURCES
     for pq_fname, tbl_name in DATA_TABLE_PAIRS:
         raw_bytes = _read_regular_file(root / pq_fname)
-        pq_tbl = pq.read_table(io.BytesIO(raw_bytes))
+        sink = pa.BufferOutputStream()
+        sink.write(raw_bytes)
+        abuf = sink.getvalue()
+        pq_tbl = pq.read_table(pa.BufferReader(abuf))
         sql_cols, sql_canon = canonical_by_table[tbl_name]
         got_fields = [
             (
@@ -841,7 +843,7 @@ def _verify_parquet_payloads(
             raise ValueError(
                 f"{root / pq_fname} contains unexpected Parquet schema metadata keys: {extra_meta_keys}"
             )
-        file_meta = pq.read_metadata(io.BytesIO(raw_bytes)).metadata
+        file_meta = pq.read_metadata(pa.BufferReader(abuf)).metadata
         extra_file_meta = sorted(set(file_meta or {}) - {b"ARROW:schema"})
         if extra_file_meta:
             raise ValueError(
