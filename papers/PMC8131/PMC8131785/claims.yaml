@@ -1,0 +1,91 @@
+schema_version: '0.4'
+paper_id: PMC8131785
+claims:
+- claim_id: PMC8131785.c01
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: Pragmatic application of the Dubey percentile estimator to two maximum reported lifespans
+  task:
+    label: Estimate Weibull shape c and its confidence interval from two largest last-observed ages
+      and sample size
+  comparison_outcome: standalone
+  metrics:
+  - name: Coverage of nominal 95% interval for the known true Weibull shape parameter
+    higher_is_better: true
+    method_value: 80.4
+    unit: percent of simulated datasets
+  significance: not_tested
+  evaluation_split: synthetic_or_simulation
+  split_notes: 100,000 generated datasets under the specified Weibull/recovery assumptions. This is
+    synthetic validation, not independent empirical survival validation in 100,000 birds. The 1,000
+    points in Figure 2a are display subsampling.
+  is_authors_own_method: true
+  context_id: ctx_simulation
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a–d (benchmark displays; exact coverage is stated in text)
+    quote: The 95% confidence interval, calculated by the percentile estimator, has an 80.4% probability
+      of containing the real value of “c.”
+  notes: The structured metric is interval containment, for which the authors seek a high probability;
+    80.4% is lower than nominal 95% and no coverage test or uncertainty is supplied. The calibration
+    coefficient is 0.913 ± 0.004 (SE), t(99,998)=219.05, P<.001. Figure 2a labels Ln(true c) and Ln(estimated
+    aging rate); do not interpret 0.913 as a raw-unit slope. That P tests the calibration association,
+    not coverage, unbiasedness or equivalence to slope 1. Coverage-group standardized mean differences
+    are −0.175 for true shape c, −0.017 for scale b, and 0.040 for simulated sample size (Figure 2b–d).
+    These exact signed/optimum-based diagnostics are retained in notes because higher_is_better cannot
+    faithfully encode an optimum of 1 or 0; no transformed error metric is computed. The underlying
+    percentile estimator is Dubey’s (1967); the authors’ contribution is this pragmatic reported-lifespan
+    application. Model assumptions constrain external validity.
+- claim_id: PMC8131785.c02
+  subject:
+    kind: measured_outcome
+    label: estimated Weibull shape parameter c-hat, termed aging rate
+    measures:
+      kind: phenotype
+      label: aging
+      id: EFO:0022597
+    unit: dimensionless shape parameter
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: body mass
+    unit: g
+  direction: decrease
+  context_id: ctx_birds
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3; Appendix S1
+    quote: The aging rate slightly decreased as the body mass increased (Figure 3). However, the coefficient
+      −0.039 ± 0.049 was not significantly different from 0 (z = −0.798, p = .425).
+  significance: not_significant
+  comparison:
+    type: continuous
+  reported_stats:
+    test: precision-weighted linear regression of Ln estimated shape parameter on Ln adult body mass
+    coefficient: -0.039
+    coefficient_se: 0.049
+    z: -0.798
+    p_value: 0.425
+    species_n: 246
+    overall_shape_estimate_mean: 2.79
+    overall_shape_estimate_mean_se: 0.49
+  notes: The explicitly stated negative trend is retained under Rule 6 despite nonsignificance; no
+    significant association or equivalence is asserted. The coefficient is on a natural-log/natural-log
+    scale. The 2.79 ± 0.49 summary is the across-species mean ± SE of estimated shape, distinct from
+    species-level SDs used for precision weighting. SD on the log scale is approximated by SD(c-hat)/c-hat;
+    no unreported weight formula or additional covariate adjustment is supplied. c-hat is a mortality-model
+    surrogate, not directly observed senescence or physiology. Age at first reproduction is a proxy
+    for senescent onset, constant prime-age mortality is omitted, uniform post-banding recovery time
+    and at-most-one recovery are assumed, and all-stage recovery counts may overstate the relevant
+    senescent sample size. No phylogenetic correction or causal intervention was reported. Appendix
+    S1 is an author-computed grid; its rows were read without recomputing this fit.

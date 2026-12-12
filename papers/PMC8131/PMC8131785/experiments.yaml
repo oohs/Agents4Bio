@@ -1,0 +1,66 @@
+schema_version: '0.4'
+paper_id: PMC8131785
+models: []
+contexts:
+- context_id: ctx_simulation
+  taxon: NCBITaxon:8782
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Synthetic time after senescent onset. Location a=0; Weibull scale b sampled uniformly
+    from 1–15 and shape c from 0.03–10. These are assumed simulation parameters, not measured bird
+    ages or physiology.
+  strain_or_population: 100,000 simulated lifespan datasets; each contains 100–100,000 simulated individuals.
+    Reported age is sampled uniformly between zero and each simulated true lifespan. Only the two
+    largest reported ages are used. Taxon Aves denotes the intended application, not actual experimental
+    animals.
+- context_id: ctx_birds
+  taxon: NCBITaxon:8782
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: 246 wild-bird species. Reported lifespan means age last seen/caught, with remaining
+    life unknown. First reproduction is assumed to mark senescent onset; Weibull fit to each species
+    is not empirically tested.
+  strain_or_population: EURING lifespan version 5 April 2017; recovery counts approximately 2015.
+    Two oldest records/species; recoveries range 3–375,858. Adult body mass from Dunning (2008), first
+    reproduction from Møller (2006). No phylogenetic adjustment. Derived shape c is dimensionless,
+    not a directly measured physiological rate.
+experiments:
+- experiment_id: e01
+  locator: Methods, Simulation data; Results; Figure 2a–d. Dubey percentile-estimator application
+    to the two largest simulated reported ages; known true Weibull parameters permit synthetic calibration/coverage
+    assessment. Figure 2a displays only 1,000 selected datasets on log/log axes. No simulated dataset
+    file is declared.
+  assay: UNRESOLVED:Weibull percentile estimator of aging rate
+  design: simulation
+  context_id: ctx_simulation
+  reported_n: 100,000 simulated datasets; 100–100,000 simulated individuals/dataset; 1,000 datasets
+    displayed in Figure 2a
+  reported_unit: population
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e02
+  locator: Methods, Aging rate against body mass; Results; Figure 3; Appendix S1. Estimated shape
+    c and adult mass are Ln-transformed for precision-weighted regression. The authors add 10 days
+    to the longest record for 9 species tied at monthly resolution. Recovery effort enters the estimator/precision,
+    not a separate regression covariate. Exact weight formula is not stated.
+  assay: UNRESOLVED:Weibull percentile estimator of aging rate
+  design: in_silico_reanalysis
+  context_id: ctx_birds
+  reported_n: 246 species; 2 oldest reported-lifespan records/species; 3–375,858 recoveries/species;
+    no individual survival cohort newly observed
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: ECE3-11-5682-s001.csv (Appendix S1; 246 species rows and 8 columns)
+  datasets:
+  - use: reused
+    described_as: EURING European Longevity Records, two oldest reported individuals per bird species,
+      and number of ringing recoveries
+    source_kind: repository
+    repository: EURING
+    locatable: false
