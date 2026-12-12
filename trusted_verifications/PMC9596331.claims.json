@@ -1,0 +1,87 @@
+{
+  "access_status": "open_access_reuse",
+  "claims": {
+    "PMC9596331.c01": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c02": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c03": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c04": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c05": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c06": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c07": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c08": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c09": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c10": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c11": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c12": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c13": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c14": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c15": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c16": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c17": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c18": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC9596331.c19": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    }
+  },
+  "claims_content_sha256": "127d7f1d8593399234255e681f8e5371ed0d8309904267c730ee4585f28015e0",
+  "identity": "checked against the article's own identifiers",
+  "paper_id": "PMC9596331",
+  "paper_source": "pmc-mirror:PMC9596331.1",
+  "schema_version": "claim-verification-0.1",
+  "text_source": "fetched"
+}
