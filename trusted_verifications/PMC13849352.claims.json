@@ -1,0 +1,115 @@
+{
+  "access_status": "open_access_reuse",
+  "claims": {
+    "PMC13849352.c01": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c02": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c03": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c04": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c05": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c06": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c07": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c08": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c09": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c10": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c11": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c12": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c13": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c14": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c15": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c16": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c17": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c18": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c19": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c20": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c21": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c22": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c23": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c24": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c25": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    },
+    "PMC13849352.c26": {
+      "grounded_quote": true,
+      "status": "machine_verified"
+    }
+  },
+  "claims_content_sha256": "2eeae765a968ce5ee28bffa37f59657bd24bde8858fd3a7417a91ddb19aa0ab6",
+  "identity": "checked against the article's own identifiers",
+  "paper_id": "PMC13849352",
+  "paper_source": "pmc-mirror:PMC13849352.1",
+  "schema_version": "claim-verification-0.1",
+  "text_source": "fetched"
+}
