@@ -1,0 +1,123 @@
+schema_version: '0.4'
+paper_id: PMC9596331
+models: []
+contexts:
+- context_id: ctx_birds
+  taxon: NCBITaxon:8782
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: erythrocyte
+    id: CL:0000232
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Published adult erythrocyte telomere measurements; ages 0–1 years excluded when estimating
+    TROC. Maximum lifespan in nature is a species trait, not each sampled bird's age. Mean adult female
+    mass is the size variable; telomere-cohort sex is not established.
+  strain_or_population: 30 bird species with complete comparative data. Analysis reuses empirical TRF/Q-FISH
+    telomere measurements, not simulated observations. Appendix S1 mixes Long/Trans source-study labels
+    and experimental histories; this species-summary analysis is observational. Multiple sources per species
+    are averaged. In-silico denotes reanalysis; animal counts and technical replication are not supplied
+    here.
+experiments:
+- experiment_id: e01
+  locator: Methods; Results; Figure 2; Appendix S1. Ordinary regression and Pearson correlations of published
+    species summaries. Both maximum lifespan and female mass are log-transformed (base unstated); regression
+    fitted values and residuals define mass-predicted and mass-independent lifespan. Adult telomere length/TROC
+    come from TRF or Q-FISH literature, not new assays. Appendix aTROC has no unit legend; Methods states
+    kb/year. No rescaling or new fits were performed.
+  assay: UNRESOLVED:Pearson correlation and linear regression analysis
+  design: in_silico_reanalysis
+  context_id: ctx_birds
+  reported_n: 30 species; published species summaries; source bird/sample counts and technical replication
+    not specified in this reanalysis
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: ECE3-12-e9364-s001.xlsx, Appendix S1, ESM-July2022; species summaries and source
+      references
+  datasets:
+  - dataset_id: dryad_pnvx0k6rc
+    repository: Dryad
+    use: deposited
+    described_as: Published species-summary data, also supplied in Appendix S1; DOI 10.5061/dryad.pnvx0k6rc
+    source_kind: repository
+    locatable: true
+  - repository: AnAge
+    use: reused
+    described_as: Life-history reference listed in Appendix S1 alongside published avian biology sources;
+      this paper does not identify an accession or version
+    source_kind: repository
+    locatable: false
+- experiment_id: e02
+  locator: Methods; Results; Figure 1 (tree). MCMCglmm estimates rho, the proportion of each trait's variance
+    statistically accounted for by the phylogenetic matrix, with 95% credible intervals. This is phylogenetic
+    signal estimation, not a telomere intervention or a formal test of zero signal. Body mass also represents
+    the mass-predicted lifespan component.
+  assay: UNRESOLVED:Bayesian phylogenetic mixed-model analysis
+  design: comparative_phylogenetic
+  context_id: ctx_birds
+  reported_n: 30 species; published species summaries; source bird/sample counts and technical replication
+    not specified in this reanalysis
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: ECE3-12-e9364-s001.xlsx, Appendix S1, ESM-July2022; species summaries and source
+      references
+  datasets:
+  - dataset_id: dryad_pnvx0k6rc
+    repository: Dryad
+    use: deposited
+    described_as: Published species-summary data, also supplied in Appendix S1; DOI 10.5061/dryad.pnvx0k6rc
+    source_kind: repository
+    locatable: true
+  - repository: AnAge
+    use: reused
+    described_as: Life-history reference listed in Appendix S1 alongside published avian biology sources;
+      this paper does not identify an accession or version
+    source_kind: repository
+    locatable: false
+  - repository: BirdTree
+    use: reused
+    described_as: 100 avian phylogenetic trees used to obtain the consensus phylogeny; coalescent branch
+      lengths estimate relative divergence times
+    source_kind: web_tool
+    locatable: false
+- experiment_id: e03
+  locator: Methods; Results; Figure 2 triangles. MCMCglmm produces phylogeny-adjusted correlations, distinct
+    from unadjusted Pearson coefficients and raw-correlation confidence boxes. Mass-predicted lifespan
+    and mass-independent residuals were derived from the log-lifespan/log-mass regression before these
+    correlations; they are not separate directly measured longevity outcomes. Reported adjusted intervals
+    are kept distinct from raw Figure 2 boxes.
+  assay: UNRESOLVED:Bayesian phylogenetic mixed-model analysis
+  design: comparative_phylogenetic
+  context_id: ctx_birds
+  reported_n: 30 species; published species summaries; source bird/sample counts and technical replication
+    not specified in this reanalysis
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: ECE3-12-e9364-s001.xlsx, Appendix S1, ESM-July2022; species summaries and source
+      references
+  datasets:
+  - dataset_id: dryad_pnvx0k6rc
+    repository: Dryad
+    use: deposited
+    described_as: Published species-summary data, also supplied in Appendix S1; DOI 10.5061/dryad.pnvx0k6rc
+    source_kind: repository
+    locatable: true
+  - repository: AnAge
+    use: reused
+    described_as: Life-history reference listed in Appendix S1 alongside published avian biology sources;
+      this paper does not identify an accession or version
+    source_kind: repository
+    locatable: false
+  - repository: BirdTree
+    use: reused
+    described_as: 100 avian phylogenetic trees used to obtain the consensus phylogeny; coalescent branch
+      lengths estimate relative divergence times
+    source_kind: web_tool
+    locatable: false
