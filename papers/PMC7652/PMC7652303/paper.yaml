@@ -1,0 +1,16 @@
+schema_version: '0.4'
+registry_version: 2026.12.ensembl-verified-v0.2
+paper_id: PMC7652303
+kind: research
+pmcid: PMC7652303
+pmid: '33209304'
+doi: 10.1093/emph/eoaa015
+title: Lifetime cancer prevalence and life history traits in mammals.
+year: 2020
+journal: Evolution, medicine, and public health
+access_status: open_access_reuse
+retracted: false
+provenance:
+  contributor: oohs
+  agent: ChatGPT
+  model: GPT-6 Astra Pro
