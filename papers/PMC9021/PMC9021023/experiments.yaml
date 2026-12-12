@@ -1,0 +1,713 @@
+schema_version: '0.4'
+paper_id: PMC9021023
+models: []
+contexts:
+- context_id: ctx_all
+  taxon: NCBITaxon:40674
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Cross-sectional intestinal tissue. Multiple crypts are nested within individuals;
+    sampled ages differ by species. No longitudinal mutation accumulation or lifespan intervention.
+    The analytical layer uses empirical crypt sequences, not simulated mutations.
+  strain_or_population: 208 crypts from 56 individuals in 16 species. Black-and-white colobus, cat,
+    cow, dog, ferret, giraffe, harbour porpoise, horse, human, lion, mouse, naked mole-rat, rabbit,
+    rat, ring-tailed lemur and tiger. Horse combines domestic/Przewalski samples; tiger combines Siberian/Sumatran
+    samples.
+  disease_state: null
+- context_id: ctx_ageknown
+  taxon: NCBITaxon:40674
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Fifteen species with known sampled ages; harbour porpoise omitted. Primary lifespan
+    is the age when 80% of adults have died, not maximum longevity. Crypt-level rates divide corrected
+    burden by sampled age. The analytical layer uses empirical crypt sequences, not simulated mutations.
+  strain_or_population: Same cross-sectional cohort. Species means average individual means. Nested
+    mixed models and species-mean regressions are distinct; no phylogenetic correction is implied
+    unless explicitly named.
+  disease_state: null
+- context_id: ctx_no_nmr
+  taxon: NCBITaxon:40674
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Age-known comparative cohort excluding naked mole-rat; 14 species. Primary endpoint
+    remains adult 80%-mortality lifespan. The analytical layer uses empirical crypt sequences, not
+    simulated mutations.
+  strain_or_population: Sensitivity analysis of the same observed data, not a new cohort. Species-mean
+    allometric residual regressions; no phylogenetic adjustment.
+  disease_state: null
+- context_id: ctx_no_murids
+  taxon: NCBITaxon:40674
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Age-known comparative cohort excluding mouse and rat; 13 species. Primary endpoint
+    remains adult 80%-mortality lifespan. The analytical layer uses empirical crypt sequences, not
+    simulated mutations.
+  strain_or_population: Phylogenetic GLS sensitivity using species means and TimeTree. It does not
+    reproduce the crypt/individual hierarchy or species-specific residual variances of the primary
+    mixed model.
+  disease_state: null
+- context_id: ctx_annotation
+  taxon: NCBITaxon:40674
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: 'Twelve species with genome annotations: cat, black-and-white colobus, cow, dog, ferret,
+    horse, human, mouse, naked mole-rat, rabbit, rat and tiger. The analytical layer uses empirical
+    crypt sequences, not simulated mutations.'
+  strain_or_population: Exome-level analyses of the same crypt sequences. Selection models account
+    for trinucleotide context and gene-rate heterogeneity. Small coding-mutation counts limit power;
+    neutral-looking estimates are not proof of neutrality.
+  disease_state: null
+- context_id: ctx_cn
+  taxon: NCBITaxon:40674
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: 'Eight species with chromosome-level assemblies: cat, cow, dog, horse, human, mouse,
+    rabbit and rat. The analytical layer uses empirical crypt sequences, not simulated mutations.'
+  strain_or_population: Large somatic copy-number/allelic changes assessed in 162 crypts. Only the
+    published aggregate result is entered; individual-human examples and their metadata are excluded.
+  disease_state: null
+- context_id: ctx_expanded
+  taxon: NCBITaxon:40674
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: 'Published aggregate signature comparison: 445 colorectal crypts from 42 human donors
+    in Lee-Six et al. versus 180 nonhuman crypts from this study. The analytical layer uses empirical
+    crypt sequences, not simulated mutations.'
+  strain_or_population: This expanded human reference is separate from the primary 8-donor/28-crypt
+    human subset. Same signature-testing method applied to both; cohort/species differences are observational.
+    No human individual records or raw links entered.
+  disease_state: null
+- context_id: ctx_mt
+  taxon: NCBITaxon:40674
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: Mitochondrial variants assessed in 199 eligible crypts. Lifespan regression excludes
+    animals with unknown ages; exact analysis-specific crypt n is not printed. The analytical layer
+    uses empirical crypt sequences, not simulated mutations.
+  strain_or_population: Whole-genome reads provide high mtDNA coverage. Detected variants, author-estimated
+    per-copy burden and annual per-copy rates are distinct. D-loop excluded; low-frequency calling
+    threshold 0.01. Individual-human panels and files omitted.
+  disease_state: null
+- context_id: ctx_dog
+  taxon: NCBITaxon:9615
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: 4.99–11.99 years; cross-sectional tissue sampling.
+  strain_or_population: 'Domestic dogs: 3 animals, 11 crypts. Species lifespan combines domestic-dog
+    and wolf mortality records because domestic-dog records were sparse.'
+  disease_state: null
+- context_id: ctx_human
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: 13–71 years, as an aggregate published range.
+  strain_or_population: 'Primary human subset: 8 donors and 28 crypts, reused from Lee-Six et al.
+    (2019). Only published aggregate rates/model summaries entered; individual records, metadata and
+    controlled/raw accessions excluded.'
+  disease_state: null
+- context_id: ctx_mouse
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: 0.61–1.99 years; cross-sectional tissue sampling.
+  strain_or_population: 'Laboratory mouse C57BL/6-Ly5.1: 12 animals, 43 crypts before analysis-specific
+    exclusions; exact regression n not inferred.'
+  disease_state: null
+- context_id: ctx_nmr
+  taxon: NCBITaxon:10181
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: 1.40–7.27 years; cross-sectional tissue sampling.
+  strain_or_population: 'Naked mole-rat: 4 animals, 11 crypts. The reported low rate is observational
+    and does not establish a causal lifespan or cancer-protection effect.'
+  disease_state: null
+- context_id: ctx_rat
+  taxon: NCBITaxon:10116
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: 0.33–1.82 years; cross-sectional tissue sampling.
+  strain_or_population: 'Laboratory rat, Sprague Dawley: 7 animals, 31 crypts.'
+  disease_state: null
+- context_id: ctx_giraffe
+  taxon: NCBITaxon:409609
+  anatomy:
+  - kind: anatomy
+    label: crypt of Lieberkuhn
+    id: UBERON:0001983
+  cell_type:
+  - kind: cell_type
+    label: intestinal epithelial cell
+    id: CL:0002563
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: Approximately 15.96 years; one sampled nonhuman animal.
+  strain_or_population: 'Reticulated giraffe, called Giraffa camelopardalis reticulata in Table S1:
+    1 animal, 4 crypts. The single-animal annual rate is not an age-regression slope.'
+  disease_state: null
+experiments:
+- experiment_id: e01
+  locator: Figure 1c / Extended Data Figure 4; Figures 3a,c; Tables S1/S3. LCM clonal-crypt material
+    WGS (not purified stem cells) and analysable-genome correction. Free-intercept age regression
+    is distinct from mean annual burden/age rates. Published aggregate human reuse only. No sex adjustment
+    or technical-repeat n supplied.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_dog
+  reported_n: 3 animals; 11 crypts; regression uses individual mean burdens
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: 41586_2022_4618_MOESM6_ESM.xlsx (Supplementary Table 3; species-level summaries
+      only)
+- experiment_id: e02
+  locator: Figure 1c / Extended Data Figure 4; Figures 3a,c; Tables S1/S3. LCM clonal-crypt material
+    WGS (not purified stem cells) and analysable-genome correction. Free-intercept age regression
+    is distinct from mean annual burden/age rates. Published aggregate human reuse only. No sex adjustment
+    or technical-repeat n supplied.
+  assay: OBI:0002117
+  design: in_silico_reanalysis
+  context_id: ctx_human
+  reported_n: 8 donors; 28 crypts; regression uses individual mean burdens
+  reported_unit: donor
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: 41586_2022_4618_MOESM6_ESM.xlsx (Supplementary Table 3; species-level summaries
+      only)
+- experiment_id: e03
+  locator: Figure 1c / Extended Data Figure 4; Figures 3a,c; Tables S1/S3. LCM clonal-crypt material
+    WGS (not purified stem cells) and analysable-genome correction. Free-intercept age regression
+    is distinct from mean annual burden/age rates. Published aggregate human reuse only. No sex adjustment
+    or technical-repeat n supplied.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_mouse
+  reported_n: 12 animals; 43 crypts before analysis-specific exclusions; regression uses individual
+    means
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: 41586_2022_4618_MOESM6_ESM.xlsx (Supplementary Table 3; species-level summaries
+      only)
+- experiment_id: e04
+  locator: Figure 1c / Extended Data Figure 4; Figures 3a,c; Tables S1/S3. LCM clonal-crypt material
+    WGS (not purified stem cells) and analysable-genome correction. Free-intercept age regression
+    is distinct from mean annual burden/age rates. Published aggregate human reuse only. No sex adjustment
+    or technical-repeat n supplied.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_nmr
+  reported_n: 4 animals; 11 crypts; regression uses individual mean burdens
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: 41586_2022_4618_MOESM6_ESM.xlsx (Supplementary Table 3; species-level summaries
+      only)
+- experiment_id: e05
+  locator: Figure 1c / Extended Data Figure 4; Figures 3a,c; Tables S1/S3. LCM clonal-crypt material
+    WGS (not purified stem cells) and analysable-genome correction. Free-intercept age regression
+    is distinct from mean annual burden/age rates. Published aggregate human reuse only. No sex adjustment
+    or technical-repeat n supplied.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_rat
+  reported_n: 7 animals; 31 crypts; regression uses individual mean burdens
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: 41586_2022_4618_MOESM6_ESM.xlsx (Supplementary Table 3; species-level summaries
+      only)
+- experiment_id: e06
+  locator: Figures 1b and 2a–c; Methods. WGS of clonal crypt material derived from stem-cell lineages,
+    not purified stem cells; 56 individuals = 48 nonhuman animals plus 8 human donors. One ferret
+    sample is small intestine; others are colon. Human sequences are reused. Individual-human source
+    tables/deposits are excluded; only aggregate published results used.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_all
+  reported_n: 208 crypts; 56 individuals; 16 species; crypts are nested observations
+  reported_unit: donor
+  data_availability:
+    kind: source_data_file
+    accession_or_file: 41586_2022_4618_Fig1_HTML.jpg; 41586_2022_4618_Fig2_HTML.jpg (published aggregate
+      results only; individual-human source files excluded)
+  datasets:
+  - use: reused
+    described_as: COSMIC reference mutational signatures, including SBS1 as a fixed prior and the
+      signatures used for expanded-colon comparisons
+    source_kind: repository
+    repository: COSMIC
+    locatable: false
+- experiment_id: e07
+  locator: Figure 2d; Extended Data Figure 5. Signature burdens corrected for analysable genome size;
+    separate age regressions use individual mean burdens. The text reports collective age accumulation
+    in several species, not a significant slope for every species/signature. Full per-signature coefficients/P
+    values are not supplied.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_ageknown
+  reported_n: Several multiply sampled species; explicit Figure 2d examples human, mouse and naked
+    mole-rat
+  reported_unit: population
+  data_availability:
+    kind: source_data_file
+    accession_or_file: 41586_2022_4618_Fig2_HTML.jpg; 41586_2022_4618_Fig9_ESM.jpg (published aggregate
+      regression results only; individual-human source files excluded)
+  datasets:
+  - use: reused
+    described_as: COSMIC reference mutational signatures, including SBS1 as a fixed prior and the
+      signatures used for expanded-colon comparisons
+    source_kind: repository
+    repository: COSMIC
+    locatable: false
+- experiment_id: e08
+  locator: Other mutational processes and selection; Extended Data Figure 7b; Methods. Same signature
+    likelihood-ratio analysis with BH q<0.05 applied to both cohorts; Fisher exact tests compare prevalence.
+    Single nonhuman positives are explicitly uncertain. Only cohort counts and tests are entered.
+  assay: OBI:0002117
+  design: in_silico_reanalysis
+  context_id: ctx_expanded
+  reported_n: 445 human crypts/42 donors versus 180 nonhuman crypts; 625 crypts are not independent
+    donors
+  reported_unit: donor
+  data_availability:
+    kind: source_data_file
+    accession_or_file: 41586_2022_4618_Fig11_ESM.jpg (published aggregate signature comparison only;
+      individual-human source files excluded)
+  datasets:
+  - use: reused
+    described_as: COSMIC reference mutational signatures, including SBS1 as a fixed prior and the
+      signatures used for expanded-colon comparisons
+    source_kind: repository
+    repository: COSMIC
+    locatable: false
+- experiment_id: e09
+  locator: Other mutational processes and selection; Extended Data Figure 8. Sequencing-depth/heterozygous-SNP
+    segmentation screens changes at least 1 Mb. Aggregate 4-event/162-crypt result retained; ED8d
+    individual-human event and all human identifiers excluded.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_cn
+  reported_n: 162 crypts across 8 species; analysis-specific individual n not stated
+  reported_unit: population
+  data_availability:
+    kind: source_data_file
+    accession_or_file: 41586_2022_4618_Fig12_ESM.jpg (published nonhuman illustrative panels a–c;
+      aggregate count is in Results only; individual-human source files excluded)
+- experiment_id: e10
+  locator: Other mutational processes and selection; Extended Data Figure 9; Methods. dNdScv analyses
+    missense/truncating exome-wide dN/dS and gene-level positive selection. Context composition and
+    gene-rate variation are modeled; low event counts limit power. No eligible separate aggregate
+    result workbook is declared.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_annotation
+  reported_n: 12 annotated species; coding-mutation and gene counts vary; individual n by test not
+    stated
+  reported_unit: population
+  data_availability:
+    kind: source_data_file
+    accession_or_file: 41586_2022_4618_Fig13_ESM.jpg (published species-level selection summaries
+      only; individual-human source files excluded)
+- experiment_id: e11
+  locator: Figure 3c,e; Table S3. Mean annual somatic substitution rate obtained from corrected crypt
+    burdens divided by individual age. Only one animal sampled; no longitudinal or between-age slope
+    is estimated.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_giraffe
+  reported_n: 1 animal; 4 crypts
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: 41586_2022_4618_MOESM6_ESM.xlsx (Supplementary Table 3; species-level summaries
+      only)
+- experiment_id: e12
+  locator: Figure 3a–f; Table 1; Tables S3/S6. Whole-genome mutation rates estimated from cross-sectional
+    burden/age. Allometric OLS and partial correlations use species means of animal means. Mass-adjusted
+    lifespan and lifespan-adjusted mass are separate residual analyses. No phylogenetic adjustment.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_ageknown
+  reported_n: 15 age-known species; exact model-specific crypt/individual n not supplied
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: 41586_2022_4618_MOESM6_ESM.xlsx (Supplementary Table 3; species-level summaries
+      only); 41586_2022_4618_MOESM9_ESM.xlsx (Supplementary Table 6; species/population summaries)
+  datasets:
+  - use: reused
+    described_as: AnAge life-history database for adult mass, litter size, basal metabolic rate and
+      female sexual maturity
+    source_kind: web_tool
+    locatable: false
+  - use: reused
+    described_as: Species360 Zoological Information Management System mortality records, summarized
+      by species in Supplementary Table 6
+    source_kind: repository
+    repository: Species360 ZIMS
+    locatable: false
+  - use: reused
+    described_as: Human Mortality Database population survival summaries for the 1900 birth cohorts
+      in Denmark, Finland and France
+    source_kind: repository
+    repository: Human Mortality Database
+    locatable: false
+- experiment_id: e13
+  locator: Figure 3c,e,f; Methods. Crypt-level linear mixed models include individual/species random
+    slopes and species-specific residual variances. Inverse-lifespan zero-intercept, free-intercept
+    mass, and multivariable likelihood-ratio tests are distinct fits. BMR analyses have 9 species
+    with available BMR. No phylogenetic correction.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_ageknown
+  reported_n: 15 age-known species; BMR models use 9 species; exact crypt/individual n per fit not
+    supplied
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: 41586_2022_4618_MOESM6_ESM.xlsx (Supplementary Table 3; species-level summaries
+      only); 41586_2022_4618_MOESM9_ESM.xlsx (Supplementary Table 6; species/population summaries)
+  datasets:
+  - use: reused
+    described_as: AnAge life-history database for adult mass, litter size, basal metabolic rate and
+      female sexual maturity
+    source_kind: web_tool
+    locatable: false
+  - use: reused
+    described_as: Species360 Zoological Information Management System mortality records, summarized
+      by species in Supplementary Table 6
+    source_kind: repository
+    repository: Species360 ZIMS
+    locatable: false
+  - use: reused
+    described_as: Human Mortality Database population survival summaries for the 1900 birth cohorts
+      in Denmark, Finland and France
+    source_kind: repository
+    repository: Human Mortality Database
+    locatable: false
+- experiment_id: e14
+  locator: Methods, Association of mutation rate with life-history traits. Repeat of species-mean
+    allometric residual analyses after removing naked mole-rat. Lifespan adjusted for mass and mass
+    adjusted for lifespan are separate tests.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_no_nmr
+  reported_n: 14 age-known species after excluding naked mole-rat
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: 41586_2022_4618_MOESM6_ESM.xlsx (Supplementary Table 3; species-level summaries
+      only); 41586_2022_4618_MOESM9_ESM.xlsx (Supplementary Table 6; species/population summaries)
+  datasets:
+  - use: reused
+    described_as: AnAge life-history database for adult mass, litter size, basal metabolic rate and
+      female sexual maturity
+    source_kind: web_tool
+    locatable: false
+  - use: reused
+    described_as: Species360 Zoological Information Management System mortality records, summarized
+      by species in Supplementary Table 6
+    source_kind: repository
+    repository: Species360 ZIMS
+    locatable: false
+  - use: reused
+    described_as: Human Mortality Database population survival summaries for the 1900 birth cohorts
+      in Denmark, Finland and France
+    source_kind: repository
+    repository: Human Mortality Database
+    locatable: false
+- experiment_id: e15
+  locator: Extended Data Figure 11a; Methods. Same inverse-lifespan zero-intercept mixed-model approach
+    using mutations per analysable megabase instead of corrected whole-genome counts. k represents
+    projected mutations per Mb at species lifespan.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_ageknown
+  reported_n: 15 age-known species; exact crypt/individual model n not supplied
+  reported_unit: population
+  data_availability:
+    kind: source_data_file
+    accession_or_file: 41586_2022_4618_Fig15_ESM.jpg (published aggregate fitted model only; individual-human
+      source files excluded)
+  datasets:
+  - use: reused
+    described_as: Species360 Zoological Information Management System mortality records, summarized
+      by species in Supplementary Table 6
+    source_kind: repository
+    repository: Species360 ZIMS
+    locatable: false
+  - use: reused
+    described_as: Human Mortality Database population survival summaries for the 1900 birth cohorts
+      in Denmark, Finland and France
+    source_kind: repository
+    repository: Human Mortality Database
+    locatable: false
+- experiment_id: e16
+  locator: Extended Data Figure 11b; Methods. Inverse-lifespan model using protein-coding substitutions
+    corrected for callable coding sequence, across annotated species. k is projected coding substitutions
+    per crypt at species lifespan.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_annotation
+  reported_n: 12 annotated species with age information; exact model-specific crypt/individual n not
+    supplied
+  reported_unit: population
+  data_availability:
+    kind: source_data_file
+    accession_or_file: 41586_2022_4618_Fig15_ESM.jpg (published aggregate coding-model result only;
+      individual-human source files excluded)
+  datasets:
+  - use: reused
+    described_as: Species360 Zoological Information Management System mortality records, summarized
+      by species in Supplementary Table 6
+    source_kind: repository
+    repository: Species360 ZIMS
+    locatable: false
+  - use: reused
+    described_as: Human Mortality Database population survival summaries for the 1900 birth cohorts
+      in Denmark, Finland and France
+    source_kind: repository
+    repository: Human Mortality Database
+    locatable: false
+- experiment_id: e17
+  locator: Extended Data Figure 12; Methods. Maximum-longevity sensitivity draws one literature maximum
+    per species in each of 5,000 bootstraps. Printed minima/medians/maxima summarize bootstrap estimates;
+    they are not confidence intervals. No new animals.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_ageknown
+  reported_n: 15 species; 5,000 bootstrap draws are resamples, not biological replicates
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: 41586_2022_4618_MOESM9_ESM.xlsx (Supplementary Table 6; species/population
+      summaries)
+  datasets:
+  - use: reused
+    described_as: AnAge life-history database for adult mass, litter size, basal metabolic rate and
+      female sexual maturity
+    source_kind: web_tool
+    locatable: false
+- experiment_id: e18
+  locator: Extended Data Figure 13b; Methods. Phylogenetic GLS of species-mean rates with TimeTree
+    phylogenetic covariance. This differs from the primary nested heteroscedastic mixed model. The
+    panel gives k without a P value or CI.
+  assay: OBI:0002117
+  design: comparative_phylogenetic
+  context_id: ctx_ageknown
+  reported_n: 15 age-known species represented by species means
+  reported_unit: population
+  data_availability:
+    kind: source_data_file
+    accession_or_file: 41586_2022_4618_Fig17_ESM.jpg (published aggregate phylogenetic model only;
+      individual-human source files excluded)
+  datasets:
+  - use: reused
+    described_as: Species360 Zoological Information Management System mortality records, summarized
+      by species in Supplementary Table 6
+    source_kind: repository
+    repository: Species360 ZIMS
+    locatable: false
+  - use: reused
+    described_as: Human Mortality Database population survival summaries for the 1900 birth cohorts
+      in Denmark, Finland and France
+    source_kind: repository
+    repository: Human Mortality Database
+    locatable: false
+  - use: reused
+    described_as: TimeTree species divergence tree used by the phylogenetic GLS analysis
+    source_kind: web_tool
+    locatable: false
+- experiment_id: e19
+  locator: Extended Data Figure 13b; Methods. Phylogenetic GLS sensitivity after excluding mouse and
+    rat, retaining TimeTree covariance and species-mean rates. The printed slope has no P value or
+    CI.
+  assay: OBI:0002117
+  design: comparative_phylogenetic
+  context_id: ctx_no_murids
+  reported_n: 13 age-known species after excluding mouse and rat
+  reported_unit: population
+  data_availability:
+    kind: source_data_file
+    accession_or_file: 41586_2022_4618_Fig17_ESM.jpg (published aggregate phylogenetic sensitivity
+      only; individual-human source files excluded)
+  datasets:
+  - use: reused
+    described_as: Species360 Zoological Information Management System mortality records, summarized
+      by species in Supplementary Table 6
+    source_kind: repository
+    repository: Species360 ZIMS
+    locatable: false
+  - use: reused
+    described_as: Human Mortality Database population survival summaries for the 1900 birth cohorts
+      in Denmark, Finland and France
+    source_kind: repository
+    repository: Human Mortality Database
+    locatable: false
+  - use: reused
+    described_as: TimeTree species divergence tree used by the phylogenetic GLS analysis
+    source_kind: web_tool
+    locatable: false
+- experiment_id: e20
+  locator: Figure 4; Methods. Separate inverse-lifespan zero-intercept mixed models for SBS1, SBSB,
+    SBSC and indels. Signature burdens are inferred from WGS spectra; annual rates and model k projected
+    burdens are distinct. No signature-specific P value printed.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_ageknown
+  reported_n: 15 age-known species; exact crypt/individual n by subtype model not supplied
+  reported_unit: population
+  data_availability:
+    kind: source_data_file
+    accession_or_file: 41586_2022_4618_Fig4_HTML.jpg (published aggregate subtype-model results only;
+      individual-human source files excluded)
+  datasets:
+  - use: reused
+    described_as: Species360 Zoological Information Management System mortality records, summarized
+      by species in Supplementary Table 6
+    source_kind: repository
+    repository: Species360 ZIMS
+    locatable: false
+  - use: reused
+    described_as: Human Mortality Database population survival summaries for the 1900 birth cohorts
+      in Denmark, Finland and France
+    source_kind: repository
+    repository: Human Mortality Database
+    locatable: false
+  - use: reused
+    described_as: COSMIC reference mutational signatures, including SBS1 as a fixed prior and the
+      signatures used for expanded-colon comparisons
+    source_kind: repository
+    repository: COSMIC
+    locatable: false
+- experiment_id: e21
+  locator: Figure 4; Extended Data Figure 14b; mitochondrial Methods. Variants require coverage at
+    least 500 and VAF>0.01; D-loop omitted. Author-estimated per-copy burdens are divided by age for
+    rates. Only aggregate text/model/spectrum used; ED14a individual-human display omitted.
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_mt
+  reported_n: 261 detected mitochondrial mutations in 199 crypts; lifespan-model n not separately
+    stated
+  reported_unit: population
+  data_availability:
+    kind: source_data_file
+    accession_or_file: 41586_2022_4618_Fig4_HTML.jpg; 41586_2022_4618_Fig18_ESM.jpg (published aggregate
+      model and spectrum b only; individual-human source files excluded)
+  datasets:
+  - use: reused
+    described_as: Species360 Zoological Information Management System mortality records, summarized
+      by species in Supplementary Table 6
+    source_kind: repository
+    repository: Species360 ZIMS
+    locatable: false
+  - use: reused
+    described_as: Human Mortality Database population survival summaries for the 1900 birth cohorts
+      in Denmark, Finland and France
+    source_kind: repository
+    repository: Human Mortality Database
+    locatable: false

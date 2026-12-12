@@ -1,0 +1,2120 @@
+schema_version: '0.4'
+paper_id: PMC9021023
+claims:
+- claim_id: PMC9021023.c001
+  subject:
+    kind: phenotype
+    label: age
+    id: EFO:0000246
+    unit: years
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: somatic substitution burden
+    unit: substitutions per diploid genome
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: increase
+  context_id: ctx_dog
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1c; Extended Data Figure 4; Supplementary Table 3
+    quote: For five species with samples from multiple individuals (dog, human, mouse, naked mole-rat
+      and rat), linear regression confirmed a clear accumulation of somatic mutations with age (Fig.
+      1c, Extended Data Fig. 4, Supplementary Table 3).
+  significance: not_reported
+  reported_stats:
+    test: free-intercept linear regression of individual mean burden on age
+    slope_substitutions_per_genome_per_year: 221.8109
+    ci:
+      low: 156.421
+      high: 287.2009
+      level: 95
+    intercept_substitutions_per_genome: 173.8078
+    intercept_ci_low: -359.8895
+    intercept_ci_high: 707.5051
+  comparison:
+    type: continuous
+  notes: Cross-sectional age association. These are the free-intercept slopes and confidence intervals,
+    not the table’s species mean annual rates or zero-intercept estimates. No P value is printed for
+    this row; the source calls the age accumulation clear. Crypts are nested within individuals. The
+    intercept interval includes zero; no measured zero-at-birth burden is implied.
+- claim_id: PMC9021023.c002
+  subject:
+    kind: phenotype
+    label: age
+    id: EFO:0000246
+    unit: years
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: somatic substitution burden
+    unit: substitutions per diploid genome
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: increase
+  context_id: ctx_human
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1c; Extended Data Figure 4; Supplementary Table 3
+    quote: For five species with samples from multiple individuals (dog, human, mouse, naked mole-rat
+      and rat), linear regression confirmed a clear accumulation of somatic mutations with age (Fig.
+      1c, Extended Data Fig. 4, Supplementary Table 3).
+  significance: not_reported
+  reported_stats:
+    test: free-intercept linear regression of individual mean burden on age
+    slope_substitutions_per_genome_per_year: 55.4574
+    ci:
+      low: 33.6588
+      high: 77.2561
+      level: 95
+    intercept_substitutions_per_genome: -329.8898
+    intercept_ci_low: -1536.9138
+    intercept_ci_high: 877.1341
+  comparison:
+    type: continuous
+  notes: Cross-sectional age association. These are the free-intercept slopes and confidence intervals,
+    not the table’s species mean annual rates or zero-intercept estimates. No P value is printed for
+    this row; the source calls the age accumulation clear. Crypts are nested within individuals. The
+    intercept interval includes zero; no measured zero-at-birth burden is implied.
+- claim_id: PMC9021023.c003
+  subject:
+    kind: phenotype
+    label: age
+    id: EFO:0000246
+    unit: years
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: somatic substitution burden
+    unit: substitutions per diploid genome
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: increase
+  context_id: ctx_mouse
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1c; Extended Data Figure 4; Supplementary Table 3
+    quote: For five species with samples from multiple individuals (dog, human, mouse, naked mole-rat
+      and rat), linear regression confirmed a clear accumulation of somatic mutations with age (Fig.
+      1c, Extended Data Fig. 4, Supplementary Table 3).
+  significance: not_reported
+  reported_stats:
+    test: free-intercept linear regression of individual mean burden on age
+    slope_substitutions_per_genome_per_year: 761.3282
+    ci:
+      low: 635.4471
+      high: 887.2094
+      level: 95
+    intercept_substitutions_per_genome: 35.9289
+    intercept_ci_low: -141.4966
+    intercept_ci_high: 213.3545
+  comparison:
+    type: continuous
+  notes: Cross-sectional age association. These are the free-intercept slopes and confidence intervals,
+    not the table’s species mean annual rates or zero-intercept estimates. No P value is printed for
+    this row; the source calls the age accumulation clear. Crypts are nested within individuals. The
+    intercept interval includes zero; no measured zero-at-birth burden is implied.
+- claim_id: PMC9021023.c004
+  subject:
+    kind: phenotype
+    label: age
+    id: EFO:0000246
+    unit: years
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: somatic substitution burden
+    unit: substitutions per diploid genome
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: increase
+  context_id: ctx_nmr
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1c; Extended Data Figure 4; Supplementary Table 3
+    quote: For five species with samples from multiple individuals (dog, human, mouse, naked mole-rat
+      and rat), linear regression confirmed a clear accumulation of somatic mutations with age (Fig.
+      1c, Extended Data Fig. 4, Supplementary Table 3).
+  significance: not_reported
+  reported_stats:
+    test: free-intercept linear regression of individual mean burden on age
+    slope_substitutions_per_genome_per_year: 102.6331
+    ci:
+      low: 78.2321
+      high: 127.0342
+      level: 95
+    intercept_substitutions_per_genome: -20.5024
+    intercept_ci_low: -115.2765
+    intercept_ci_high: 74.2717
+  comparison:
+    type: continuous
+  notes: Cross-sectional age association. These are the free-intercept slopes and confidence intervals,
+    not the table’s species mean annual rates or zero-intercept estimates. No P value is printed for
+    this row; the source calls the age accumulation clear. Crypts are nested within individuals. The
+    intercept interval includes zero; no measured zero-at-birth burden is implied.
+- claim_id: PMC9021023.c005
+  subject:
+    kind: phenotype
+    label: age
+    id: EFO:0000246
+    unit: years
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: somatic substitution burden
+    unit: substitutions per diploid genome
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: increase
+  context_id: ctx_rat
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1c; Extended Data Figure 4; Supplementary Table 3
+    quote: For five species with samples from multiple individuals (dog, human, mouse, naked mole-rat
+      and rat), linear regression confirmed a clear accumulation of somatic mutations with age (Fig.
+      1c, Extended Data Fig. 4, Supplementary Table 3).
+  significance: not_reported
+  reported_stats:
+    test: free-intercept linear regression of individual mean burden on age
+    slope_substitutions_per_genome_per_year: 607.0679
+    ci:
+      low: 312.714
+      high: 901.4218
+      level: 95
+    intercept_substitutions_per_genome: 28.1738
+    intercept_ci_low: -388.366
+    intercept_ci_high: 444.7135
+  comparison:
+    type: continuous
+  notes: Cross-sectional age association. These are the free-intercept slopes and confidence intervals,
+    not the table’s species mean annual rates or zero-intercept estimates. No P value is printed for
+    this row; the source calls the age accumulation clear. Crypts are nested within individuals. The
+    intercept interval includes zero; no measured zero-at-birth burden is implied.
+- claim_id: PMC9021023.c006
+  subject:
+    kind: measured_outcome
+    label: somatic mutation burden
+    unit: mutations per diploid genome
+  predicate: differs_between
+  object:
+    kind: other
+    label: indel mutation class
+    description: Somatic insertions and deletions compared with single-base substitutions in the same
+      crypt profiles.
+  direction: decrease
+  context_id: ctx_all
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: The number of somatic insertions and deletions (indels) was consistently lower than that
+      of substitutions in all crypts (Fig. 1b), in agreement with previous findings in humans8.
+  significance: not_tested
+  comparison:
+    type: two_group
+    comparator:
+      label: somatic single-base substitution class
+  notes: Author-stated comparison across the crypts, without a formal between-class P value. It is
+    not a comparison of animal lifespans or a causal repair effect.
+- claim_id: PMC9021023.c007
+  subject:
+    kind: phenotype
+    label: age
+    id: EFO:0000246
+    unit: years
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: SBS1-attributed somatic substitution burden
+    unit: substitutions per diploid genome
+    measures:
+      kind: other
+      label: SBS1 signature mutations
+      description: Mutations attributed to SBS1 by the authors’ cross-species signature decomposition.
+  direction: increase
+  context_id: ctx_ageknown
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2d; Extended Data Figure 5
+    quote: In several species with data from multiple individuals, separate linear regressions for
+      each signature confirmed that mutations from all three signatures accumulate with age (Fig.
+      2d, Extended Data Fig. 5).
+  significance: not_reported
+  comparison:
+    type: continuous
+  notes: The claim preserves the authors’ collective statement across several multiply sampled species.
+    It does not assert a significant positive slope for every species/signature or transfer a total-burden
+    slope to a signature. The displayed human/mouse/naked-mole-rat curves and full species grid have
+    no per-signature P values or printed coefficients.
+- claim_id: PMC9021023.c008
+  subject:
+    kind: phenotype
+    label: age
+    id: EFO:0000246
+    unit: years
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: SBSB-attributed somatic substitution burden
+    unit: substitutions per diploid genome
+    measures:
+      kind: other
+      label: SBSB signature mutations
+      description: Mutations attributed to SBSB by the authors’ cross-species signature decomposition.
+  direction: increase
+  context_id: ctx_ageknown
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2d; Extended Data Figure 5
+    quote: In several species with data from multiple individuals, separate linear regressions for
+      each signature confirmed that mutations from all three signatures accumulate with age (Fig.
+      2d, Extended Data Fig. 5).
+  significance: not_reported
+  comparison:
+    type: continuous
+  notes: The claim preserves the authors’ collective statement across several multiply sampled species.
+    It does not assert a significant positive slope for every species/signature or transfer a total-burden
+    slope to a signature. The displayed human/mouse/naked-mole-rat curves and full species grid have
+    no per-signature P values or printed coefficients.
+- claim_id: PMC9021023.c009
+  subject:
+    kind: phenotype
+    label: age
+    id: EFO:0000246
+    unit: years
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: SBSC-attributed somatic substitution burden
+    unit: substitutions per diploid genome
+    measures:
+      kind: other
+      label: SBSC signature mutations
+      description: Mutations attributed to SBSC by the authors’ cross-species signature decomposition.
+  direction: increase
+  context_id: ctx_ageknown
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2d; Extended Data Figure 5
+    quote: In several species with data from multiple individuals, separate linear regressions for
+      each signature confirmed that mutations from all three signatures accumulate with age (Fig.
+      2d, Extended Data Fig. 5).
+  significance: not_reported
+  comparison:
+    type: continuous
+  notes: The claim preserves the authors’ collective statement across several multiply sampled species.
+    It does not assert a significant positive slope for every species/signature or transfer a total-burden
+    slope to a signature. The displayed human/mouse/naked-mole-rat curves and full species grid have
+    no per-signature P values or printed coefficients.
+- claim_id: PMC9021023.c010
+  subject:
+    kind: measured_outcome
+    label: SBS1-to-SBSB/5 mutation-burden ratio
+    unit: ratio
+  predicate: differs_between
+  object:
+    kind: other
+    label: species with text-selected signature-ratio extremes
+    description: Rat and rabbit at the low reported ratio; tiger at the high reported ratio.
+  direction: not_stated
+  context_id: ctx_all
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: SBSC was particularly prominent in mouse and ferret, and the ratio of SBS1 to SBSB/5 varied
+      from approximately 1.2 in rat or rabbit to 6.4 in tiger.
+  significance: not_tested
+  reported_stats:
+    rat_or_rabbit_ratio: 1.2
+    tiger_ratio: 6.4
+    approximate: true
+  comparison:
+    type: multi_level
+  notes: Descriptive ratio of two inferred mutation contributions, not a direct test of DNA-repair
+    activity. Only the text-selected ratio is entered; the full signature-exposure grid is not expanded.
+- claim_id: PMC9021023.c011
+  subject:
+    kind: measured_outcome
+    label: prevalence of colibactin-associated mutational signatures
+    unit: fraction of crypts
+  predicate: differs_between
+  object:
+    kind: other
+    label: surveyed nonhuman mammals
+    description: 180 nonhuman crypts from this study, compared with the separate expanded human reference
+      cohort.
+  direction: decrease
+  context_id: ctx_expanded
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 7b
+    quote: Analysing the original human data and our non-human data with the same methodology, we
+      found evidence of colibactin mutagenesis in 21% of human crypts, but only uncertain evidence
+      of colibactin in one non-human crypt (0.6%) (Extended Data Fig. 7b, Methods). This revealed
+      a significant depletion of colibactin mutagenesis in the non-human crypts studied (Fisher’s
+      exact test, P = 7 × 10–14).
+  significance: significant
+  reported_stats:
+    test: Fisher exact test
+    p_value: 7.0e-14
+    human_signature_positive_crypts: 92
+    human_crypts: 445
+    nonhuman_uncertain_positive_crypts: 1
+    nonhuman_crypts: 180
+    human_percent_reported: 21
+    nonhuman_percent_reported: 0.6
+  comparison:
+    type: two_group
+    comparator:
+      label: expanded human colorectal-crypt reference, 445 crypts from 42 donors
+  notes: Human aggregate counts are allowed summary evidence. The nonhuman positive is explicitly
+    uncertain, and crypts are clustered within donors/animals. The P value compares crypt prevalence,
+    not donor-level prevalence or a controlled bacterial exposure. Species and cohort ecology can
+    differ.
+- claim_id: PMC9021023.c012
+  subject:
+    kind: measured_outcome
+    label: prevalence of APOBEC-associated SBS2/SBS13 signatures
+    unit: fraction of crypts
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: surveyed nonhuman mammals
+    description: 180 nonhuman crypts compared with the expanded 445-crypt human cohort.
+  direction: 'null'
+  context_id: ctx_expanded
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: text
+  locator:
+    section: Results
+    quote: We detected APOBEC signatures in 2% (n = 9) of human crypts and found only uncertain evidence
+      in one non-human crypt (P = 0.30).
+  significance: not_significant
+  reported_stats:
+    test: Fisher exact test
+    p_value: 0.3
+    human_signature_positive_crypts: 9
+    human_crypts: 445
+    human_percent_reported: 2
+    nonhuman_uncertain_positive_crypts: 1
+    nonhuman_crypts: 180
+  comparison:
+    type: two_group
+    comparator:
+      label: expanded human colorectal-crypt reference, 445 crypts from 42 donors
+  notes: Nondirectional nonsignificant comparison; the lower displayed nonhuman count is not entered
+    as an unasserted trend. One nonhuman signal is uncertain. This does not establish absence of APOBEC
+    biology or equivalence between species.
+- claim_id: PMC9021023.c013
+  subject:
+    kind: other
+    label: large somatic copy-number or allelic changes
+    description: Large changes at least 1 Mb detected by the study’s copy-number/allelic segmentation
+      analysis.
+  predicate: occurs_in
+  object:
+    kind: other
+    label: surveyed crypt population in eight chromosome-assembled mammals
+    description: Cat, cow, dog, horse, human, mouse, rabbit and rat; 162 analysed crypts.
+  direction: present
+  context_id: ctx_cn
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: text
+  locator:
+    section: Results
+    quote: 'Consistent with these results, we only identified 4 large copy number changes across the
+      162 crypts included in this analysis:'
+  significance: not_tested
+  reported_stats:
+    events: 4
+    crypts_screened: 162
+    minimum_change_size_Mb: 1
+  notes: Published aggregate event count only. Four events across 162 crypts is not recorded as four
+    affected animals; the human individual event and all example identifiers are excluded. The result
+    includes the authors’ allelic-change category, not just dosage gains/losses. The exact canonical
+    aggregate clause ends before the individual examples; no excluded human example is reproduced.
+- claim_id: PMC9021023.c014
+  subject:
+    kind: measured_outcome
+    label: exome-wide missense dN/dS
+    unit: ratio
+    measures:
+      kind: other
+      label: somatic missense substitutions
+      description: Coding somatic missense substitutions compared with the synonymous neutral expectation.
+  predicate: under_selection_in
+  object:
+    kind: organism
+    label: surveyed mammals
+    id: NCBITaxon:40674
+  direction: 'null'
+  context_id: ctx_annotation
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 9
+    quote: Although the limited number of coding somatic mutations observed in most species precluded
+      an in-depth analysis of selection, exome-wide dN/dS ratios for somatic substitutions were not
+      significantly different from unity in any species, in line with previous findings in humans8
+      (Extended Data Fig. 9).
+  significance: not_significant
+  notes: Grouped null across all 12 annotated species, for this one readout. The displayed confidence
+    intervals overlap neutral dN/dS=1; no numerical P is supplied and no equivalence is claimed. Low
+    coding-mutation counts limit power. Selection here is within somatic crypt lineages, not germline
+    evolution.
+- claim_id: PMC9021023.c015
+  subject:
+    kind: measured_outcome
+    label: exome-wide truncating dN/dS
+    unit: ratio
+    measures:
+      kind: other
+      label: somatic truncating substitutions
+      description: Coding somatic truncating substitutions compared with the synonymous neutral expectation.
+  predicate: under_selection_in
+  object:
+    kind: organism
+    label: surveyed mammals
+    id: NCBITaxon:40674
+  direction: 'null'
+  context_id: ctx_annotation
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 9
+    quote: Although the limited number of coding somatic mutations observed in most species precluded
+      an in-depth analysis of selection, exome-wide dN/dS ratios for somatic substitutions were not
+      significantly different from unity in any species, in line with previous findings in humans8
+      (Extended Data Fig. 9).
+  significance: not_significant
+  notes: Grouped null across all 12 annotated species, for this one readout. The displayed confidence
+    intervals overlap neutral dN/dS=1; no numerical P is supplied and no equivalence is claimed. Low
+    coding-mutation counts limit power. Selection here is within somatic crypt lineages, not germline
+    evolution.
+- claim_id: PMC9021023.c016
+  subject:
+    kind: gene_set
+    label: genes tested for positive somatic selection
+    defined_as: Genes with annotations in the 12 species analysed by dNdScv; the result concerns the
+      gene-level positive-selection screen, not an untested claim about every gene in all mammals.
+  predicate: under_selection_in
+  object:
+    kind: organism
+    label: surveyed mammals
+    id: NCBITaxon:40674
+  direction: 'null'
+  context_id: ctx_annotation
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: text
+  locator:
+    section: Results
+    quote: Gene-level analysis did not find genes under significant positive selection in any species,
+      although larger studies are likely to identify rare cancer-driver mutations8.
+  significance: not_significant
+  notes: No gene passed the authors’ positive-selection screen. This does not prove absence of rare
+    cancer drivers or establish negative selection; gene-level power is explicitly limited.
+- claim_id: PMC9021023.c017
+  subject:
+    kind: other
+    label: somatic single-base substitutions
+    description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+      sequences, corrected for analysable genome size where stated.
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: human
+    id: NCBITaxon:9606
+  direction: present
+  context_id: ctx_human
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3a; Table 1; Supplementary Table 3
+    quote: Across the 15 species with age information, we found that substitution rates per genome
+      ranged from 47 substitutions per year in humans to 796 substitutions per year in mice, and indel
+      rates from 2.5 to 158 indels per year, respectively (Fig. 3a, Supplementary Table 4, Methods).
+  significance: not_tested
+  reported_stats:
+    substitutions_per_genome_per_year: 47.12
+  notes: Species mean annual rate estimated from corrected burden divided by sampled age, averaged
+    within and then across individuals; not a free-intercept regression slope. Substitution means
+    use the Table 1 rounding; indel rates use the main text. No individual-human value is entered.
+    The Discussion’s division-rate alternative is limited by sparse prior estimates. Under the authors’
+    all-mutations-at-division model, mouse has 1.5–8.4 times the human mutations per division, whereas
+    the observed yearly rate ratio is 16.9. These modeled division estimates are not new measured
+    cell-cycle data.
+- claim_id: PMC9021023.c018
+  subject:
+    kind: other
+    label: somatic single-base substitutions
+    description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+      sequences, corrected for analysable genome size where stated.
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: mouse
+    id: NCBITaxon:10090
+  direction: present
+  context_id: ctx_mouse
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3a; Table 1; Supplementary Table 3
+    quote: Across the 15 species with age information, we found that substitution rates per genome
+      ranged from 47 substitutions per year in humans to 796 substitutions per year in mice, and indel
+      rates from 2.5 to 158 indels per year, respectively (Fig. 3a, Supplementary Table 4, Methods).
+  significance: not_tested
+  reported_stats:
+    substitutions_per_genome_per_year: 796.42
+  notes: Species mean annual rate estimated from corrected burden divided by sampled age, averaged
+    within and then across individuals; not a free-intercept regression slope. Substitution means
+    use the Table 1 rounding; indel rates use the main text. No individual-human value is entered.
+    The Discussion’s division-rate alternative is limited by sparse prior estimates. Under the authors’
+    all-mutations-at-division model, mouse has 1.5–8.4 times the human mutations per division, whereas
+    the observed yearly rate ratio is 16.9. These modeled division estimates are not new measured
+    cell-cycle data.
+- claim_id: PMC9021023.c019
+  subject:
+    kind: other
+    label: somatic insertions and deletions
+    description: Somatic nuclear indels called from intestinal-crypt whole-genome sequences; distinct
+      from single-base substitutions.
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: human
+    id: NCBITaxon:9606
+  direction: present
+  context_id: ctx_human
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Across the 15 species with age information, we found that substitution rates per genome
+      ranged from 47 substitutions per year in humans to 796 substitutions per year in mice, and indel
+      rates from 2.5 to 158 indels per year, respectively (Fig. 3a, Supplementary Table 4, Methods).
+  significance: not_tested
+  reported_stats:
+    indels_per_genome_per_year: 2.5
+  notes: Species mean annual rate estimated from corrected burden divided by sampled age, averaged
+    within and then across individuals; not a free-intercept regression slope. Substitution means
+    use the Table 1 rounding; indel rates use the main text. No individual-human value is entered.
+- claim_id: PMC9021023.c020
+  subject:
+    kind: other
+    label: somatic insertions and deletions
+    description: Somatic nuclear indels called from intestinal-crypt whole-genome sequences; distinct
+      from single-base substitutions.
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: mouse
+    id: NCBITaxon:10090
+  direction: present
+  context_id: ctx_mouse
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Across the 15 species with age information, we found that substitution rates per genome
+      ranged from 47 substitutions per year in humans to 796 substitutions per year in mice, and indel
+      rates from 2.5 to 158 indels per year, respectively (Fig. 3a, Supplementary Table 4, Methods).
+  significance: not_tested
+  reported_stats:
+    indels_per_genome_per_year: 158
+  notes: Species mean annual rate estimated from corrected burden divided by sampled age, averaged
+    within and then across individuals; not a free-intercept regression slope. Substitution means
+    use the Table 1 rounding; indel rates use the main text. No individual-human value is entered.
+- claim_id: PMC9021023.c021
+  subject:
+    kind: other
+    label: somatic single-base substitutions
+    description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+      sequences, corrected for analysable genome size where stated.
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: giraffe
+    id: NCBITaxon:409609
+  direction: present
+  context_id: ctx_giraffe
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3c,e; Supplementary Table 3
+    quote: 'Giraffe and naked mole-rat, for instance, have similar somatic mutation rates (99 and
+      93 substitutions per year, respectively), in line with their similar lifespans (80th percentiles:
+      24 and 25 years, respectively), despite a difference of around 23,000-fold in adult body mass
+      (Fig. 3c, e).'
+  significance: not_tested
+  reported_stats:
+    substitutions_per_genome_per_year: 99
+  notes: Rounded source-stated species annual rate. The authors’ similarity example is descriptive;
+    no equivalence test between giraffe and naked mole-rat was performed. Lifespan and mass are species-level
+    traits, not the age or weight of each sampled animal.
+- claim_id: PMC9021023.c022
+  subject:
+    kind: other
+    label: somatic single-base substitutions
+    description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+      sequences, corrected for analysable genome size where stated.
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: naked mole-rat
+    id: NCBITaxon:10181
+  direction: present
+  context_id: ctx_nmr
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3c,e; Supplementary Table 3
+    quote: 'Giraffe and naked mole-rat, for instance, have similar somatic mutation rates (99 and
+      93 substitutions per year, respectively), in line with their similar lifespans (80th percentiles:
+      24 and 25 years, respectively), despite a difference of around 23,000-fold in adult body mass
+      (Fig. 3c, e).'
+  significance: not_tested
+  reported_stats:
+    substitutions_per_genome_per_year: 93
+  notes: Rounded source-stated species annual rate. The authors’ similarity example is descriptive;
+    no equivalence test between giraffe and naked mole-rat was performed. Lifespan and mass are species-level
+    traits, not the age or weight of each sampled animal.
+- claim_id: PMC9021023.c023
+  subject:
+    kind: measured_outcome
+    label: projected end-of-lifespan somatic substitution burden
+    unit: substitutions per genome per crypt
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: surveyed mammals
+    id: NCBITaxon:40674
+  direction: present
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: Of note, despite uncertainty in the estimates of both somatic mutation rates and lifespans,
+      and despite the diverse life histories of the species surveyed—including around 30-fold variation
+      in lifespan and around 40,000-fold variation in body mass—the estimated mutation load per cell
+      at the end of lifespan varied by only around threefold across species (Table 1).
+  significance: not_tested
+  reported_stats:
+    minimum_projected_burden: 1828.08
+    maximum_projected_burden: 5378.73
+    fold_range: 2.94
+  notes: Author-derived rate multiplied by species adult 80%-mortality lifespan, not an observed mutation
+    count in animals sampled at their lifespan endpoint. The rate/burden summaries cover 15 age-known
+    species; the table’s broader 16-species heading names the study cohort.
+- claim_id: PMC9021023.c024
+  subject:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3b, left
+    quote: A log-log allometric regression yielded a strong linear anticorrelation between mutation
+      rate per year and lifespan (fraction of inter-species variance explained (FVE) = 0.85, P = 1
+      × 10–6), with a slope close to and not significantly different from –1.
+  significance: significant
+  reported_stats:
+    test: allometric linear regression; F-test
+    p_value: 1.0e-06
+    fraction_variance_explained: 0.85
+    log_log_slope: -0.86
+    ci:
+      low: -1.08
+      high: -0.65
+      level: 95
+  comparison:
+    type: continuous
+  notes: Fifteen species means, not 15 independently aged crypts. Both quantities are log-transformed;
+    this slope is not mutations per year per lifespan-year. Primary lifespan is adult 80%-mortality
+    age. The interval concerns the log-log slope; its overlap with -1 is not a separate lifespan-equivalence
+    claim.
+- claim_id: PMC9021023.c025
+  subject:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3b, right
+    quote: 'Second, partial correlation analyses using allometric regressions further confirmed that
+      the association between somatic mutation rates and lifespan is unlikely to be mediated by the
+      effect of body mass on both variables (lifespan residuals: P = 3.2 × 10–6, FVE = 0.82, Fig.
+      3b; body mass residuals: P = 0.39, FVE = 0.06, Fig. 3d; Methods).'
+  significance: significant
+  reported_stats:
+    test: linear regression of allometric residuals; F-test
+    p_value: 3.2e-06
+    fraction_variance_explained: 0.82
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: measured_outcome
+      label: adult body mass
+      unit: g
+  notes: Separate residualization of log mutation rate and log lifespan against log body mass. This
+    is not a phylogenetic fit and not the mixed-model covariate likelihood-ratio test.
+- claim_id: PMC9021023.c026
+  subject:
+    kind: measured_outcome
+    label: adult body mass
+    unit: g
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: 'null'
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3d, left
+    quote: We observed that log-transformed adult body mass was less strongly associated with somatic
+      substitution rates than the inverse of lifespan (allometric regression FVE = 0.21, Fig. 3d;
+      LME regression FVE = 0.44, Fig. 3e).
+  significance: not_significant
+  reported_stats:
+    test: allometric linear regression; F-test
+    p_value: 0.085
+    fraction_variance_explained: 0.21
+  comparison:
+    type: continuous
+  notes: The sentence states a weaker association without asserting its direction. The plotted negative
+    line is not promoted to a significant or author-stated negative trend. This unadjusted species-mean
+    analysis is separate from the crypt-level mass mixed model.
+- claim_id: PMC9021023.c027
+  subject:
+    kind: measured_outcome
+    label: adult body mass
+    unit: g
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: 'null'
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3d, right
+    quote: 'Second, partial correlation analyses using allometric regressions further confirmed that
+      the association between somatic mutation rates and lifespan is unlikely to be mediated by the
+      effect of body mass on both variables (lifespan residuals: P = 3.2 × 10–6, FVE = 0.82, Fig.
+      3b; body mass residuals: P = 0.39, FVE = 0.06, Fig. 3d; Methods).'
+  significance: not_significant
+  reported_stats:
+    test: linear regression of allometric residuals; F-test
+    p_value: 0.39
+    fraction_variance_explained: 0.06
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: phenotype
+      label: species adult 80%-mortality lifespan
+      id: OBA:VT0005372
+      unit: years
+  notes: Body-mass and mutation-rate residuals after separate allometric lifespan regressions. Lack
+    of significance is not proof that body mass has no biological effects.
+- claim_id: PMC9021023.c028
+  subject:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: Using these models, we estimated that the inverse of lifespan explained 82% of the inter-species
+      variance in somatic substitution rates (rate = k/lifespan) (P = 2.9 × 10–9; Fig. 3c), with the
+      slope of this regression (k) representing the mean estimated ELB across species (3,206.4 substitutions
+      per genome per crypt, 95% confidence interval 2,683.9–3,728.9).
+  significance: significant
+  reported_stats:
+    test: zero-intercept linear mixed-effects regression on inverse lifespan
+    p_value: 2.9e-09
+    k_projected_substitutions_per_genome_per_crypt: 3206.4
+    ci:
+      low: 2683.9
+      high: 3728.9
+      level: 95
+    fraction_variance_explained: 0.82
+  comparison:
+    type: continuous
+  notes: k is projected end-of-lifespan burden, not the annual mutation rate. The positive coefficient
+    of inverse lifespan corresponds to a negative relation with lifespan itself. The model accounts
+    for nested observations and heteroscedasticity, not phylogeny. The Methods gives a different k/CI;
+    both versions are recorded in d01. The mortality-count source variant is d02.
+- claim_id: PMC9021023.c029
+  subject:
+    kind: measured_outcome
+    label: adult body mass
+    unit: g
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: not_stated
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3e
+    quote: We observed that log-transformed adult body mass was less strongly associated with somatic
+      substitution rates than the inverse of lifespan (allometric regression FVE = 0.21, Fig. 3d;
+      LME regression FVE = 0.44, Fig. 3e).
+  significance: not_reported
+  reported_stats:
+    test: free-intercept linear mixed-effects regression on log10 adult mass
+    intercept: 678.94
+    slope_per_log10_mass: -108.54
+    fraction_variance_explained: 0.44
+  comparison:
+    type: continuous
+  notes: The printed fitted slope is retained, while the source’s nondirectional weaker-association
+    wording is preserved. No P value is printed for this model. Its crypt-level hierarchy differs
+    from the nonsignificant species-mean allometric test in c026; results are not pooled.
+- claim_id: PMC9021023.c030
+  subject:
+    kind: measured_outcome
+    label: adult body mass
+    unit: g
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: 'null'
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: 'First, including both the inverse of lifespan and log-transformed adult body mass in the
+      regression model suggested that body mass does not explain a significant amount of variance
+      in somatic mutation rates across species after accounting for the effect of lifespan (likelihood
+      ratio tests: P = 0.16 for body mass on a model with lifespan; P < 10–4 for lifespan on a model
+      with body mass; Fig. 3f, Methods).'
+  significance: not_significant
+  reported_stats:
+    test: likelihood-ratio test adding log adult mass to inverse-lifespan mixed model
+    p_value: 0.16
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: phenotype
+      label: species adult 80%-mortality lifespan
+      id: OBA:VT0005372
+      unit: years
+  notes: Test of added explanatory contribution after inverse lifespan. It is distinct from the allometric
+    residual test and is not a body-mass causal intervention.
+- claim_id: PMC9021023.c031
+  subject:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: 'First, including both the inverse of lifespan and log-transformed adult body mass in the
+      regression model suggested that body mass does not explain a significant amount of variance
+      in somatic mutation rates across species after accounting for the effect of lifespan (likelihood
+      ratio tests: P = 0.16 for body mass on a model with lifespan; P < 10–4 for lifespan on a model
+      with body mass; Fig. 3f, Methods).'
+  significance: significant
+  reported_stats:
+    test: likelihood-ratio test adding inverse lifespan to log-adult-mass mixed model
+    p_value:
+      value: 0.0001
+      relation: below
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: measured_outcome
+      label: adult body mass
+      unit: g
+  notes: The comparison tests the extra lifespan term after log adult mass; negative direction refers
+    to lifespan rather than its reciprocal. No coefficient or independent phylogenetic adjustment
+    is supplied for this term.
+- claim_id: PMC9021023.c032
+  subject:
+    kind: measured_outcome
+    label: litter size
+    unit: offspring per litter
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: 'null'
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: 'With the caveat that estimates for these variables vary in quality, they showed weaker
+      correlations with the somatic mutation rate as single predictors, and small non-significant
+      increases in explanatory power when considered together with lifespan (likelihood ratio tests:
+      P = 0.92 for litter size; P = 0.083 for log-BMR; P = 0.79 for allometric BMR residuals; Fig.
+      3f, Methods).'
+  significance: not_significant
+  reported_stats:
+    test: likelihood-ratio test adding litter size to inverse-lifespan mixed model
+    p_value: 0.92
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: phenotype
+      label: species adult 80%-mortality lifespan
+      id: OBA:VT0005372
+      unit: years
+  notes: The authors also describe weaker univariable relationships, without a direction or exact
+    P in that collective sentence. This claim is specifically the reported adjusted added-term test.
+    BMR is available for only 9 species; litter size covers the 15 age-known species. The residual
+    BMR variable already removes its allometric mass component.
+- claim_id: PMC9021023.c033
+  subject:
+    kind: measured_outcome
+    label: log-transformed basal metabolic rate
+    unit: log10 watts
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: 'null'
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: 'With the caveat that estimates for these variables vary in quality, they showed weaker
+      correlations with the somatic mutation rate as single predictors, and small non-significant
+      increases in explanatory power when considered together with lifespan (likelihood ratio tests:
+      P = 0.92 for litter size; P = 0.083 for log-BMR; P = 0.79 for allometric BMR residuals; Fig.
+      3f, Methods).'
+  significance: not_significant
+  reported_stats:
+    test: likelihood-ratio test adding log basal metabolic rate to inverse-lifespan mixed model
+    p_value: 0.083
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: phenotype
+      label: species adult 80%-mortality lifespan
+      id: OBA:VT0005372
+      unit: years
+  notes: The authors also describe weaker univariable relationships, without a direction or exact
+    P in that collective sentence. This claim is specifically the reported adjusted added-term test.
+    BMR is available for only 9 species; litter size covers the 15 age-known species. The residual
+    BMR variable already removes its allometric mass component.
+- claim_id: PMC9021023.c034
+  subject:
+    kind: measured_outcome
+    label: allometric basal-metabolic-rate residual
+    unit: log-scale residual
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: 'null'
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: 'With the caveat that estimates for these variables vary in quality, they showed weaker
+      correlations with the somatic mutation rate as single predictors, and small non-significant
+      increases in explanatory power when considered together with lifespan (likelihood ratio tests:
+      P = 0.92 for litter size; P = 0.083 for log-BMR; P = 0.79 for allometric BMR residuals; Fig.
+      3f, Methods).'
+  significance: not_significant
+  reported_stats:
+    test: likelihood-ratio test adding basal-metabolic-rate residual after adult-mass allometry to
+      inverse-lifespan mixed model
+    p_value: 0.79
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: phenotype
+      label: species adult 80%-mortality lifespan
+      id: OBA:VT0005372
+      unit: years
+  notes: The authors also describe weaker univariable relationships, without a direction or exact
+    P in that collective sentence. This claim is specifically the reported adjusted added-term test.
+    BMR is available for only 9 species; litter size covers the 15 age-known species. The residual
+    BMR variable already removes its allometric mass component.
+- claim_id: PMC9021023.c035
+  subject:
+    kind: measured_outcome
+    label: projected end-of-lifespan somatic substitution burden
+    unit: substitutions per genome per crypt
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: not_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: 'null'
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: text
+  locator:
+    section: Methods, Association of mutation rate and end-of-lifespan burden with lifespan
+    quote: Indeed, this was confirmed by simple linear regression of the species mean end-of-lifespan
+      mutation burden against species lifespan (slope P = 0.39).
+  significance: not_significant
+  reported_stats:
+    test: simple linear regression of species mean projected end-of-lifespan burden on species lifespan
+    p_value: 0.39
+  comparison:
+    type: continuous
+  notes: A nonsignificant cross-species slope, not a test proving equal burdens in all species. Each
+    projected burden is the estimated annual rate times the adult 80%-mortality lifespan. The Methods
+    motivates this with a general maximum-lifespan hypothesis, but the actual primary endpoint remains
+    the defined 80%-mortality age.
+- claim_id: PMC9021023.c036
+  subject:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_no_nmr
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: text
+  locator:
+    section: Methods, Association of mutation rate with life-history traits
+    quote: 'Of note, this result remains after excluding naked mole-rat: after removing this species,
+      partial correlation analysis still reveals a strong association between somatic mutation rate
+      and lifespan (FVE = 0.77, P = 4.1 × 10–5), and a non-significant association between somatic
+      mutation rate and body mass (P = 0.84).'
+  significance: significant
+  reported_stats:
+    test: allometric residual regression excluding naked mole-rat
+    p_value: 4.1e-05
+    fraction_variance_explained: 0.77
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: measured_outcome
+      label: adult body mass
+      unit: g
+  notes: Fourteen species; this removes the potentially influential naked-mole-rat point without adding
+    a new cohort. No new slope or phylogenetic adjustment is supplied.
+- claim_id: PMC9021023.c037
+  subject:
+    kind: measured_outcome
+    label: adult body mass
+    unit: g
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  direction: 'null'
+  context_id: ctx_no_nmr
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: text
+  locator:
+    section: Methods, Association of mutation rate with life-history traits
+    quote: 'Of note, this result remains after excluding naked mole-rat: after removing this species,
+      partial correlation analysis still reveals a strong association between somatic mutation rate
+      and lifespan (FVE = 0.77, P = 4.1 × 10–5), and a non-significant association between somatic
+      mutation rate and body mass (P = 0.84).'
+  significance: not_significant
+  reported_stats:
+    test: allometric residual regression excluding naked mole-rat
+    p_value: 0.84
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: phenotype
+      label: species adult 80%-mortality lifespan
+      id: OBA:VT0005372
+      unit: years
+  notes: Fourteen species. This is the lifespan-adjusted mass association in the sensitivity analysis,
+    not a new test of the naked mole-rat itself.
+- claim_id: PMC9021023.c038
+  subject:
+    kind: measured_outcome
+    label: annual somatic substitution rate per analysable megabase
+    unit: substitutions per Mb per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 11a
+    quote: We note that the results above are robust to the use of alternative measures of the somatic
+      mutation rate, including the rate per exome or mutations per Mb (Extended Data Fig. 11, Methods);
+      alternative estimates of lifespan, including maximum lifespan (Extended Data Fig. 12, Methods);
+      alternative regression models, including a Bayesian hierarchical model and a phylogenetic generalised
+      least-squares regression, which accounts for the effect of phylogenetic relationships (Extended
+      Data Fig. 13a, b, Methods); and bootstrapping analyses at the level of individuals or species
+      (Extended Data Fig. 13c, Methods).
+  significance: not_reported
+  reported_stats:
+    test: zero-intercept mixed regression on inverse lifespan
+    k_projected_substitutions_per_Mb: 1.22
+    ci:
+      low: 0.99
+      high: 1.44
+      level: 95
+    fraction_variance_explained: 0.77
+    projected_burden_min: 0.63
+    projected_burden_max: 2.17
+  comparison:
+    type: continuous
+  notes: Alternative denominator, not another independent cohort. k and its interval are projected
+    substitutions per Mb at species lifespan; the fitted annual-rate relation is inverse. No model-specific
+    P is printed.
+- claim_id: PMC9021023.c039
+  subject:
+    kind: measured_outcome
+    label: annual protein-coding somatic substitution rate
+    unit: coding substitutions per exome per year
+    measures:
+      kind: other
+      label: protein-coding somatic substitutions
+      description: Called coding substitutions corrected for analysable coding sequence in annotated
+        genomes.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_annotation
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 11b
+    quote: 'Analogous results were obtained when repeating the analysis with estimates of the protein-coding
+      mutation rate, which may be a better proxy for the functional effect of somatic mutations (85%
+      of variance explained; ELB: 31 coding substitutions per crypt) (Extended Data Fig. 11, Methods).'
+  significance: not_reported
+  reported_stats:
+    test: zero-intercept mixed regression on inverse lifespan
+    k_projected_coding_substitutions_per_crypt: 31.0
+    ci:
+      low: 24.2
+      high: 37.9
+      level: 95
+    fraction_variance_explained: 0.85
+    projected_burden_min: 17.3
+    projected_burden_max: 45.9
+  comparison:
+    type: continuous
+  notes: Twelve annotated species. The coding count is a proxy for possible functional effects, not
+    a measured loss of cell or organ function. k is projected burden; no model-specific P is printed.
+- claim_id: PMC9021023.c040
+  subject:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species maximum longevity
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 12a
+    quote: We note that the results above are robust to the use of alternative measures of the somatic
+      mutation rate, including the rate per exome or mutations per Mb (Extended Data Fig. 11, Methods);
+      alternative estimates of lifespan, including maximum lifespan (Extended Data Fig. 12, Methods);
+      alternative regression models, including a Bayesian hierarchical model and a phylogenetic generalised
+      least-squares regression, which accounts for the effect of phylogenetic relationships (Extended
+      Data Fig. 13a, b, Methods); and bootstrapping analyses at the level of individuals or species
+      (Extended Data Fig. 13c, Methods).
+  significance: not_reported
+  reported_stats:
+    test: inverse-lifespan mixed-model sensitivity over literature maximum-longevity bootstrap draws
+    bootstrap_draws: 5000
+    k_median: 4130.07
+    k_min: 3405.21
+    k_max: 4895.53
+    fraction_variance_explained_median: 0.76
+    fraction_variance_explained_min: 0.53
+    fraction_variance_explained_max: 0.93
+  comparison:
+    type: continuous
+  notes: Maximum longevity is a separate endpoint from the primary adult 80%-mortality lifespan. The
+    printed minimum/median/maximum summarize 5,000 bootstrap fits and are not confidence limits. k
+    remains projected end-of-lifespan burden. No P is printed for the pooled sensitivity display.
+- claim_id: PMC9021023.c041
+  subject:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e18
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 13b, inverse-lifespan panel
+    quote: We note that the results above are robust to the use of alternative measures of the somatic
+      mutation rate, including the rate per exome or mutations per Mb (Extended Data Fig. 11, Methods);
+      alternative estimates of lifespan, including maximum lifespan (Extended Data Fig. 12, Methods);
+      alternative regression models, including a Bayesian hierarchical model and a phylogenetic generalised
+      least-squares regression, which accounts for the effect of phylogenetic relationships (Extended
+      Data Fig. 13a, b, Methods); and bootstrapping analyses at the level of individuals or species
+      (Extended Data Fig. 13c, Methods).
+  significance: not_reported
+  reported_stats:
+    test: phylogenetic generalized least squares on species means with phylogenetic covariance
+    k_projected_substitutions_per_genome_per_crypt: 1999.6
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: Species relationships from the TimeTree divergence tree; phylogenetic covariance
+        in the reported phylogenetic GLS model.
+  notes: Phylogenetic model, not a phylogenetic correction layered onto the main crypt-level mixed
+    model. The displayed k is a projected burden for the inverse-lifespan fit. No P, CI or model-specific
+    FVE is printed. The 13-species version excludes mouse and rat as indicated by its context.
+- claim_id: PMC9021023.c042
+  subject:
+    kind: measured_outcome
+    label: annual somatic substitution rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_no_murids
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e19
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 13b, inverse-lifespan panel
+    quote: We note that the results above are robust to the use of alternative measures of the somatic
+      mutation rate, including the rate per exome or mutations per Mb (Extended Data Fig. 11, Methods);
+      alternative estimates of lifespan, including maximum lifespan (Extended Data Fig. 12, Methods);
+      alternative regression models, including a Bayesian hierarchical model and a phylogenetic generalised
+      least-squares regression, which accounts for the effect of phylogenetic relationships (Extended
+      Data Fig. 13a, b, Methods); and bootstrapping analyses at the level of individuals or species
+      (Extended Data Fig. 13c, Methods).
+  significance: not_reported
+  reported_stats:
+    test: phylogenetic generalized least squares on species means with phylogenetic covariance
+    k_projected_substitutions_per_genome_per_crypt: 3077.51
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: phylogenetic relatedness
+      description: Species relationships from the TimeTree divergence tree; phylogenetic covariance
+        in the reported phylogenetic GLS model.
+  notes: Phylogenetic model, not a phylogenetic correction layered onto the main crypt-level mixed
+    model. The displayed k is a projected burden for the inverse-lifespan fit. No P, CI or model-specific
+    FVE is printed. The 13-species version excludes mouse and rat as indicated by its context.
+- claim_id: PMC9021023.c043
+  subject:
+    kind: measured_outcome
+    label: annual SBS1 mutation rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: SBS1 signature mutations
+      description: Somatic substitutions attributed to SBS1 by the authors’ mutational-signature model.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e20
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4, SBS1 panel
+    quote: Overall, we found clear anticorrelations between mutation rates per year and lifespan for
+      the three substitution signatures and for indels, suggesting that a single biological process
+      or DNA repair pathway is unlikely to be responsible for this association (Fig. 4).
+  significance: not_reported
+  reported_stats:
+    test: zero-intercept mixed regression on inverse lifespan
+    k_projected_mutations_per_genome_per_crypt: 2129.3
+    ci:
+      low: 1687.2
+      high: 2571.4
+      level: 95
+    fraction_variance_explained: 0.69
+    projected_burden_min: 870.9
+    projected_burden_max: 3423.9
+  comparison:
+    type: continuous
+  notes: The reported coefficient/CI is the model’s projected burden at species lifespan, not an annual-rate
+    estimate or evidence of a single repair pathway. Signature mechanisms are inferred; no direct
+    damage/repair assay was performed. The authors state clear anticorrelation but print no subtype-specific
+    P.
+- claim_id: PMC9021023.c044
+  subject:
+    kind: measured_outcome
+    label: annual SBSB mutation rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: SBSB signature mutations
+      description: Somatic substitutions attributed to SBSB by the authors’ mutational-signature model.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e20
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4, SBSB panel
+    quote: Overall, we found clear anticorrelations between mutation rates per year and lifespan for
+      the three substitution signatures and for indels, suggesting that a single biological process
+      or DNA repair pathway is unlikely to be responsible for this association (Fig. 4).
+  significance: not_reported
+  reported_stats:
+    test: zero-intercept mixed regression on inverse lifespan
+    k_projected_mutations_per_genome_per_crypt: 673.0
+    ci:
+      low: 530.8
+      high: 815.1
+      level: 95
+    fraction_variance_explained: 0.85
+    projected_burden_min: 397.6
+    projected_burden_max: 1612.5
+  comparison:
+    type: continuous
+  notes: The reported coefficient/CI is the model’s projected burden at species lifespan, not an annual-rate
+    estimate or evidence of a single repair pathway. Signature mechanisms are inferred; no direct
+    damage/repair assay was performed. The authors state clear anticorrelation but print no subtype-specific
+    P.
+- claim_id: PMC9021023.c045
+  subject:
+    kind: measured_outcome
+    label: annual SBSC mutation rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: SBSC signature mutations
+      description: Somatic substitutions attributed to SBSC by the authors’ mutational-signature model.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e20
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4, SBSC panel
+    quote: Overall, we found clear anticorrelations between mutation rates per year and lifespan for
+      the three substitution signatures and for indels, suggesting that a single biological process
+      or DNA repair pathway is unlikely to be responsible for this association (Fig. 4).
+  significance: not_reported
+  reported_stats:
+    test: zero-intercept mixed regression on inverse lifespan
+    k_projected_mutations_per_genome_per_crypt: 393.7
+    ci:
+      low: 224.1
+      high: 563.2
+      level: 95
+    fraction_variance_explained: 0.3
+    projected_burden_min: 113.4
+    projected_burden_max: 1171.3
+  comparison:
+    type: continuous
+  notes: The reported coefficient/CI is the model’s projected burden at species lifespan, not an annual-rate
+    estimate or evidence of a single repair pathway. Signature mechanisms are inferred; no direct
+    damage/repair assay was performed. The authors state clear anticorrelation but print no subtype-specific
+    P.
+- claim_id: PMC9021023.c046
+  subject:
+    kind: measured_outcome
+    label: annual indels mutation rate
+    unit: indels per genome per year
+    measures:
+      kind: other
+      label: somatic insertions and deletions
+      description: Somatic nuclear indels called from intestinal-crypt whole-genome sequences; distinct
+        from single-base substitutions.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_ageknown
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e20
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4, indels panel
+    quote: Overall, we found clear anticorrelations between mutation rates per year and lifespan for
+      the three substitution signatures and for indels, suggesting that a single biological process
+      or DNA repair pathway is unlikely to be responsible for this association (Fig. 4).
+  significance: not_reported
+  reported_stats:
+    test: zero-intercept mixed regression on inverse lifespan
+    k_projected_mutations_per_genome_per_crypt: 374.1
+    ci:
+      low: 267.4
+      high: 480.8
+      level: 95
+    fraction_variance_explained: 0.78
+    projected_burden_min: 171.8
+    projected_burden_max: 801.9
+  comparison:
+    type: continuous
+  notes: The reported coefficient/CI is the model’s projected burden at species lifespan, not an annual-rate
+    estimate or evidence of a single repair pathway. Signature mechanisms are inferred; no direct
+    damage/repair assay was performed. The authors state clear anticorrelation but print no subtype-specific
+    P.
+- claim_id: PMC9021023.c047
+  subject:
+    kind: measured_outcome
+    label: annual detectable mitochondrial mutation rate
+    unit: mutations per mitochondrial-genome copy per year
+    measures:
+      kind: other
+      label: somatic mitochondrial mutations
+      description: Detected mtDNA variants, used to estimate per-copy burden and annual rates as described
+        by the authors.
+  predicate: negatively_associated_with
+  object:
+    kind: phenotype
+    label: species adult 80%-mortality lifespan
+    id: OBA:VT0005372
+    unit: years
+  direction: decrease
+  context_id: ctx_mt
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e21
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4, mtDNA panel
+    quote: Although the low number of mitochondrial mutations detected per species precludes a detailed
+      analysis, the estimated number of somatic mutations per copy of mtDNA also appears to show an
+      anticorrelation with lifespan.
+  significance: not_reported
+  reported_stats:
+    test: zero-intercept mixed regression on inverse lifespan
+    k_projected_mutations_per_mtDNA_copy: 0.23
+    ci:
+      low: 0.21
+      high: 0.26
+      level: 95
+    fraction_variance_explained: 0.94
+    projected_burden_min: 0.0
+    projected_burden_max: 0.85
+  comparison:
+    type: continuous
+  notes: Detectable per-copy burden under the assay’s coverage, D-loop and VAF filters. k is the projected
+    average at the adult 80%-mortality endpoint, not 0.23 mutations per year or per cell. Low mutation
+    counts limit process analysis. No P is printed for this model.
+- claim_id: PMC9021023.c048
+  subject:
+    kind: other
+    label: detected somatic mitochondrial mutations
+    description: Distinct mitochondrial variant calls passing the study’s low-frequency caller and
+      coverage/region filters.
+  predicate: occurs_in
+  object:
+    kind: organism
+    label: surveyed mammals
+    id: NCBITaxon:40674
+  direction: present
+  context_id: ctx_mt
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e21
+  rests_on: text
+  locator:
+    section: Results
+    quote: Using a mutation-calling algorithm that is sensitive to low-frequency variants, we found
+      a total of 261 mitochondrial mutations across 199 crypts (Extended Data Fig. 14a, Methods).
+  significance: not_tested
+  reported_stats:
+    detected_mutations: 261
+    crypts_examined: 199
+  notes: This is an aggregate count of variant calls across crypts. It is not 261 affected crypts,
+    a 261/199 prevalence, or the author-estimated per-copy burden. ED14a was not used because it displays
+    individual-human values; the exact aggregate is genuinely stated in canonical Results.
+- claim_id: PMC9021023.c049
+  subject:
+    kind: other
+    label: predominant endogenous somatic mutational processes
+    description: The SBS1, SBSB and SBSC processes inferred from the study’s mutation spectra; the
+      proposed aetiologies include cytosine deamination, endogenous damage/repair and oxidative damage.
+  predicate: conserved_across
+  object:
+    kind: organism
+    label: surveyed mammals
+    id: NCBITaxon:40674
+  direction: present
+  context_id: ctx_all
+  claim_type: interpretation
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - e06
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: These results suggest that, at least in the colorectal epithelium, a conserved set of mutational
+      processes dominate somatic mutagenesis across mammals.
+  notes: Author interpretation of the shared signature profiles, not a direct repair-activity assay
+    or a test of identical mutation processes in every tissue. Relative contributions vary (including
+    the selected SBS1/SBSB ratio), SBSB profile similarities differ, and a component of SBSC may reflect
+    polymerase slippage or assembly error. Whole 96-channel spectra and signature-fitting diagnostics
+    are not expanded as individual edges.
+  supported_by_claims:
+  - PMC9021023.c007
+  - PMC9021023.c008
+  - PMC9021023.c009
+  - PMC9021023.c010
+  - PMC9021023.c043
+  - PMC9021023.c044
+  - PMC9021023.c045
+- claim_id: PMC9021023.c050
+  subject:
+    kind: other
+    label: somatic mutation accumulation
+    description: Somatic genomic mutations measured in intestinal crypts; the possible aging contribution
+      is an interpretation of the cross-species rate–lifespan association.
+  predicate: associated_with
+  object:
+    kind: phenotype
+    label: aging
+    id: EFO:0022597
+  direction: not_stated
+  context_id: ctx_ageknown
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: speculated
+  backed_by:
+  - e13
+  - e20
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: The inverse scaling of somatic mutation rates and lifespan is consistent with somatic mutations
+      contributing to ageing and with somatic mutation rates being evolutionarily constrained, although
+      we discuss alternative explanations below.
+  notes: The authors propose a possible contribution to aging, while explicitly considering noncausal
+    alternatives. The study measures mutation burdens and cross-species lifespan relationships, not
+    an experimentally induced change in organismal aging. Causal strength records the authors’ proposed
+    interpretation; the association predicate preserves the observational design.
+  supported_by_claims:
+  - PMC9021023.c024
+  - PMC9021023.c025
+  - PMC9021023.c028
+  - PMC9021023.c031
+  - PMC9021023.c043
+  - PMC9021023.c044
+  - PMC9021023.c045
+  - PMC9021023.c046
+  - PMC9021023.c047
+- claim_id: PMC9021023.c051
+  subject:
+    kind: measured_outcome
+    label: somatic mutation rate
+    unit: substitutions per genome per year
+    measures:
+      kind: other
+      label: somatic single-base substitutions
+      description: Somatic nuclear single-base substitutions called from clonal intestinal-crypt whole-genome
+        sequences, corrected for analysable genome size where stated.
+  predicate: under_selection_in
+  object:
+    kind: organism
+    label: surveyed mammals
+    id: NCBITaxon:40674
+  direction: present
+  context_id: ctx_ageknown
+  claim_type: interpretation
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - e13
+  - e20
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: Overall, the strong scaling of somatic mutation rates with lifespan across mammals, despite
+      the different rates between germline and soma and the variable contributions of different mutational
+      processes across species, suggests that somatic mutation rates themselves have been evolutionarily
+      constrained, possibly through selection on multiple DNA repair pathways.
+  notes: Evolutionary constraint is the authors’ interpretation of comparative scaling. It is not
+    a measured change in a named repair pathway and is distinct from the somatic dN/dS selection nulls
+    within crypt lineages. Alternative explanations are not ruled out.
+  supported_by_claims:
+  - PMC9021023.c024
+  - PMC9021023.c028
+  - PMC9021023.c038
+  - PMC9021023.c039
+  - PMC9021023.c040
+  - PMC9021023.c041
+  - PMC9021023.c042
+  - PMC9021023.c043
+  - PMC9021023.c044
+  - PMC9021023.c045
+  - PMC9021023.c046
+  - PMC9021023.c047
+discrepancies:
+- discrepancy_id: d01
+  kind: within_paper
+  statements:
+  - quote: Using these models, we estimated that the inverse of lifespan explained 82% of the inter-species
+      variance in somatic substitution rates (rate = k/lifespan) (P = 2.9 × 10–9; Fig. 3c), with the
+      slope of this regression (k) representing the mean estimated ELB across species (3,206.4 substitutions
+      per genome per crypt, 95% confidence interval 2,683.9–3,728.9).
+    locator:
+      section: Results, Associations between somatic mutation rates and life-history traits
+      figure_or_table: Figure 3c
+  - quote: The zero-intercept LME model estimated a value of k = 3,210.52 (95% confidence interval
+      2,686.89–3,734.15).
+    locator:
+      section: Methods, Association of mutation rate and end-of-lifespan burden with lifespan
+  claim_ids:
+  - PMC9021023.c028
+- discrepancy_id: d02
+  kind: within_paper
+  statements:
+  - quote: This resulted in a mean of 2,681 animal lifespan records per species for the species in
+      the study (minimum 309, maximum 8,403; Supplementary Table 6).
+    locator:
+      section: Methods, Life-history data
+  - quote: Supplementary Table 6 lists 307 mortality-record individuals for mouse, below the Methods’
+      stated minimum of 309. This is the printed author summary; no mortality data were reanalysed.
+    read_from_figure: true
+    locator:
+      section: Supplementary information
+      figure_or_table: Supplementary Table 6, mouse row, Number of lifespan records column
+  claim_ids:
+  - PMC9021023.c024
+  - PMC9021023.c028
