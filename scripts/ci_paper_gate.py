@@ -116,6 +116,7 @@ from _paper_gate.common import (  # noqa: E402
     MERGE_RETRY_DEADLINE_S,
     MERGE_STATUS_403,
     MERGE_STATUS_DUP,
+    MERGE_STATUS_STALE,
     MERGE_VERIFY_ATTEMPTS,
     PAPER_PATH_RE,
     PMCID_RE,
@@ -134,6 +135,7 @@ from _paper_gate.common import (  # noqa: E402
     REVIEW_SLOTS,
     SHA_RE,
     SITE_EXPORT_TIMEOUT_S,
+    STALE_MAIN_MARKER_RE,
     STICKY_MARKER,
     TRIGGER_RATE_WINDOW_HOURS,
     USER_AGENT,
@@ -250,6 +252,7 @@ from _paper_gate.check import (  # noqa: E402
     run_check,
 )
 from _paper_gate.merge import (  # noqa: E402
+    MainRefreshError,
     _verify_for_merge,
     refresh_main_checkout,
     run_merge,
@@ -347,6 +350,7 @@ def main(argv: list[str] | None = None) -> int:
     p_chk.add_argument("--expected-sha", default=None)
     p_chk.add_argument("--comment-id", default=None)
     p_chk.add_argument("--repo-root", type=Path, default=Path("."))
+    p_chk.add_argument("--verdict-out", default=os.environ.get("A4B_VERDICT_OUT"))
     p_chk.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
     p_chk.add_argument("--metrics-out", default=os.environ.get("A4B_METRICS_OUT"))
 
@@ -417,7 +421,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "check":
             exp_sha = validate_sha(args.expected_sha) if args.expected_sha else None
             cid = validate_positive_int(args.comment_id, "comment_id") if args.comment_id else None
-            out = run_check(api, args.repo_root.resolve(), pr_num, args.event, expected_sha=exp_sha, comment_id=cid)
+            verdict_out = Path(args.verdict_out) if args.verdict_out else None
+            out = run_check(
+                api, args.repo_root.resolve(), pr_num, args.event,
+                expected_sha=exp_sha, comment_id=cid, verdict_out=verdict_out,
+            )
             if out is None:
                 return 0
             write_github_output(args.github_output, out)

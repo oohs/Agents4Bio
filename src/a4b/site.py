@@ -42,14 +42,24 @@ from a4b.claim_identity import (
     CLAIM_NODE_KINDS as NODE_KINDS,
     CLAIM_OPTIONAL_ID_KINDS as OPTIONAL_ID_KINDS,
     CLAIM_STRICT_ID_KINDS as STRICT_ID_KINDS,
+    build_two_paper_edge_record,
     claim_end as _end,
     claim_link_key,
     claim_node as _node,
     claim_pair_independence,
     claim_thing as _thing,
+    compute_shared_authors,
     dataset_ids_seen,
+    evaluate_group_independence,
+    format_recomputed_support_summary,
+    format_two_paper_independence_rule,
+    format_two_paper_shared_authors,
+    group_claim_links,
+    recomputed_records_for_claims,
+    summarize_recomputed_support,
 )
 from a4b.compiler import normal_claim_rows
+from a4b.data_tables import stage1_claim_evidence_for_dirs
 from a4b.disease_view import (
     DISEASE_CONTEXT_GRADE,
     DISEASE_CONTEXT_LINK_TYPE,
@@ -365,6 +375,8 @@ def _check_view(view: dict[str, Any], allowed: tuple[str, ...], table: dict[str,
             if layer not in allowed:
                 raise ValueError(f"row {path} of view {view['view']!r} is in layer {layer!r}; only {list(allowed)} "
                                  "may be rendered")
+        if "target" in d and d.get("edge_kind") == "two_paper_claim":
+            continue
         sources = ([d["source"]] if "source" in d else []) + list(d.get("sources") or [])
         for s in sources:
             if s not in table:
@@ -1027,6 +1039,7 @@ def site_data(view: dict[str, Any], combined: dict[str, Any] | None, papers: dic
             for r in t[group]:
                 r["node"] = ids[r.pop("_node")]
     here = {c["claim_id"] for c in claims}
+    two_paper_edges = list(view.get("two_paper_edges") or ())
     data = {
         "schema_version": SCHEMA_VERSION,
         "disease": {"id": view["disease_id"], "name": view["disease_name"]},
@@ -1049,6 +1062,7 @@ def site_data(view: dict[str, Any], combined: dict[str, Any] | None, papers: dic
         **({} if regulation else {"regulation_empty_reason": _why_no_row(view, "tissue", "effect")}), "tissues": tissues, "drugs": drugs_out, "claims": claims,
         **({"disease_context_claims": disease_context_claims} if disease_context_claims else {}),
         **({"gene_only_claims": gene_only_claims} if gene_only_claims else {}),
+        **({"two_paper_edges": two_paper_edges} if two_paper_edges else {}),
         **({"open_questions": open_questions} if open_questions else {}),
         "entry_problem_claims": sorted({p["claim_id"] for p in view["entry_problems"]}),
         "papers": [{"paper_id": pid, "title": p["title"], "year": p["year"],
@@ -2204,6 +2218,37 @@ def render_disease_page(data: dict[str, Any]) -> str:
             + "".join(oq_blocks) + "</section>"
         )
 
+    two_paper_html = ""
+    if data.get("two_paper_edges"):
+        tp_rows = []
+        for tpe in data["two_paper_edges"]:
+            arrow = "->" if tpe["directed"] else "<->"
+            recomp_txt = format_recomputed_support_summary(tpe.get("recomputed_support"))
+            authors_txt = format_two_paper_shared_authors(tpe)
+            rule_txt = format_two_paper_independence_rule(tpe.get("independence_rule"))
+            dirs = f"{tpe['direction_status']} ({', '.join(tpe['directions'])})"
+            tp_rows.append(
+                f"<tr><td>{e(tpe['source_label'])} {e(arrow)} {e(tpe['target_label'])} "
+                f"({e(tpe['predicate_family_label'])})</td>"
+                f"<td class=\"mono\">{e(tpe['n_independent_papers'])} ({e(', '.join(tpe['paper_ids']))})</td>"
+                f"<td>{e(rule_txt)}</td>"
+                f"<td>{e(dirs)}</td>"
+                f"<td>{e(authors_txt)}</td>"
+                f"<td>{e(recomp_txt)}</td></tr>"
+            )
+        two_paper_html = (
+            f'<section><h2 id="two-paper-edges">Two-paper edges ({len(data["two_paper_edges"])})</h2>'
+            "<p>Paper-derived edges backed by at least two independent papers (different named datasets, or "
+            "different paper IDs with no shared accession); kept separate from imported Open Targets and curated "
+            "knowledge-base edges.</p>"
+            + _table(
+                [("Relationship", None), ("Independent papers", None), ("Independence rule", None),
+                 ("Directions", None), ("Shared authors", None), ("Data / table support", None)],
+                tp_rows,
+            )
+            + "</section>"
+        )
+
     prow = [f"<tr><td>{_link(p['url'], p['title'])}</td><td class=\"mono\">{e(p['year'] or 'not given')}</td>"
             f"<td>{e(p['licence'] or 'not recorded')}; quotes {'shown' if p['quotes_permitted'] else 'not shown'}</td>"
             f"<td class=\"mono\">{p['claims_on_page']} of {p['claims_in_paper']}</td></tr>" for p in data["papers"]]
@@ -2227,7 +2272,7 @@ def render_disease_page(data: dict[str, Any]) -> str:
                               ("Note", None)], srows) + "</section>")
 
     body = (top + "<main>" + hero + mapsec + genes_html + reg_html + tissues_html + drugs_html + claims_html
-            + disease_ctx_html + gene_only_html + open_q_html + papers_html + sources_html + f"<footer>{e(SITE_NAME)}. {e(PREVIEW_MARK)}.</footer></main>")
+            + disease_ctx_html + gene_only_html + open_q_html + two_paper_html + papers_html + sources_html + f"<footer>{e(SITE_NAME)}. {e(PREVIEW_MARK)}.</footer></main>")
     return _page(f"{title} - {SITE_NAME}", body)
 
 
@@ -2302,6 +2347,10 @@ CLAIMS_MAP_FILE = "claims_map.json"
 FAMILIES = {"differs_between": "differs between groups", "associated_with": "is associated with",
             "effect_on": "has an effect on"}
 AUTHORS_NOT_RECORDED = "Entries record no author list, so shared authors are not shown and do not decide independence."
+AUTHORS_WITH_SHARED = (
+    "Shared authors across contributing papers are computed and shown on edges; author overlap does not disqualify "
+    "independent papers."
+)
 
 
 def _fold(text: str) -> str:
@@ -2347,8 +2396,15 @@ def _claim_map_extras(r: dict[str, Any]) -> dict[str, Any]:
     return extra
 
 
-def claims_map(rows: list[dict[str, Any]], years: dict[str, Any], left_out: list[dict[str, Any]],
-               reg: Registry) -> dict[str, Any]:
+def claims_map(
+    rows: list[dict[str, Any]],
+    years: dict[str, Any],
+    left_out: list[dict[str, Any]],
+    reg: Registry,
+    *,
+    authors_by_paper: dict[str, Any] | None = None,
+    recomputed_by_claim: dict[tuple[str, str], list[dict[str, Any]]] | None = None,
+) -> dict[str, Any]:
     """The claims map, from rows of `claims_normalised` (a4b.compiler.normal_claim_rows) and the year of each paper.
 
     A node is a thing a claim names (`_node`), with the number of claims and papers that name it. A link holds the
@@ -2357,122 +2413,46 @@ def claims_map(rows: list[dict[str, Any]], years: dict[str, Any], left_out: list
     claim on it. Its status is `edge` when two of its claims, of different papers, are independent (`rule_of`, the
     rules of INDEPENDENCE) and agree in direction, and `claim` otherwise; directions_agree says whether all its
     claims agree. independence_rule is the rule of such a pair, preferring different_datasets; on a link that is a
-    `claim`, different_datasets when a claim on it names a dataset ID and different_paper_ids otherwise."""
+    `claim`, different_datasets when a claim on it names a dataset ID and different_paper_ids otherwise.
+
+    Paper-derived two-paper edges (groups with >= 2 independent, non-retracted papers, regardless of whether
+    their directions agree or conflict) are emitted separately in `two_paper_edges` and never merged into imported
+    Open Targets/KB edge lists."""
     association = set(fixed_list("association_predicates"))
-    by_link: dict[str, list[tuple[dict[str, Any], list[str]]]] = collections.defaultdict(list)
-    edge_finding_papers: dict[tuple[str, str, str], set[str]] = collections.defaultdict(set)
-    nodes: dict[str, dict[str, Any]] = {}
-    for r in rows:
-        # A claim_key is a4b.schema_v02.association_key: [predicate family, ends, context, comparison, conditions].
-        family, _, signature, comparison, conditions = json.loads(r["claim_key"])
-        is_oq = r.get("claim_type") == "open_question"
-        subj_p = json.loads(r["subject_json"])
-        obj_p = json.loads(r["object_json"])
-        subj_thing = _node(reg, subj_p, r["paper_id"])
-        obj_thing = _node(reg, obj_p, r["paper_id"])
-        for thing in (subj_thing, obj_thing):
-            n = nodes.setdefault(thing["id"], {**thing, "claims": set(), "papers": set()})
-            if not is_oq:
-                n["claims"].add(r["claim_id"])
-                n["papers"].add(r["paper_id"])
-        sa = {"node_id": subj_thing["id"], "end_key": _end(subj_p, subj_thing["id"], reg=reg)}
-        oa = {"node_id": obj_thing["id"], "end_key": _end(obj_p, obj_thing["id"], reg=reg)}
-        key, nids = claim_link_key(
-            family,
-            sa,
-            oa,
-            signature,
-            comparison,
-            conditions,
-            association_preds=association,
-        )
-        by_link[key].append((r, nids))
-        if (
-            not is_oq
-            and not r.get("paper_retracted")
-            and r.get("verification_status") != "disputed"
-        ):
-            s_id, t_id = nids
-            edge_id = (min(s_id, t_id), family, max(s_id, t_id)) if family in association else (s_id, family, t_id)
-            edge_finding_papers[edge_id].add(r["paper_id"])
+    nodes, by_link, edge_finding_papers = group_claim_links(rows, reg)
+    family_labels = {**PREDICATES, **FAMILIES}
+    parsed_authors_cache: dict[str, list[dict[str, Any]]] = {}
     links = []
+    two_paper_edges: list[dict[str, Any]] = []
     for key in sorted(by_link):
         claims = sorted((r for r, _ in by_link[key]), key=lambda r: r["claim_id"])
         source, target = by_link[key][0][1]
         family, _, signature, _, _ = json.loads(key)
+        sig_obj = json.loads(signature)
         by_paper: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
         for r in claims:
             by_paper[r["paper_id"]].append(r)
         per_paper = {pid: None if any(r["dataset_ids"] is None for r in rs) else
                      sorted({d for r in rs for d in json.loads(r["dataset_ids"])}) for pid, rs in by_paper.items()}
         pids = sorted(by_paper)
-        row = {r["claim_id"]: r for r in claims}
-        data = {c: json.loads(r["named_dataset_ids"]) for c, r in row.items()}
-        data_cf = {c: {d.casefold() for d in ds} for c, ds in data.items()}
-        seen = {c: {d.casefold() for d in json.loads(r["entry_dataset_ids"])} for c, r in row.items()}
-
-        def rule_of(p: str, q: str) -> str | None:
-            """The rule under which claims p and q, of two papers, count as independent; None when they may rest on
-            the same data."""
-            return claim_pair_independence(
-                row[p]["paper_id"],
-                json.loads(row[p]["dataset_ids"]) if row[p]["dataset_ids"] is not None else None,
-                data[p],
-                list(seen[p]),
-                row[q]["paper_id"],
-                json.loads(row[q]["dataset_ids"]) if row[q]["dataset_ids"] is not None else None,
-                data[q],
-                list(seen[q]),
-            )["rule"]
 
         finding_claims = [r for r in claims if r.get("claim_type") != "open_question"]
         open_question_claims = [r for r in claims if r.get("claim_type") == "open_question"]
-        finding_row = {r["claim_id"]: r for r in finding_claims}
         finding_pids = {r["paper_id"] for r in finding_claims}
-
-        best_rule: str | None = None
-        if len(finding_pids) >= 2:
-            by_dir: dict[str, list[str]] = collections.defaultdict(list)
-            for c in sorted(finding_row):
-                by_dir[finding_row[c]["direction"]].append(c)
-            for dir_cids in by_dir.values():
-                if len(dir_cids) < 2:
-                    continue
-                if len({finding_row[c]["paper_id"] for c in dir_cids}) < 2:
-                    continue
-                if not any(finding_row[c]["dataset_ids"] is not None or data[c] for c in dir_cids):
-                    if best_rule is None:
-                        best_rule = "different_paper_ids"
-                    continue
-                seen_sig: set[tuple[str, bool, frozenset[str], frozenset[str]]] = set()
-                reps: list[str] = []
-                for c in dir_cids:
-                    sig = (
-                        finding_row[c]["paper_id"],
-                        finding_row[c]["dataset_ids"] is not None,
-                        frozenset(data_cf[c]),
-                        frozenset(seen[c]),
-                    )
-                    if sig not in seen_sig:
-                        seen_sig.add(sig)
-                        reps.append(c)
-                for i, p in enumerate(reps):
-                    pid_p = finding_row[p]["paper_id"]
-                    for q in reps[i + 1:]:
-                        if pid_p == finding_row[q]["paper_id"]:
-                            continue
-                        r_pq = rule_of(p, q)
-                        if r_pq == "different_datasets":
-                            best_rule = "different_datasets"
-                            break
-                        if r_pq is not None:
-                            best_rule = r_pq
-                    if best_rule == "different_datasets":
-                        break
-                if best_rule == "different_datasets":
-                    break
+        promotable_findings = [
+            r for r in finding_claims
+            if not r.get("paper_retracted") and r.get("verification_status") != "disputed"
+        ]
+        ind_eval = evaluate_group_independence(promotable_findings)
+        best_rule = ind_eval["best_agreeing_rule"]
+        has_named_dataset = ind_eval["any_named_dataset"] or any(
+            (json.loads(r["named_dataset_ids"]) if isinstance(r.get("named_dataset_ids"), str) else r.get("named_dataset_ids"))
+            for r in finding_claims
+            if r.get("named_dataset_ids")
+        )
         rule = best_rule if best_rule is not None else (
-            "different_datasets" if any(data[c] for c in finding_row) else "different_paper_ids")
+            "different_datasets" if has_named_dataset else "different_paper_ids"
+        )
         directions = sorted({r["direction"] for r in (finding_claims or claims)})
         open_question_extra: dict[str, Any] = {}
         if open_question_claims:
@@ -2491,7 +2471,42 @@ def claims_map(rows: list[dict[str, Any]], years: dict[str, Any], left_out: list
                 "open_question_papers": len({r["paper_id"] for r in open_question_claims}),
                 "later_papers_with_claims": len(later_pids),
             }
-        ctx_out = json.loads(signature)
+        tp_edge: dict[str, Any] | None = None
+        if len(promotable_findings) >= 2 and ind_eval["has_independent_pair"]:
+            tp_edge = build_two_paper_edge_record(
+                key=key,
+                source=source,
+                target=target,
+                nodes_by_id=nodes,
+                family=family,
+                directed=family not in association,
+                signature_obj=sig_obj,
+                finding_claims=promotable_findings,
+                ind_eval=ind_eval,
+                years=years,
+                authors_by_paper=authors_by_paper,
+                recomputed_by_claim=recomputed_by_claim,
+                predicate_family_labels=family_labels,
+                _parsed_authors_cache=parsed_authors_cache,
+            )
+            two_paper_edges.append(tp_edge)
+
+        shared_authors = (
+            tp_edge["shared_authors"]
+            if tp_edge is not None
+            else compute_shared_authors(
+                sorted(finding_pids) if finding_pids else pids,
+                authors_by_paper,
+                _parsed_cache=parsed_authors_cache,
+            )
+        )
+        recomp_records = recomputed_records_for_claims(
+            [r for r in (finding_claims or claims) if not r.get("paper_retracted")],
+            recomputed_by_claim,
+        )
+        recomp_summary = summarize_recomputed_support(recomp_records)
+
+        ctx_out = dict(sig_obj)
         # Always include distinct strain_or_population values on exported context for display without altering link key.
         strains = sorted({
             str(r["strain_or_population"]).strip()
@@ -2500,10 +2515,11 @@ def claims_map(rows: list[dict[str, Any]], years: dict[str, Any], left_out: list
         })
         if strains:
             ctx_out["strain_or_population"] = strains[0] if len(strains) == 1 else strains
+
         links.append({
             "key": key, "source": source, "target": target, "directed": family not in association,
             "predicate_family": family,
-            "predicate_family_label": plain({**PREDICATES, **FAMILIES}, family, "predicate family"),
+            "predicate_family_label": plain(family_labels, family, "predicate family"),
             "context": ctx_out, "n_claims": len(finding_claims), "n_papers": len(finding_pids),
             "papers": [{
                 "paper_id": pid, "year": years[pid], "dataset_ids": per_paper[pid],
@@ -2524,19 +2540,27 @@ def claims_map(rows: list[dict[str, Any]], years: dict[str, Any], left_out: list
             } for pid in pids],
             "directions": directions, "directions_agree": len(directions) == 1,
             "independence_rule": rule, "status": "edge" if best_rule is not None else "claim",
+            **({"shared_authors": shared_authors} if shared_authors else {}),
+            **({"recomputed_support": recomp_summary} if recomp_summary["n_records"] > 0 else {}),
             **open_question_extra,
         })
     rules = collections.Counter(lk["independence_rule"] for lk in links)
+    has_authors = bool(authors_by_paper and any(authors_by_paper.values()))
     return {
-        "schema_version": SCHEMA_VERSION, "independence_rules": INDEPENDENCE, "authors": AUTHORS_NOT_RECORDED,
+        "schema_version": SCHEMA_VERSION,
+        "independence_rules": INDEPENDENCE,
+        "authors": AUTHORS_WITH_SHARED if has_authors else AUTHORS_NOT_RECORDED,
         "counts": {"claims": len(rows),
                    "nodes": len(nodes), "links": len(links),
                    "edge": sum(lk["status"] == "edge" for lk in links),
                    "claim": sum(lk["status"] == "claim" for lk in links),
+                   "two_paper_edges": len(two_paper_edges),
                    "links_by_independence_rule": {r: rules[r] for r in INDEPENDENCE}, "left_out": len(left_out)},
         "nodes": [{**{k: v for k, v in n.items() if k not in ("claims", "papers")}, "n_claims": len(n["claims"]),
                    "n_papers": len(n["papers"])} for _, n in sorted(nodes.items())],
-        "links": links, "left_out": left_out,
+        "links": links,
+        "two_paper_edges": two_paper_edges,
+        "left_out": left_out,
     }
 
 
@@ -3531,7 +3555,10 @@ def disease_data(disease_ids: list[str], papers_root: str | Path, views_dir: str
                  include_share_alike: bool = False, reg: Registry | None = None,
                  _loaded: dict[str, Any] | None = None, _demo_checked: bool = False,
                  claim_statuses: dict[str, str] | None = None,
-                 repo_root: str | Path | None = None):
+                 repo_root: str | Path | None = None,
+                 _recomputed_by_claim: dict[tuple[str, str], list[dict[str, Any]]] | None = None,
+                 _precomputed_two_paper: list[dict[str, Any]] | None = None,
+                 _precomputed_nodes: dict[str, dict[str, Any]] | None = None):
     """Yield (disease ID, site_data) for each disease, after the demo guard and the layer and source checks."""
     if not disease_ids:
         raise ValueError("give at least one disease ID")
@@ -3554,12 +3581,55 @@ def disease_data(disease_ids: list[str], papers_root: str | Path, views_dir: str
             access_statuses=_paper_access_statuses(loaded["paper_docs"]),
         )
     )
+    recomp = _recomputed_by_claim
+    if recomp is None and disease_view is _REAL_DISEASE_VIEW:
+        resolved_repo = Path(repo_root) if repo_root else find_repo_root()
+        recomp = stage1_claim_evidence_for_dirs(
+            [Path(e["dir"]) for e in loaded["v02_entries"] if e.get("dir")],
+            repo_root=resolved_repo,
+            claim_statuses=statuses,
+        )
     papers = _paper_info(view_entries, papers_root=papers_root, paper_docs=loaded["paper_docs"])
+    precomp_tp = _precomputed_two_paper
+    precomp_nodes = _precomputed_nodes
+    if precomp_tp is None and disease_view is _REAL_DISEASE_VIEW and len(disease_ids) > 1 and loaded["v02_entries"]:
+        from a4b.claim_identity import build_two_paper_edges as _build_tp, group_claim_links as _group_links
+
+        tp_rows, tp_years, _ = _claims_map_rows_and_years(loaded["v02_entries"], [], claim_statuses=statuses)
+        tp_authors = {
+            e["paper_id"]: e["paper"].get("authors")
+            for e in loaded["v02_entries"]
+            if e["paper"].get("authors")
+        }
+        tp_nodes_raw, _, _ = _group_links(tp_rows, reg)
+        precomp_nodes = {nid: {k: v for k, v in n.items() if k not in ("claims", "papers")} for nid, n in tp_nodes_raw.items()}
+        precomp_tp = _build_tp(
+            tp_rows,
+            tp_years,
+            reg,
+            authors_by_paper=tp_authors or None,
+            recomputed_by_claim=recomp,
+            predicate_family_labels={**PREDICATES, **FAMILIES},
+        )
     with tempfile.TemporaryDirectory(prefix="a4b_site_") as tmp:
         staged = _stage_views(views_dir, [OPEN] + (["combined"] if include_share_alike else []), Path(tmp))
         for raw in disease_ids:
             disease = normalise_curie(raw)
-            kwargs = {"entries": view_entries, "claim_statuses": statuses} if disease_view is _REAL_DISEASE_VIEW else {}
+            kwargs = (
+                {
+                    "entries": view_entries,
+                    "claim_statuses": statuses,
+                    "v02_entries": loaded["v02_entries"],
+                    "recomputed_by_claim": recomp,
+                    **(
+                        {"precomputed_two_paper": precomp_tp, "precomputed_nodes": precomp_nodes}
+                        if precomp_tp is not None and precomp_nodes is not None
+                        else {}
+                    ),
+                }
+                if disease_view is _REAL_DISEASE_VIEW
+                else {}
+            )
             view = disease_view(disease, papers_root, staged, OPEN, reg, **kwargs)
             _check_view(view, (OPEN,), table)
             combined = None
@@ -3630,12 +3700,40 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         verdicts_by_paper=verdicts_by_paper,
         access_statuses=_paper_access_statuses(loaded["paper_docs"]),
     )
+    stage1_excluded: list[dict[str, str]] = []
+    recomputed_by_claim = stage1_claim_evidence_for_dirs(
+        [Path(e["dir"]) for e in v02_entries if e.get("dir")],
+        repo_root=Path(repo_root) if repo_root else find_repo_root(),
+        excluded_out=stage1_excluded,
+        claim_statuses=claim_statuses,
+    )
+    if stage1_excluded:
+        print(
+            f"WARNING: {len(stage1_excluded)} Stage-1 data.yaml folders excluded from two-paper recomputed support: "
+            + ", ".join(ex["paper_id"] for ex in stage1_excluded),
+            file=sys.stderr,
+        )
+    authors_by_paper = {
+        e["paper_id"]: e["paper"].get("authors")
+        for e in v02_entries
+        if e["paper"].get("authors")
+    }
+    normal_rows, years, left_out = _claims_map_rows_and_years(v02_entries, [], claim_statuses=claim_statuses)
+    claims = claims_map(
+        normal_rows,
+        years,
+        left_out,
+        reg,
+        authors_by_paper=authors_by_paper or None,
+        recomputed_by_claim=recomputed_by_claim or None,
+    )
     pages = list(disease_data(
         disease_ids, papers_path, views_dir, include_share_alike, reg,
         _loaded=loaded, _demo_checked=True, claim_statuses=claim_statuses, repo_root=repo_root,
+        _recomputed_by_claim=recomputed_by_claim,
+        _precomputed_two_paper=claims["two_paper_edges"],
+        _precomputed_nodes={n["id"]: n for n in claims["nodes"]},
     ))
-    normal_rows, years, left_out = _claims_map_rows_and_years(v02_entries, [], claim_statuses=claim_statuses)
-    claims = claims_map(normal_rows, years, left_out, reg)
     points = contributor_points(v02_entries, entries_left_out=0, papers_root=papers_path, scan=tallies)
     profiles = contributor_profiles(v02_entries, papers_root=papers_path, stale_reviews=stale_reviews, scan=tallies,
                                     disagreement=disagreement)

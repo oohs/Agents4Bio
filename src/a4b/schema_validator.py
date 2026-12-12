@@ -82,6 +82,17 @@ def validate_against_schema(instance: Any, schema: dict[str, Any], path: str = "
             if key in props:
                 errors.extend(validate_against_schema(val, props[key], f"{path}.{key}"))
 
+    if "allOf" in schema:
+        for sub_schema in schema["allOf"]:
+            errors.extend(validate_against_schema(instance, sub_schema, path))
+
+    if "if" in schema:
+        if not validate_against_schema(instance, schema["if"], path):
+            if "then" in schema:
+                errors.extend(validate_against_schema(instance, schema["then"], path))
+        elif "else" in schema:
+            errors.extend(validate_against_schema(instance, schema["else"], path))
+
     return errors
 
 

@@ -54,15 +54,24 @@ sensitivity changes no verdict label.
 from __future__ import annotations
 
 import collections
+from collections.abc import Mapping
 import json
 import math
 from pathlib import Path
 import re
 from typing import Any
 
-from a4b.compiler import disease_query  # must precede pyarrow
+from a4b.claim_identity import (
+    build_two_paper_edges,
+    dataset_ids_seen,
+    format_recomputed_support_summary,
+    format_two_paper_independence_rule,
+    format_two_paper_shared_authors,
+)
+from a4b.compiler import disease_query, normal_claim_rows  # must precede pyarrow
+from a4b.data_tables import stage1_claim_evidence_for_dirs
 from a4b.imports import LAYERS, STRICTNESS, normalise_curie, strictest
-from a4b.normaliser import MODEL_WIDE_DELIVERY, check_unique_paper_ids, entry_version, report, view_entry
+from a4b.normaliser import MODEL_WIDE_DELIVERY, check_unique_paper_ids, entry_version, read_entry, report, view_entry
 from a4b.registry import Registry, find_repo_root, is_non_disease_state_label
 from a4b.schema_v02 import GENE_KINDS, MIGRATION_MARKER, fixed_list, qualified_id
 from a4b.verification import DEFAULT_VERIFICATION_STATUS, resolve_papers_verification_statuses
@@ -789,6 +798,10 @@ def disease_view(
     preregistered_n_tests: int | dict[str, int] | None = None,
     entries: list[dict[str, Any]] | None = None,
     claim_statuses: dict[str, str] | None = None,
+    v02_entries: list[dict[str, Any]] | None = None,
+    recomputed_by_claim: dict[tuple[str, str], list[dict[str, Any]]] | None = None,
+    precomputed_two_paper: Sequence[Mapping[str, Any]] | None = None,
+    precomputed_nodes: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """The five-part disease view from one edges view and the paper entries under papers_root."""
     reg = reg or Registry.load()
@@ -1384,6 +1397,163 @@ def disease_view(
         and any(lk["disease_match"] == DISEASE_MATCH_ALIAS for lk in subject_links[c["claim_id"]])
     )
     n_claims_linked_parent_match = len(linked) - n_claims_linked_exact - n_claims_linked_resolved_label
+    repo = find_repo_root()
+    raw_by_pid: dict[str, dict[str, Any]] = {}
+    if v02_entries is not None:
+        raw_v02_entries = list(v02_entries)
+    else:
+        entry_ids = {e["paper_id"] for e in entries}
+        for e in entries:
+            edir = e.get("dir")
+            if edir and (Path(edir) / "paper.yaml").is_file():
+                entry_version(Path(edir))
+                raw_entry = read_entry(Path(edir), reg, repo)
+                raw_by_pid[raw_entry["paper_id"]] = raw_entry
+        papers_path = Path(papers_root)
+        if papers_path.is_dir():
+            for p_yaml in sorted(papers_path.rglob("paper.yaml")):
+                entry_version(p_yaml.parent)
+                raw_entry = read_entry(p_yaml.parent, reg, repo)
+                if raw_entry["paper_id"] in entry_ids and raw_entry["paper_id"] not in raw_by_pid:
+                    raw_by_pid[raw_entry["paper_id"]] = raw_entry
+        raw_v02_entries = [raw_by_pid[pid] for pid in sorted(raw_by_pid)]
+
+    recomputed_map: dict[tuple[str, str], list[dict[str, Any]]] = (
+        {k: list(v) for k, v in recomputed_by_claim.items()}
+        if recomputed_by_claim is not None
+        else {}
+    )
+    if recomputed_by_claim is None and raw_v02_entries:
+        s1_dirs = [Path(e["dir"]) for e in raw_v02_entries if e.get("dir") and Path(e["dir"]).is_dir()]
+        for k, recs in stage1_claim_evidence_for_dirs(s1_dirs, repo_root=repo, claim_statuses=resolved_statuses).items():
+            recomputed_map.setdefault(k, []).extend(recs)
+    if vectors_root is not None:
+        for re_entry in raw_v02_entries:
+            pid = re_entry["paper_id"]
+            for item in re_entry["claims"]:
+                cid = item["claim_id"]
+                if cid not in claim_lookup:
+                    continue
+                for ev in eval_claim_evidence(cid):
+                    dlabel = ev["directional_label"]
+                    if dlabel == "agrees":
+                        dag = "agrees"
+                    elif dlabel == "opposite direction":
+                        dag = "disagrees"
+                    elif dlabel == "no support":
+                        dag = "null_vs_claimed"
+                    else:
+                        dag = "not_comparable"
+                    recomputed_map.setdefault((pid, cid), []).append({
+                        "source": "vector_link_reproduction",
+                        "paper_id": pid,
+                        "claim_id": cid,
+                        "contrast_id": ev["contrast_id"],
+                        "verification_status": status_of(pid, cid),
+                        "direction_agreement": dag,
+                        "directional_label": dlabel,
+                    })
+
+    under_disease_claim_ids = {c["claim_id"] for _, c, _ in under_disease}
+    disease_two_paper_edges: list[dict[str, Any]] = []
+    if raw_v02_entries:
+        def _edge_matches_imported(src: str, tgt: str, nodes: Any) -> bool:
+            for nid in (src, tgt):
+                node_obj = nodes.get(nid) if isinstance(nodes, Mapping) else None
+                cand = (
+                    str(node_obj["key"])
+                    if isinstance(node_obj, Mapping)
+                    and node_obj.get("has_registry_id")
+                    and node_obj.get("kind") == "gene"
+                    else (nid.split(":", 1)[1] if nid.startswith(("gene:", "rna:", "protein:")) else nid)
+                )
+                if cand in associated:
+                    return True
+                if reg.exists(cand, {"gene"}) and any(h in associated for h in gene_matches(reg, cand)):
+                    return True
+            return False
+
+        def _matches_disease_endpoint(node_id: str) -> bool:
+            if node_id == disease:
+                return True
+            if node_id.startswith((
+                "gene:", "rna:", "protein:", "cell_type:", "tissue:",
+                "measured_outcome:", "gene_set:", "drug_or_perturbation:",
+                "other:", "perturbation:",
+            )):
+                return False
+            raw_curie = node_id[len("disease:"):] if node_id.startswith("disease:") else node_id
+            norm_curie = normalise_curie(raw_curie)
+            if not isinstance(norm_curie, str) or not norm_curie:
+                return False
+            if norm_curie.casefold() == disease.casefold():
+                return True
+            if reg is None:
+                return False
+            cand: str | None = None
+            if reg.exists(norm_curie, {"disease"}):
+                cand = norm_curie
+            elif ":" in norm_curie:
+                pfx, local = norm_curie.split(":", 1)
+                upper_curie = f"{pfx.upper()}:{local}"
+                if reg.exists(upper_curie, {"disease"}):
+                    cand = upper_curie
+            if cand is None:
+                cand = _resolve_context_disease_state(raw_curie, reg, ds_cache)[0]
+            if cand is not None:
+                return _match_disease_id(cand, disease, reg, ancestor_cache) is not None
+            return False
+
+        if precomputed_two_paper is not None and vectors_root is None and precomputed_nodes is not None:
+            all_two_paper = [
+                {
+                    **edge,
+                    "matches_imported_edge": _edge_matches_imported(
+                        str(edge["source"]), str(edge["target"]), precomputed_nodes
+                    ),
+                }
+                for edge in precomputed_two_paper
+            ]
+        else:
+            seen_ds = dataset_ids_seen(raw_v02_entries)
+            years_by_paper = {e["paper_id"]: e["paper"].get("year") for e in raw_v02_entries}
+            authors_by_paper = {e["paper_id"]: e["paper"].get("authors") for e in raw_v02_entries}
+            retracted_pids = {e["paper_id"] for e in raw_v02_entries if e["paper"].get("retracted")}
+            normal_rows = [
+                {
+                    **r,
+                    "paper_retracted": r["paper_id"] in retracted_pids,
+                    "verification_status": status_of(r["paper_id"], r["claim_id"]),
+                }
+                for e in raw_v02_entries
+                for r in normal_claim_rows(e, seen_ds[e["paper_id"]])
+            ]
+            all_two_paper = build_two_paper_edges(
+                normal_rows,
+                years_by_paper,
+                reg,
+                authors_by_paper=authors_by_paper,
+                recomputed_by_claim=recomputed_map,
+                imported_checker=_edge_matches_imported,
+                repo_root=repo,
+            )
+        for edge in all_two_paper:
+            ctx_diseases = edge["context"].get("disease") or []
+            matches_ctx = any(
+                _match_disease_id(
+                    _resolve_context_disease_state(d, reg, ds_cache)[0],
+                    disease,
+                    reg,
+                    ancestor_cache,
+                )
+                is not None
+                for d in ctx_diseases
+            )
+            matches_end = _matches_disease_endpoint(edge["source"]) or _matches_disease_endpoint(edge["target"])
+            edge_cids = {cid for p in edge["papers"] for cid in p["claim_ids"]}
+            if matches_ctx or matches_end or (edge_cids & under_disease_claim_ids):
+                disease_two_paper_edges.append(edge)
+
     out = {
         "disease_id": disease, "disease_name": reg.get(disease)["name"], "view": layer, "layers": view_layers,
         "licence_label": q["licence_label"], "disease_matching": DISEASE_MATCHING,
@@ -1397,11 +1567,13 @@ def disease_view(
         "n_claims_disease_context": len(disease_context_links),
         "n_gene_only_claims": len(gene_only_claim_ids),
         "n_excluded_gene_only_claims": len(excluded_gene_only_claims),
+        "n_two_paper_edges": len(disease_two_paper_edges),
         "parts": parts, "n_drugs_on_associated_genes": sum(
             any(t["target_associated_in_view"] for t in d["targets"]) for d in drugs),
         "drugs_linked_without_target": drugs_without_target, "links": links,
         "disease_context_links": disease_context_links,
         "gene_only_links": gene_only_links,
+        "two_paper_edges": disease_two_paper_edges,
         "excluded_gene_only_claims": excluded_gene_only_claims,
         "claims_not_linked": not_linked, "unresolved": unresolved, "entry_problems": entry_problems,
         "claims_without_disease": [c for c in without_disease if c["claim_id"] not in gene_only_claim_ids],
@@ -1645,6 +1817,21 @@ def render_disease_view(result: dict[str, Any], n_genes: int = 10) -> str:
                                  f"{', '.join(sorted({l['source'] for l in d['disease_links']}))})"
                                  for d in result["drugs_linked_without_target"]))
 
+    if result.get("two_paper_edges"):
+        tp_edges = result["two_paper_edges"]
+        lines.append(f"\nTWO-PAPER EDGES ({len(tp_edges)}; paper-derived, separate from imported backbone)")
+        for e in tp_edges:
+            arrow = "->" if e["directed"] else "<->"
+            recomp_txt = format_recomputed_support_summary(e.get("recomputed_support"))
+            authors_txt = format_two_paper_shared_authors(e)
+            rule_txt = format_two_paper_independence_rule(e.get("independence_rule"))
+            lines.append(
+                f"  - {e['source_label']} ({e['source']}) {arrow} {e['target_label']} ({e['target']}) "
+                f"[{e['predicate_family']}] | {e['n_independent_papers']} independent papers "
+                f"({', '.join(e['paper_ids'])}) | rule: {rule_txt} | "
+                f"direction: {e['direction_status']} ({', '.join(e['directions'])}) | "
+                f"{recomp_txt} | shared authors: {authors_txt}"
+            )
     if result.get("open_questions"):
         lines.append(f"\nOPEN QUESTIONS ({len(result['open_questions'])})")
         for oq in result["open_questions"]:

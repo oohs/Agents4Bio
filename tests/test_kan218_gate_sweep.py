@@ -205,11 +205,8 @@ def test_sweep_and_gate_workflow_security_invariants() -> None:
     check_step = next(s for s in wf_gate["jobs"]["gate"]["steps"] if s.get("id") == "check")
     assert check_step["env"]["EXPECTED_SHA"] == "${{ github.event.pull_request.head.sha }}"
     assert "inputs.head_sha" not in str(check_step)
-
-    assert "merge_status" in wf_gate["jobs"]["merge"]["outputs"]
-    report_step = next(s for s in wf_gate["jobs"]["report"]["steps"] if "--merge-status" in (s.get("run") or ""))
-    assert report_step["env"]["MERGE_STATUS"] == "${{ needs.merge.outputs.merge_status }}"
-    assert "--merge-status" in report_step["run"]
+    assert "merge" not in wf_gate["jobs"]
+    assert wf_gate["jobs"]["report"]["needs"] == "gate"
 
 
 # ---------------------------------------------------------------- 2. Cancelled gate & cancelled merge

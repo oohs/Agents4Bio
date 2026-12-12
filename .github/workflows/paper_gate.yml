@@ -31,6 +31,11 @@ on:
         required: false
         default: ""
         type: string
+      approval_comment_id:
+        description: "Optional positive integer approval comment id (when re-checking an approved suggestion)"
+        required: false
+        default: ""
+        type: string
 
 permissions: {}
 
@@ -238,9 +243,9 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
-          COMMENT_ID: ${{ github.event.comment.id }}
+          COMMENT_ID: ${{ github.event.comment.id || inputs.approval_comment_id }}
         run: |
-          args=(--repo "$GH_REPO" --pr "$PR_NUMBER" --event "$EVENT_NAME" --github-output "$GITHUB_OUTPUT")
+          args=(--repo "$GH_REPO" --pr "$PR_NUMBER" --event "$EVENT_NAME" --verdict-out _gate_verdict/verdict.json --github-output "$GITHUB_OUTPUT")
           if [ -n "$EXPECTED_SHA" ]; then
             args+=(--expected-sha "$EXPECTED_SHA")
           fi
@@ -248,6 +253,14 @@ jobs:
             args+=(--comment-id "$COMMENT_ID")
           fi
           python -I scripts/ci_paper_gate.py check "${args[@]}"
+      - name: Upload paper gate verdict artifact
+        if: ${{ !cancelled() && steps.check.outputs.verdict != '' && steps.check.outputs.verdict != 'tooling' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: paper-gate-verdict
+          path: _gate_verdict/verdict.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Finalize GitHub API rate-limit telemetry
         if: always()
         continue-on-error: true
@@ -270,83 +283,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-  merge:
-    needs: gate
-    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.verdict == 'merge' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-      pull-requests: write
-      actions: write
-    concurrency:
-      group: paper-gate-merge-${{ needs.gate.outputs.pmcid }}
-      cancel-in-progress: false
-    outputs:
-      pages_dispatched: ${{ steps.merge.outputs.pages_dispatched }}
-      merge_status: ${{ steps.merge.outputs.merge_status }}
-      merge_detail: ${{ steps.merge.outputs.merge_detail }}
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          ref: main
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Snapshot GitHub API rate limit (pre)
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          python3 -I scripts/_paper_gate/telemetry.py snapshot \
-            --phase pre \
-            --job merge \
-            --out _rate_limit/pre.json \
-            --inproc-out _rate_limit/inproc.json \
-            --github-env "$GITHUB_ENV" \
-            --allow-snapshot-error
-      - id: merge
-        name: Re-verify on fresh main, squash-merge, and dispatch Pages
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          EVENT_NAME: ${{ github.event_name }}
-          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
-          CHECKED_SHA: ${{ needs.gate.outputs.checked_sha }}
-          CHECKED_CLAIMS: ${{ needs.gate.outputs.claims_hash }}
-          COMMENT_ID: ${{ github.event.comment.id }}
-        run: |
-          args=(--repo "$GH_REPO" --pr "$PR_NUMBER" --checked-sha "$CHECKED_SHA" --event "$EVENT_NAME" --refresh-main --github-output "$GITHUB_OUTPUT")
-          if [ -n "$CHECKED_CLAIMS" ]; then
-            args+=(--checked-claims "$CHECKED_CLAIMS")
-          fi
-          if [ -n "$COMMENT_ID" ]; then
-            args+=(--comment-id "$COMMENT_ID")
-          fi
-          python3 -I scripts/ci_paper_gate.py merge "${args[@]}"
-      - name: Finalize GitHub API rate-limit telemetry
-        if: always()
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          python3 -I scripts/_paper_gate/telemetry.py finalize \
-            --job merge \
-            --pre _rate_limit/pre.json \
-            --inproc _rate_limit/inproc.json \
-            --out _rate_limit/rate_limit_metrics.json \
-            --allow-snapshot-error
-      - name: Upload rate-limit metrics artifact
-        if: always()
-        continue-on-error: true
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: rate-limit-metrics-merge
-          path: _rate_limit/rate_limit_metrics.json
-          if-no-files-found: warn
-          retention-days: 7
-
   report:
-    needs: [gate, merge]
+    needs: gate
     if: ${{ always() && !cancelled() && needs.gate.outputs.verdict != '' && needs.gate.outputs.verdict != 'tooling' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -378,10 +316,6 @@ jobs:
           CHECKED_SHA: ${{ needs.gate.outputs.checked_sha }}
           PMCID: ${{ needs.gate.outputs.pmcid }}
           SUMMARY_B64: ${{ needs.gate.outputs.summary_b64 }}
-          MERGE_RESULT: ${{ needs.merge.result }}
-          MERGE_STATUS: ${{ needs.merge.outputs.merge_status }}
-          MERGE_DETAIL: ${{ needs.merge.outputs.merge_detail }}
-          PAGES_DISPATCHED: ${{ needs.merge.outputs.pages_dispatched }}
         run: |
           python3 -I scripts/ci_paper_gate.py report \
             --repo "$GH_REPO" \
@@ -389,11 +323,7 @@ jobs:
             --verdict "$VERDICT" \
             --checked-sha "$CHECKED_SHA" \
             --pmcid "$PMCID" \
-            --summary-b64 "$SUMMARY_B64" \
-            --merge-result "$MERGE_RESULT" \
-            --merge-status "$MERGE_STATUS" \
-            --merge-detail="$MERGE_DETAIL" \
-            --pages-dispatched "$PAGES_DISPATCHED"
+            --summary-b64 "$SUMMARY_B64"
       - name: Finalize GitHub API rate-limit telemetry
         if: always()
         continue-on-error: true
@@ -417,7 +347,7 @@ jobs:
           retention-days: 7
 
   queue:
-    needs: [pushbound, gate, merge, report]
+    needs: [pushbound, gate, report]
     if: >-
       !cancelled() &&
       ((needs.gate.result == 'success' && needs.gate.outputs.verdict != 'tooling') || needs.gate.result == 'failure' ||

@@ -35,6 +35,7 @@
     "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
     "disease_context_claims": {"type": "array", "items": {"$ref": "#/$defs/diseaseContextClaim"}},
     "gene_only_claims": {"type": "array", "items": {"$ref": "#/$defs/geneOnlyClaim"}},
+    "two_paper_edges": {"type": "array", "items": {"$ref": "#/$defs/twoPaperEdge"}},
     "open_questions": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
     "entry_problem_claims": {"type": "array", "items": {"type": "string"}},
     "papers": {"type": "array", "items": {"$ref": "#/$defs/paper"}},
@@ -233,6 +234,7 @@
                    "properties": {"claims": {"$ref": "#/$defs/count"}, "nodes": {"$ref": "#/$defs/count"},
                                   "links": {"$ref": "#/$defs/count"}, "edge": {"$ref": "#/$defs/count"},
                                   "claim": {"$ref": "#/$defs/count"}, "left_out": {"$ref": "#/$defs/count"},
+                                  "two_paper_edges": {"$ref": "#/$defs/count"},
                                   "links_by_independence_rule": {"type": "object", "additionalProperties": false,
                                     "required": ["different_datasets", "different_paper_ids"],
                                     "properties": {"different_datasets": {"$ref": "#/$defs/count"},
@@ -287,7 +289,10 @@
                          "status": {"enum": ["edge", "claim"]},
                          "open_question_count": {"$ref": "#/$defs/count"},
                          "open_question_papers": {"$ref": "#/$defs/count"},
-                         "later_papers_with_claims": {"$ref": "#/$defs/count"}}}},
+                         "later_papers_with_claims": {"$ref": "#/$defs/count"},
+                         "shared_authors": {"type": "array", "items": {"type": "string"}},
+                         "recomputed_support": {"$ref": "#/$defs/recomputedSupport"}}}},
+        "two_paper_edges": {"type": "array", "items": {"$ref": "#/$defs/twoPaperEdge"}},
         "left_out": {"type": "array", "items": {"type": "object", "additionalProperties": false,
           "required": ["paper_id", "claim_id", "reason"],
           "properties": {"paper_id": {"type": "string"}, "claim_id": {"type": "string"}, "reason": {"type": "string"}}}}
@@ -402,6 +407,77 @@
                   }}}
               }}}
           }}}
+      }
+    },
+    "recomputedSupport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported", "status", "n_records", "n_agrees", "n_disagrees",
+                   "n_not_comparable", "n_papers_with_data", "paper_ids",
+                   "stage1_verification_statuses"],
+      "properties": {
+        "supported": {"type": "boolean"},
+        "status": {"enum": ["none", "supported", "contradicted", "mixed", "disputed", "not_comparable", "not_yet_reproduced"]},
+        "n_records": {"$ref": "#/$defs/count"},
+        "n_agrees": {"$ref": "#/$defs/count"},
+        "n_disagrees": {"$ref": "#/$defs/count"},
+        "n_not_comparable": {"$ref": "#/$defs/count"},
+        "n_not_yet_reproduced": {"$ref": "#/$defs/count"},
+        "n_papers_with_data": {"$ref": "#/$defs/count"},
+        "paper_ids": {"type": "array", "items": {"type": "string"}},
+        "stage1_verification_statuses": {"type": "array", "items": {"type": "string"}},
+        "evidence_sources": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "twoPaperEdge": {
+      "description": "A paper-derived two-paper edge promoted only when >= 2 independent non-retracted papers support or address the same canonical relationship (kept strictly apart from imported Open Targets/KB edges).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "edge_kind", "source", "target", "source_label", "target_label", "directed",
+                   "predicate_family", "predicate_family_label", "context", "n_claims", "n_papers",
+                   "n_independent_papers", "paper_ids", "papers", "directions", "directions_agree",
+                   "direction_status", "direction_counts", "independence_rule", "shared_authors",
+                   "recomputed_support"],
+      "properties": {
+        "key": {"type": "string"},
+        "edge_kind": {"const": "two_paper_claim"},
+        "source": {"type": "string"},
+        "target": {"type": "string"},
+        "source_label": {"type": "string"},
+        "target_label": {"type": "string"},
+        "directed": {"type": "boolean"},
+        "predicate_family": {"type": "string"},
+        "predicate_family_label": {"type": "string"},
+        "context": {"type": "object"},
+        "n_claims": {"$ref": "#/$defs/count"},
+        "n_papers": {"$ref": "#/$defs/count"},
+        "n_independent_papers": {"type": "integer", "minimum": 2},
+        "paper_ids": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "papers": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["paper_id", "year", "dataset_ids", "claim_ids", "directions"],
+            "properties": {
+              "paper_id": {"type": "string"},
+              "year": {"type": ["integer", "null"]},
+              "dataset_ids": {"type": ["array", "null"], "items": {"type": "string"}},
+              "claim_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "directions": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+            }
+          }
+        },
+        "directions": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "directions_agree": {"type": "boolean"},
+        "direction_status": {"enum": ["agree", "disagree", "mixed"]},
+        "direction_counts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/count"}},
+        "independence_rule": {"enum": ["different_datasets", "different_paper_ids"]},
+        "shared_authors": {"type": "array", "items": {"type": "string"}},
+        "authors_recorded": {"type": "boolean"},
+        "recomputed_support": {"$ref": "#/$defs/recomputedSupport"},
+        "matches_imported_edge": {"type": "boolean"}
       }
     },
     "questsSummary": {

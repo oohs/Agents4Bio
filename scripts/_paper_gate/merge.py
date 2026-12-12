@@ -50,6 +50,10 @@ from _paper_gate.validation import (
     parse_approval_comment,
 )
 
+class MainRefreshError(GateError):
+    """Raised when refreshing the local main checkout fails."""
+
+
 def refresh_main_checkout(repo_root: Path, remote_url: str, *, allow_local_remote: bool = False) -> None:
     """Fetch fresh refs/heads/main and detach repo_root to it before merge-time checks."""
     cmd = []
@@ -59,11 +63,11 @@ def refresh_main_checkout(repo_root: Path, remote_url: str, *, allow_local_remot
     proc = _git(repo_root, *cmd, check=False, no_lazy_fetch=False)
     if proc.returncode != 0:
         err = proc.stderr.decode("utf-8", errors="replace").strip()
-        raise GateError(f"failed to refresh main checkout: {err[:300]}")
+        raise MainRefreshError(f"failed to refresh main checkout: {err[:300]}")
     co = _git(repo_root, "checkout", "--detach", "-q", "FETCH_HEAD", check=False)
     if co.returncode != 0:
         err = co.stderr.decode("utf-8", errors="replace").strip()
-        raise GateError(f"failed to detach main checkout: {err[:300]}")
+        raise MainRefreshError(f"failed to detach main checkout: {err[:300]}")
 
 
 def _verify_for_merge(
@@ -168,7 +172,7 @@ def _verify_for_merge(
         else:
             if head_ids.get("contributor") != main_contributor:
                 raise GateError("merge refused: suggestion altered provenance.contributor")
-            if event != "issue_comment" or comment_id is None:
+            if event not in ("issue_comment", "workflow_dispatch") or comment_id is None:
                 raise GateError("merge refused: suggestion has no approval comment")
             comment = api.get_comment(comment_id)
             ok, why = parse_approval_comment(comment, checked_sha)
@@ -230,7 +234,7 @@ def _verify_for_merge(
             )
             if not same_prov:
                 raise GateError("merge refused: third-party data.yaml edit altered provenance")
-            if event != "issue_comment" or comment_id is None:
+            if event not in ("issue_comment", "workflow_dispatch") or comment_id is None:
                 raise GateError("merge refused: data.yaml suggestion has no approval comment")
             comment = api.get_comment(comment_id)
             ok, why = parse_approval_comment(comment, checked_sha)

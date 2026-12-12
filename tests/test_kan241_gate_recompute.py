@@ -657,11 +657,9 @@ def test_gate_has_no_recompute_subcommand_or_job() -> None:
     wf = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "paper_gate.yml").read_text())
     assert "recompute" not in wf["jobs"]
     assert "recompute" not in json.dumps(wf)
-    assert wf["jobs"]["merge"]["needs"] == "gate"
+    assert "merge" not in wf["jobs"]
     assert "secrets." not in json.dumps(wf)
     assert wf["jobs"]["gate"]["permissions"] == {"contents": "read", "pull-requests": "read", "actions": "read"}
-    assert wf["jobs"]["merge"]["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write"}
-    assert not any("pip" in str(s.get("run", "")) for s in wf["jobs"]["merge"]["steps"])
     uses = [str(s.get("uses", "")) for j in wf["jobs"].values() for s in j["steps"]]
     assert all("/restore@" in u for u in uses if u.startswith("actions/cache"))
     assert not any("download-artifact" in u for u in uses)

@@ -77,6 +77,72 @@
       ],
       "maxLength": 500
     },
+    "authors": {
+      "description": "Optional list of paper author names (or structured author objects).",
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 500,
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "full_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "author": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "given": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "first": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "family": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "last": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "orcid": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 64,
+                "pattern": "^(?:https?://orcid\\.org/)?\\d{4}-?\\d{4}-?\\d{4}-?\\d{3}[\\dXx]$"
+              }
+            }
+          }
+        ]
+      }
+    },
     "access_status": {
       "enum": [
         "open_access_reuse",

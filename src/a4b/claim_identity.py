@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import cmath
+import collections
+from collections.abc import Mapping, Sequence
 import decimal
 import json
 import math
@@ -10,6 +12,7 @@ import numbers
 from pathlib import Path
 import re
 from typing import Any
+import unicodedata
 import weakref
 
 from a4b.map_postprocess import (
@@ -34,6 +37,14 @@ from a4b.schema_v02 import (
 )
 
 _DATASET_WORD_RE = re.compile(r"[A-Za-z0-9_]+")
+_DEPOSITED_ACCESSION_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(?:"
+    r"GS[EM]\d+|GDS\d+|GPL\d+|PRJ[NED][A-Z]\d+|[ESD]R[APRSX]\d+|SAM[NED][A-Z]?\d+|"
+    r"E-[A-Z]{3,8}-\d+|S-[A-Z]{2,10}\d+|PXD\d+|MSV\d+|MTBLS\d+|phs\d+|EGA[DSC]\d+|"
+    r"TCGA-[A-Z0-9-]+|CRA\d+|CNP\d+|OMIX\d+"
+    r")(?![A-Za-z0-9_])",
+    flags=re.IGNORECASE,
+)
 _UNICODE_ASCII_FOLD_CHARS = ("\u0130", "\u0131", "\u017f", "\u212a")
 
 
@@ -46,6 +57,13 @@ def dataset_ids_seen(entries: list[dict[str, Any]]) -> dict[str, list[str]]:
     the entries that appear anywhere in this entry's experiments file or claims, in any letter case."""
     named = {d["dataset_id"] for e in entries for x in e["experiments"] for d in x.get("datasets") or []
              if d.get("dataset_id")}
+    for e in entries:
+        for x in e["experiments"]:
+            da = x.get("data_availability")
+            if isinstance(da, Mapping) and da.get("kind") == "deposited_accession":
+                acc = da.get("accession_or_file")
+                if isinstance(acc, str) and acc:
+                    named.update(m.group(0) for m in _DEPOSITED_ACCESSION_RE.finditer(acc))
     if not named:
         return {e["paper_id"]: [] for e in entries}
 
@@ -544,7 +562,8 @@ def claim_pair_independence(
             "reason": "different_datasets",
             "shared_datasets": [],
         }
-    shared_entry = sorted((seen_b & data_cf_a) | (seen_a & data_cf_b))
+    shared_entry_both = (seen_a & seen_b) if (_is_missing_scalar(dataset_ids_a) and _is_missing_scalar(dataset_ids_b)) else set()
+    shared_entry = sorted((seen_b & data_cf_a) | (seen_a & data_cf_b) | shared_entry_both)
     if shared_entry:
         return {
             "same_paper": False,
@@ -1468,3 +1487,881 @@ def claims_equivalent(
             paper_id_b=paper_id_b,
         )["equivalent"]
     )
+
+
+_DEFAULT_FAMILY_LABELS = {
+    "differs_between": "differs between groups",
+    "associated_with": "is associated with",
+    "effect_on": "has an effect on",
+}
+_OPPOSING_DIRECTION_PAIRS = (
+    frozenset({"increase", "decrease"}),
+    frozenset({"present", "absent"}),
+)
+
+
+_AUTHOR_SUFFIXES = frozenset({"jr", "jr.", "sr", "sr.", "ii", "iii", "iv", "v", "phd", "ph.d.", "md", "m.d."})
+_AUTHOR_SUFFIX_TOKENS = frozenset({"jr", "sr", "ii", "iii", "iv", "v", "phd", "md"})
+_ORCID_RE = re.compile(r"^(?:https?://orcid\.org/)?(\d{4})-?(\d{4})-?(\d{4})-?(\d{3}[\dXx])$")
+_LATIN_FOLD_MAP = str.maketrans({
+    "ø": "o",
+    "Ø": "O",
+    "ł": "l",
+    "Ł": "L",
+    "đ": "d",
+    "Đ": "D",
+    "ß": "ss",
+    "æ": "ae",
+    "Æ": "AE",
+    "œ": "oe",
+    "Œ": "OE",
+})
+
+
+def _normalize_orcid(raw: Any) -> str | None:
+    if not isinstance(raw, str):
+        return None
+    txt = "".join(raw.split())
+    if not txt:
+        return None
+    m = _ORCID_RE.fullmatch(txt)
+    if m is None:
+        return None
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}-{m.group(4).upper()}"
+
+
+def _fold_author_text(text: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", text.translate(_LATIN_FOLD_MAP))
+    stripped = "".join(ch for ch in nfkd if unicodedata.category(ch) != "Mn")
+    return stripped.casefold()
+
+
+def _is_author_suffix_token(tok: str) -> bool:
+    return _fold_author_text(tok).replace(".", "") in _AUTHOR_SUFFIX_TOKENS
+
+
+def _normalize_author_display(raw_name: str) -> str:
+    name = unicodedata.normalize("NFC", " ".join(raw_name.split()).strip())
+    if "," not in name:
+        return name
+    parts = [p.strip() for p in name.split(",") if p.strip()]
+    if len(parts) == 2 and parts[0] and parts[1]:
+        if _is_author_suffix_token(parts[1]):
+            return f"{parts[0]} {parts[1]}"
+        sub_words = parts[1].split()
+        if len(sub_words) >= 2 and _is_author_suffix_token(sub_words[-1]):
+            return f"{' '.join(sub_words[:-1])} {parts[0]} {sub_words[-1]}"
+        return f"{parts[1]} {parts[0]}"
+    if len(parts) == 3 and parts[0] and parts[1] and parts[2]:
+        if _is_author_suffix_token(parts[2]):
+            return f"{parts[1]} {parts[0]} {parts[2]}"
+        return " ".join(parts)
+    return " ".join(parts)
+
+
+def _split_author_tokens(display_name: str) -> tuple[tuple[str, ...], str | None]:
+    tokens: list[str] = []
+    for raw_tok in display_name.split():
+        folded = _fold_author_text(raw_tok).replace(".", "").strip("-")
+        if folded:
+            tokens.append(folded)
+    if len(tokens) >= 2 and tokens[-1] in _AUTHOR_SUFFIX_TOKENS:
+        return tuple(tokens[:-1]), tokens[-1]
+    return tuple(tokens), None
+
+
+def _author_name_key(rec: Mapping[str, Any]) -> tuple[Any, ...] | None:
+    core = rec["core"]
+    suffix = rec["suffix"]
+    if not core:
+        return None
+    if len(core) == 1:
+        return (1, core[0], suffix)
+    return (2, core[0], core[-1], suffix)
+
+
+def _extract_author_records(raw_authors: Any) -> list[dict[str, Any]]:
+    if raw_authors is None:
+        return []
+    items = [raw_authors] if isinstance(raw_authors, str) else (raw_authors if isinstance(raw_authors, Sequence) else [])
+    out: list[dict[str, Any]] = []
+    by_orcid: dict[str, list[dict[str, Any]]] = {}
+    by_name_key: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+    for item in items:
+        raw_name = ""
+        orcid: str | None = None
+        if isinstance(item, str):
+            raw_name = item
+        elif isinstance(item, Mapping):
+            orcid = _normalize_orcid(item.get("orcid"))
+            cand = item.get("name") or item.get("full_name") or item.get("author")
+            if isinstance(cand, str) and cand.strip():
+                raw_name = cand
+            else:
+                given = item.get("given") or item.get("first")
+                family = item.get("family") or item.get("last")
+                g_txt = " ".join(str(given).split()).strip() if isinstance(given, str) else ""
+                f_txt = " ".join(str(family).split()).strip() if isinstance(family, str) else ""
+                raw_name = f"{g_txt} {f_txt}".strip()
+        display = _normalize_author_display(raw_name)
+        if not display:
+            continue
+        core, suffix = _split_author_tokens(display)
+        rec = {
+            "display": display,
+            "orcid": orcid,
+            "core": core,
+            "suffix": suffix,
+        }
+        nk = _author_name_key(rec)
+        cands: list[dict[str, Any]] = []
+        if orcid and orcid in by_orcid:
+            cands.extend(by_orcid[orcid])
+        if nk is not None and nk in by_name_key:
+            cands.extend(by_name_key[nk])
+        if any(_authors_match(existing, rec) for existing in cands):
+            continue
+        out.append(rec)
+        if orcid:
+            by_orcid.setdefault(orcid, []).append(rec)
+        if nk is not None:
+            by_name_key.setdefault(nk, []).append(rec)
+    return out
+
+
+def _authors_match(rec_a: Mapping[str, Any], rec_b: Mapping[str, Any]) -> bool:
+    orcid_a, orcid_b = rec_a["orcid"], rec_b["orcid"]
+    if orcid_a and orcid_b:
+        return orcid_a == orcid_b
+    if rec_a["suffix"] != rec_b["suffix"]:
+        return False
+    core_a, core_b = rec_a["core"], rec_b["core"]
+    if not core_a or not core_b:
+        return False
+    if core_a == core_b:
+        return True
+    if len(core_a) >= 2 and len(core_b) >= 2:
+        if core_a[0] != core_b[0] or len(core_a[0]) <= 1 or core_a[-1] != core_b[-1] or len(core_a[-1]) <= 1:
+            return False
+        mid_a, mid_b = core_a[1:-1], core_b[1:-1]
+        if not mid_a and mid_b:
+            return all(len(m) == 1 for m in mid_b)
+        if not mid_b and mid_a:
+            return all(len(m) == 1 for m in mid_a)
+        if len(mid_a) == len(mid_b) > 0:
+            return all(
+                ma == mb or (len(ma) == 1 and mb.startswith(ma)) or (len(mb) == 1 and ma.startswith(mb))
+                for ma, mb in zip(mid_a, mid_b)
+            )
+    return False
+
+
+def _pick_author_display(records: Sequence[Mapping[str, Any]]) -> str:
+    def _rank(rec: Mapping[str, Any]) -> tuple[int, int, int, int, str, str]:
+        disp = str(rec["display"])
+        core = rec["core"]
+        first_full = 1 if (core and len(core[0]) > 1) else 0
+        has_diacritics = 1 if disp.casefold() != _fold_author_text(disp) else 0
+        return (-first_full, -len(core), -has_diacritics, -len(disp), disp.casefold(), disp)
+
+    return str(min(records, key=_rank)["display"])
+
+
+def extract_paper_authors(raw_authors: Any) -> list[str]:
+    """Normalize a paper's `authors` field into deduplicated NFC display names (preserving order)."""
+    return [str(rec["display"]) for rec in _extract_author_records(raw_authors)]
+
+
+def compute_shared_authors(
+    paper_ids: Sequence[str],
+    authors_by_paper: Mapping[str, Any] | None,
+    *,
+    _parsed_cache: dict[str, list[dict[str, Any]]] | None = None,
+) -> list[str]:
+    """Return sorted display names of authors appearing on >= 2 distinct contributing papers (Rule CC)."""
+    if not authors_by_paper or len(set(paper_ids)) < 2:
+        return []
+    clusters: list[tuple[set[str], list[dict[str, Any]]]] = []
+    by_orcid: dict[str, list[int]] = {}
+    by_name_key: dict[tuple[Any, ...], list[int]] = {}
+    for pid in sorted(set(paper_ids)):
+        if _parsed_cache is not None and pid in _parsed_cache:
+            recs = _parsed_cache[pid]
+        else:
+            recs = _extract_author_records(authors_by_paper.get(pid))
+            if _parsed_cache is not None:
+                _parsed_cache[pid] = recs
+        for rec in recs:
+            orcid = rec["orcid"]
+            nk = _author_name_key(rec)
+            cand_idxs: set[int] = set()
+            if orcid and orcid in by_orcid:
+                cand_idxs.update(by_orcid[orcid])
+            if nk is not None and nk in by_name_key:
+                cand_idxs.update(by_name_key[nk])
+            target_idx: int | None = None
+            for idx in sorted(cand_idxs):
+                _, cluster_recs = clusters[idx]
+                if all(_authors_match(existing, rec) for existing in cluster_recs):
+                    target_idx = idx
+                    break
+            if target_idx is None:
+                target_idx = len(clusters)
+                clusters.append(({pid}, [rec]))
+            else:
+                clusters[target_idx][0].add(pid)
+                clusters[target_idx][1].append(rec)
+            if orcid:
+                by_orcid.setdefault(orcid, []).append(target_idx)
+            if nk is not None:
+                by_name_key.setdefault(nk, []).append(target_idx)
+    shared = [_pick_author_display(recs) for pids, recs in clusters if len(pids) >= 2]
+    shared.sort(key=lambda s: (s.casefold(), s))
+    return shared
+
+
+def compute_direction_summary(
+    directions_seq: Sequence[str],
+) -> tuple[list[str], bool, str, dict[str, int]]:
+    """Return `(sorted_unique, directions_agree, direction_status, direction_counts)`.
+
+    `direction_status` is `'agree'` when all claims share one direction, `'disagree'` when opposing
+    polarities or null-vs-directional claims appear, and `'mixed'` otherwise.
+    """
+    counts = collections.Counter(str(d) for d in directions_seq if d is not None)
+    unique = sorted(counts)
+    agree = len(unique) <= 1
+    if agree:
+        status = "agree"
+    else:
+        dir_set = set(unique)
+        has_opposition = any(pair <= dir_set for pair in _OPPOSING_DIRECTION_PAIRS) or (
+            "null" in dir_set and bool(dir_set & {"increase", "decrease", "present", "absent"})
+        )
+        status = "disagree" if has_opposition else "mixed"
+    return unique, agree, status, {k: int(counts[k]) for k in unique}
+
+
+def summarize_recomputed_support(records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Summarize Stage-1 / recomputed evidence records across claims on one relationship."""
+    if not records:
+        return {
+            "supported": False,
+            "status": "none",
+            "n_records": 0,
+            "n_agrees": 0,
+            "n_disagrees": 0,
+            "n_not_comparable": 0,
+            "n_not_yet_reproduced": 0,
+            "n_papers_with_data": 0,
+            "paper_ids": [],
+            "stage1_verification_statuses": [],
+            "evidence_sources": [],
+        }
+
+    n_agrees = 0
+    n_disagrees = 0
+    n_disputed = 0
+    n_not_comparable = 0
+    n_not_yet_reproduced = 0
+    paper_ids: set[str] = set()
+    stage1_statuses: set[str] = set()
+    evidence_sources: set[str] = set()
+    for rec in records:
+        pid = rec.get("paper_id")
+        if isinstance(pid, str) and pid:
+            paper_ids.add(pid)
+        src = rec.get("source")
+        if isinstance(src, str) and src:
+            evidence_sources.add(src)
+        vstat = rec.get("verification_status")
+        s1_stat = rec.get("stage1_verification_status") or vstat
+        if src == "stage1_data_table" and isinstance(s1_stat, str) and s1_stat:
+            stage1_statuses.add(s1_stat)
+        if vstat == "disputed" or rec.get("claim_verification_status") == "disputed":
+            n_disputed += 1
+            continue
+        if (
+            rec.get("variable_match") == "different"
+            or rec.get("context_match") == "different"
+            or rec.get("modality_match") == "different"
+            or rec.get("link_type") == "independent_dataset"
+        ):
+            n_not_comparable += 1
+            continue
+        if src == "stage1_data_table" and vstat == "not_yet_reproduced":
+            n_not_yet_reproduced += 1
+            continue
+        da = str(rec.get("direction_agreement") or "not_comparable")
+        if da == "agrees":
+            n_agrees += 1
+        elif da in ("disagrees", "null_vs_claimed"):
+            n_disagrees += 1
+        else:
+            n_not_comparable += 1
+
+    if n_disputed > 0 and n_agrees == 0 and n_disagrees == 0:
+        status = "disputed"
+        supported = False
+    elif n_agrees > 0 and n_disagrees == 0 and n_disputed == 0:
+        status = "supported"
+        supported = True
+    elif n_agrees == 0 and n_disagrees > 0:
+        status = "contradicted"
+        supported = False
+    elif n_agrees > 0 and (n_disagrees > 0 or n_disputed > 0):
+        status = "mixed"
+        supported = False
+    elif n_not_yet_reproduced > 0:
+        status = "not_yet_reproduced"
+        supported = False
+    else:
+        status = "not_comparable"
+        supported = False
+
+    return {
+        "supported": supported,
+        "status": status,
+        "n_records": len(records),
+        "n_agrees": n_agrees,
+        "n_disagrees": n_disagrees,
+        "n_not_comparable": n_not_comparable,
+        "n_not_yet_reproduced": n_not_yet_reproduced,
+        "n_papers_with_data": len(paper_ids),
+        "paper_ids": sorted(paper_ids),
+        "stage1_verification_statuses": sorted(stage1_statuses),
+        "evidence_sources": sorted(evidence_sources),
+    }
+
+
+def _max_independent_paper_clique(adj: dict[str, set[str]]) -> int:
+    """Exact maximum clique size on the paper-level independence graph (greedy fallback for >30 non-universal papers)."""
+    if not adj:
+        return 0
+    if not any(adj.values()):
+        return 1
+    n = len(adj)
+    universal = {u for u, nbrs in adj.items() if len(nbrs) == n - 1}
+    if len(universal) == n:
+        return n
+    rem_nodes = [u for u in adj if u not in universal]
+    rem_adj = {u: adj[u] - universal for u in rem_nodes}
+    if not any(rem_adj.values()):
+        return len(universal) + 1
+    if len(rem_adj) > 30:
+        ordered = sorted(rem_adj, key=lambda p: (-len(rem_adj[p]), p))
+        best = 1
+        for start in ordered[:64]:
+            if len(rem_adj[start]) + 1 <= best:
+                break
+            avail = set(rem_adj[start])
+            clique_len = 1
+            for cand in ordered:
+                if cand in avail:
+                    clique_len += 1
+                    avail &= rem_adj[cand]
+                    if not avail or clique_len + len(avail) <= best:
+                        break
+            if clique_len > best:
+                best = clique_len
+                if best == len(rem_adj):
+                    break
+        return len(universal) + best
+
+    best_size = 1
+
+    def _bron_kerbosch(r_set: set[str], p_set: set[str], x_set: set[str]) -> None:
+        nonlocal best_size
+        if not p_set and not x_set:
+            if len(r_set) > best_size:
+                best_size = len(r_set)
+            return
+        if len(r_set) + len(p_set) <= best_size:
+            return
+        pivot = max(p_set | x_set, key=lambda u: len(rem_adj[u]))
+        for v in sorted(p_set - rem_adj[pivot]):
+            _bron_kerbosch(r_set | {v}, p_set & rem_adj[v], x_set & rem_adj[v])
+            p_set.remove(v)
+            x_set.add(v)
+
+    _bron_kerbosch(set(), set(rem_adj), set())
+    return len(universal) + best_size
+
+
+def evaluate_group_independence(finding_claims: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Evaluate dataset-based paper independence across finding claims on one canonical link.
+
+    Returns `n_independent_papers`, `has_independent_pair`, `best_rule` (any pair of independent papers),
+    and `best_agreeing_rule` (any pair of independent papers sharing the same direction).
+    """
+    by_paper: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    all_named: set[str] = set()
+    for row in finding_claims:
+        pid = str(row["paper_id"])
+        ds_ids = _coerce_dataset_list(row.get("dataset_ids"), "dataset_ids", default=None)
+        named_ds = _coerce_dataset_list(row.get("named_dataset_ids"), "named_dataset_ids", default=None)
+        if named_ds is None:
+            named_ds = list(ds_ids) if ds_ids is not None else []
+        entry_ds = _coerce_dataset_list(row.get("entry_dataset_ids"), "entry_dataset_ids", default=[]) or []
+        all_named.update(named_ds)
+        by_paper[pid].append({
+            "claim_id": str(row["claim_id"]),
+            "paper_id": pid,
+            "direction": str(row["direction"]),
+            "dataset_ids": ds_ids,
+            "named_dataset_ids": list(named_ds),
+            "entry_dataset_ids": list(entry_ds),
+        })
+
+    if not by_paper:
+        return {
+            "n_independent_papers": 0,
+            "has_independent_pair": False,
+            "best_rule": None,
+            "best_agreeing_rule": None,
+            "any_named_dataset": False,
+        }
+    if len(by_paper) == 1:
+        return {
+            "n_independent_papers": 1,
+            "has_independent_pair": False,
+            "best_rule": None,
+            "best_agreeing_rule": None,
+            "any_named_dataset": bool(all_named),
+        }
+
+    # Deduplicate identical (paper_id, has_all_ds, named_cf, entry_cf, direction) signatures for speed.
+    reps_by_paper: dict[str, list[dict[str, Any]]] = {}
+    paper_all_ds: dict[str, set[str]] = {}
+    ds_paper_freq: dict[str, int] = collections.Counter()
+    for pid, items in by_paper.items():
+        seen_sig: set[tuple[bool, frozenset[str], frozenset[str], str]] = set()
+        reps: list[dict[str, Any]] = []
+        p_ds: set[str] = set()
+        for item in sorted(items, key=lambda x: x["claim_id"]):
+            named_cf = frozenset(d.casefold() for d in item["named_dataset_ids"])
+            entry_cf = frozenset(d.casefold() for d in item["entry_dataset_ids"])
+            p_ds.update(named_cf)
+            p_ds.update(entry_cf)
+            sig = (item["dataset_ids"] is not None, named_cf, entry_cf, item["direction"])
+            if sig not in seen_sig:
+                seen_sig.add(sig)
+                reps.append(item)
+        reps_by_paper[pid] = reps
+        paper_all_ds[pid] = p_ds
+        for d in p_ds:
+            ds_paper_freq[d] += 1
+
+    pids = sorted(by_paper)
+    univ_pids = [pid for pid in pids if all(ds_paper_freq[d] == 1 for d in paper_all_ds[pid])]
+    univ_set = set(univ_pids)
+    non_univ_pids = [pid for pid in pids if pid not in univ_set]
+
+    best_rule: str | None = None
+    best_agreeing_rule: str | None = None
+
+    if univ_pids:
+        n_all_known_papers = sum(
+            1 for pid in pids if any(c["dataset_ids"] is not None for c in reps_by_paper[pid])
+        )
+        best_rule = "different_datasets" if (all_named or n_all_known_papers >= 2) else "different_paper_ids"
+
+        dir_papers: dict[str, set[str]] = collections.defaultdict(set)
+        dir_named: dict[str, bool] = collections.defaultdict(bool)
+        dir_all_known: dict[str, set[str]] = collections.defaultdict(set)
+        for pid in pids:
+            for c in reps_by_paper[pid]:
+                d = c["direction"]
+                dir_papers[d].add(pid)
+                if c["named_dataset_ids"]:
+                    dir_named[d] = True
+                if c["dataset_ids"] is not None:
+                    dir_all_known[d].add(pid)
+        for d, dpids in dir_papers.items():
+            if len(dpids) >= 2 and (dpids & univ_set):
+                if dir_named[d] or len(dir_all_known[d]) >= 2:
+                    best_agreeing_rule = "different_datasets"
+                    break
+                if best_agreeing_rule is None:
+                    best_agreeing_rule = "different_paper_ids"
+
+    def _pair_rules(pid_a: str, pid_b: str) -> tuple[str | None, str | None]:
+        pair_rule: str | None = None
+        pair_agree_rule: str | None = None
+        for ca in reps_by_paper[pid_a]:
+            for cb in reps_by_paper[pid_b]:
+                ind = claim_pair_independence(
+                    ca["paper_id"],
+                    ca["dataset_ids"],
+                    ca["named_dataset_ids"],
+                    ca["entry_dataset_ids"],
+                    cb["paper_id"],
+                    cb["dataset_ids"],
+                    cb["named_dataset_ids"],
+                    cb["entry_dataset_ids"],
+                )
+                if not ind["independent"]:
+                    continue
+                r = ind["rule"]
+                if r == "different_datasets":
+                    pair_rule = "different_datasets"
+                elif pair_rule is None:
+                    pair_rule = r
+                if ca["direction"] == cb["direction"]:
+                    if r == "different_datasets":
+                        pair_agree_rule = "different_datasets"
+                    elif pair_agree_rule is None:
+                        pair_agree_rule = r
+                if pair_rule == "different_datasets" and pair_agree_rule == "different_datasets":
+                    return pair_rule, pair_agree_rule
+        return pair_rule, pair_agree_rule
+
+    non_univ_clique = len(non_univ_pids)
+    if len(non_univ_pids) >= 2:
+        paper_sig: dict[str, tuple[tuple[bool, frozenset[str], frozenset[str], str], ...]] = {
+            pid: tuple(
+                (
+                    c["dataset_ids"] is not None,
+                    frozenset(d.casefold() for d in c["named_dataset_ids"]),
+                    frozenset(d.casefold() for d in c["entry_dataset_ids"]),
+                    c["direction"],
+                )
+                for c in reps_by_paper[pid]
+            )
+            for pid in non_univ_pids
+        }
+        sig_cache: dict[tuple[Any, Any], tuple[str | None, str | None]] = {}
+
+        def _cached_pair_rules(pid_a: str, pid_b: str) -> tuple[str | None, str | None]:
+            sa, sb = paper_sig[pid_a], paper_sig[pid_b]
+            key = (sa, sb)
+            hit = sig_cache.get(key)
+            if hit is not None:
+                return hit
+            res = _pair_rules(pid_a, pid_b)
+            sig_cache[key] = res
+            sig_cache[(sb, sa)] = res
+            return res
+
+        unique_sigs = set(paper_sig.values())
+        if len(unique_sigs) == 1:
+            pr, par = _cached_pair_rules(non_univ_pids[0], non_univ_pids[1])
+            if pr is None:
+                non_univ_clique = 1
+            else:
+                if pr == "different_datasets":
+                    best_rule = "different_datasets"
+                elif best_rule is None:
+                    best_rule = pr
+                if par == "different_datasets":
+                    best_agreeing_rule = "different_datasets"
+                elif par is not None and best_agreeing_rule is None:
+                    best_agreeing_rule = par
+                non_univ_clique = len(non_univ_pids)
+        else:
+            adj_non_univ: dict[str, set[str]] = {pid: set() for pid in non_univ_pids}
+            for i, pid_a in enumerate(non_univ_pids):
+                for pid_b in non_univ_pids[i + 1:]:
+                    pair_rule, pair_agree_rule = _cached_pair_rules(pid_a, pid_b)
+                    if pair_rule is not None:
+                        adj_non_univ[pid_a].add(pid_b)
+                        adj_non_univ[pid_b].add(pid_a)
+                        if pair_rule == "different_datasets":
+                            best_rule = "different_datasets"
+                        elif best_rule is None:
+                            best_rule = pair_rule
+                    if pair_agree_rule is not None:
+                        if pair_agree_rule == "different_datasets":
+                            best_agreeing_rule = "different_datasets"
+                        elif best_agreeing_rule is None:
+                            best_agreeing_rule = pair_agree_rule
+            non_univ_clique = _max_independent_paper_clique(adj_non_univ)
+
+    n_indep = len(univ_pids) + non_univ_clique
+    return {
+        "n_independent_papers": n_indep,
+        "has_independent_pair": n_indep >= 2,
+        "best_rule": best_rule,
+        "best_agreeing_rule": best_agreeing_rule,
+        "any_named_dataset": bool(all_named),
+    }
+
+
+def group_claim_links(
+    rows: Sequence[Mapping[str, Any]],
+    reg: Registry | None,
+    *,
+    repo_root: Path | None = None,
+) -> tuple[
+    dict[str, dict[str, Any]],
+    dict[str, list[tuple[Mapping[str, Any], list[str]]]],
+    dict[tuple[str, str, str], set[str]],
+]:
+    """Group `claims_normalised` rows by canonical `claim_link_key`, returning `(nodes, by_link, edge_finding_papers)`."""
+    if not rows:
+        return {}, {}, {}
+    association = set(fixed_list("association_predicates", repo_root))
+    by_link: dict[str, list[tuple[Mapping[str, Any], list[str]]]] = collections.defaultdict(list)
+    edge_finding_papers: dict[tuple[str, str, str], set[str]] = collections.defaultdict(set)
+    nodes: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        family, _, signature, comparison, conditions = json.loads(r["claim_key"])
+        is_oq = r.get("claim_type") == "open_question"
+        subj_p = json.loads(r["subject_json"])
+        obj_p = json.loads(r["object_json"])
+        subj_thing = claim_node(reg, subj_p, r["paper_id"])
+        obj_thing = claim_node(reg, obj_p, r["paper_id"])
+        for thing in (subj_thing, obj_thing):
+            n = nodes.setdefault(thing["id"], {**thing, "claims": set(), "papers": set()})
+            if thing["label"] != n["label"]:
+                n["label"] = min(str(n["label"]), str(thing["label"]), key=lambda s: (s.casefold(), s))
+            if not is_oq:
+                n["claims"].add(r["claim_id"])
+                n["papers"].add(r["paper_id"])
+        sa = {"node_id": subj_thing["id"], "end_key": claim_end(subj_p, subj_thing["id"], reg=reg)}
+        oa = {"node_id": obj_thing["id"], "end_key": claim_end(obj_p, obj_thing["id"], reg=reg)}
+        key, nids = claim_link_key(
+            family,
+            sa,
+            oa,
+            signature,
+            comparison,
+            conditions,
+            association_preds=association,
+        )
+        by_link[key].append((r, nids))
+        if (
+            not is_oq
+            and not r.get("paper_retracted")
+            and r.get("verification_status") != "disputed"
+        ):
+            s_id, t_id = nids
+            edge_id = (min(s_id, t_id), family, max(s_id, t_id)) if family in association else (s_id, family, t_id)
+            edge_finding_papers[edge_id].add(r["paper_id"])
+    return nodes, by_link, edge_finding_papers
+
+
+def recomputed_records_for_claims(
+    claims: Sequence[Mapping[str, Any]],
+    recomputed_by_claim: Mapping[tuple[str, str], Sequence[Mapping[str, Any]]] | None,
+) -> list[dict[str, Any]]:
+    """Collect recomputed support records for `claims`, propagating claim-level `'disputed'` status."""
+    if not recomputed_by_claim:
+        return []
+    out: list[dict[str, Any]] = []
+    for r in claims:
+        pid = str(r["paper_id"])
+        cid = str(r["claim_id"])
+        recs = recomputed_by_claim.get((pid, cid), ())
+        if not recs and "." in cid and cid.startswith(f"{pid}."):
+            recs = recomputed_by_claim.get((pid, cid[len(pid) + 1:]), ())
+        is_disputed = r.get("verification_status") == "disputed"
+        for rec in recs:
+            item = dict(rec)
+            if is_disputed:
+                if (
+                    item.get("source") == "stage1_data_table"
+                    and "stage1_verification_status" not in item
+                    and isinstance(item.get("verification_status"), str)
+                ):
+                    item["stage1_verification_status"] = item["verification_status"]
+                item["claim_verification_status"] = "disputed"
+                item["verification_status"] = "disputed"
+            out.append(item)
+    return out
+
+
+def build_two_paper_edge_record(
+    *,
+    key: str,
+    source: str,
+    target: str,
+    nodes_by_id: Mapping[str, Mapping[str, Any]],
+    family: str,
+    directed: bool,
+    signature_obj: dict[str, Any],
+    finding_claims: Sequence[Mapping[str, Any]],
+    ind_eval: Mapping[str, Any],
+    years: Mapping[str, int | None],
+    authors_by_paper: Mapping[str, Any] | None = None,
+    recomputed_by_claim: Mapping[tuple[str, str], Sequence[Mapping[str, Any]]] | None = None,
+    predicate_family_labels: Mapping[str, str] | None = None,
+    matches_imported_edge: bool | None = None,
+    _parsed_authors_cache: dict[str, list[dict[str, Any]]] | None = None,
+) -> dict[str, Any]:
+    """Construct one canonical two-paper edge dict for an already-grouped relationship (`n_independent_papers >= 2`)."""
+    by_paper: dict[str, list[Mapping[str, Any]]] = collections.defaultdict(list)
+    for r in sorted(finding_claims, key=lambda x: str(x["claim_id"])):
+        by_paper[str(r["paper_id"])].append(r)
+
+    pids = sorted(by_paper)
+    papers_out: list[dict[str, Any]] = []
+    for pid in pids:
+        rs = by_paper[pid]
+        ds_lists = [_coerce_dataset_list(r.get("dataset_ids"), "dataset_ids", default=None) for r in rs]
+        ds_out = None if any(ds is None for ds in ds_lists) else sorted({d for ds in ds_lists for d in ds})
+        papers_out.append({
+            "paper_id": pid,
+            "year": years.get(pid),
+            "dataset_ids": ds_out,
+            "claim_ids": [str(r["claim_id"]) for r in rs],
+            "directions": sorted({str(r["direction"]) for r in rs}),
+        })
+
+    directions, directions_agree, direction_status, direction_counts = compute_direction_summary(
+        [str(r["direction"]) for r in finding_claims]
+    )
+    shared_authors = compute_shared_authors(pids, authors_by_paper, _parsed_cache=_parsed_authors_cache)
+    n_with_authors = 0
+    if authors_by_paper:
+        for pid in pids:
+            if _parsed_authors_cache is not None and pid in _parsed_authors_cache:
+                has_a = bool(_parsed_authors_cache[pid])
+            else:
+                has_a = bool(_extract_author_records(authors_by_paper.get(pid)))
+            if has_a:
+                n_with_authors += 1
+    authors_recorded = n_with_authors >= 2
+    recomp_records = recomputed_records_for_claims(finding_claims, recomputed_by_claim)
+    recomputed_support = summarize_recomputed_support(recomp_records)
+
+    labels = {**_DEFAULT_FAMILY_LABELS, **(predicate_family_labels or {})}
+    edge: dict[str, Any] = {
+        "key": key,
+        "edge_kind": "two_paper_claim",
+        "source": source,
+        "target": target,
+        "source_label": str(nodes_by_id[source]["label"]),
+        "target_label": str(nodes_by_id[target]["label"]),
+        "directed": directed,
+        "predicate_family": family,
+        "predicate_family_label": labels.get(family, family.replace("_", " ")),
+        "context": signature_obj,
+        "n_claims": len(finding_claims),
+        "n_papers": len(pids),
+        "n_independent_papers": int(ind_eval["n_independent_papers"]),
+        "paper_ids": pids,
+        "papers": papers_out,
+        "directions": directions,
+        "directions_agree": directions_agree,
+        "direction_status": direction_status,
+        "direction_counts": direction_counts,
+        "independence_rule": str(ind_eval["best_rule"]),
+        "shared_authors": shared_authors,
+        "authors_recorded": authors_recorded,
+        "recomputed_support": recomputed_support,
+    }
+    if matches_imported_edge is not None:
+        edge["matches_imported_edge"] = bool(matches_imported_edge)
+    return edge
+
+
+def build_two_paper_edges(
+    rows: Sequence[Mapping[str, Any]],
+    years: Mapping[str, int | None],
+    reg: Registry | None,
+    *,
+    authors_by_paper: Mapping[str, Any] | None = None,
+    recomputed_by_claim: Mapping[tuple[str, str], Sequence[Mapping[str, Any]]] | None = None,
+    predicate_family_labels: Mapping[str, str] | None = None,
+    imported_checker: Any | None = None,
+    repo_root: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Build all paper-derived two-paper edges (`n_independent_papers >= 2`) from `claims_normalised` rows.
+
+    Excludes `open_question` claims, retracted papers, and claim-level `disputed` rows from edge promotion.
+    Enforces Rules AQ, CC, and CD:
+    - Single-paper claims stay claims-only (`n_independent_papers == 1`).
+    - Two papers sharing the same dataset stay claims-only (`n_independent_papers == 1`).
+    - One paper + its own recomputed Stage-1/vector data counts as 1 source (`n_independent_papers == 1`).
+    - Shared authors across papers on different datasets do NOT block promotion and are attached as `shared_authors`.
+    """
+    if not rows:
+        return []
+    association = set(fixed_list("association_predicates", repo_root))
+    nodes, by_link, _ = group_claim_links(rows, reg, repo_root=repo_root)
+    parsed_authors_cache: dict[str, list[dict[str, Any]]] = {}
+    edges: list[dict[str, Any]] = []
+    for key in sorted(by_link):
+        link_items = by_link[key]
+        finding_claims = [
+            r for r, _ in link_items
+            if r.get("claim_type") != "open_question"
+            and not r.get("paper_retracted")
+            and r.get("verification_status") != "disputed"
+        ]
+        if len(finding_claims) < 2:
+            continue
+        ind_eval = evaluate_group_independence(finding_claims)
+        if not ind_eval["has_independent_pair"]:
+            continue
+        source, target = link_items[0][1]
+        family, _, signature, _, _ = json.loads(key)
+        matches_imp = imported_checker(source, target, nodes) if imported_checker is not None else None
+        edges.append(
+            build_two_paper_edge_record(
+                key=key,
+                source=source,
+                target=target,
+                nodes_by_id=nodes,
+                family=family,
+                directed=family not in association,
+                signature_obj=json.loads(signature),
+                finding_claims=finding_claims,
+                ind_eval=ind_eval,
+                years=years,
+                authors_by_paper=authors_by_paper,
+                recomputed_by_claim=recomputed_by_claim,
+                predicate_family_labels=predicate_family_labels,
+                matches_imported_edge=matches_imp,
+                _parsed_authors_cache=parsed_authors_cache,
+            )
+        )
+    return edges
+
+
+_TWO_PAPER_RULE_DISPLAY = {
+    "different_datasets": "different datasets (different_datasets)",
+    "different_paper_ids": "different paper IDs, no shared accession (different_paper_ids)",
+}
+
+
+def format_two_paper_independence_rule(rule: str | None) -> str:
+    """Format a two-paper edge's independence_rule honestly for public pages and text views."""
+    key = str(rule or "")
+    return _TWO_PAPER_RULE_DISPLAY.get(key, key)
+
+
+def format_two_paper_shared_authors(tpe: Mapping[str, Any]) -> str:
+    """Render shared authors honestly, distinguishing 'none' (checked) from 'not recorded'."""
+    authors = tpe.get("shared_authors") or ()
+    if authors:
+        return ", ".join(str(a) for a in authors)
+    return "none" if tpe.get("authors_recorded") is True else "not recorded"
+
+
+def format_recomputed_support_summary(recomp: Mapping[str, Any] | None, *, include_counts: bool = False) -> str:
+    """Format Stage-1 author table vs project-recomputed support honestly (never call unreproduced tables supported)."""
+    if not isinstance(recomp, Mapping) or int(recomp.get("n_records") or 0) <= 0:
+        return "none"
+    status = str(recomp.get("status") or "none")
+    s1_stats = set(recomp.get("stage1_verification_statuses") or ())
+    sources = set(recomp.get("evidence_sources") or ())
+    is_stage1_only = bool(s1_stats) and "vector_link_reproduction" not in sources
+    if status == "not_yet_reproduced":
+        return (
+            "Author table support: not yet reproduced (unverified author table; 0 reproductions)"
+            if include_counts
+            else "author table: not yet reproduced"
+        )
+    has_unrepro = "not_yet_reproduced" in s1_stats
+    if include_counts:
+        prefix = "Author table support" if is_stage1_only else "Recomputed data support"
+        extra = "; includes unreproduced author table (not_yet_reproduced)" if has_unrepro else ""
+        return (
+            f"{prefix}: {status} "
+            f"({int(recomp.get('n_agrees') or 0)} agrees, {int(recomp.get('n_disagrees') or 0)} disagrees{extra})"
+        )
+    prefix = "author table" if is_stage1_only else "recomputed"
+    extra = " (includes not yet reproduced)" if has_unrepro else ""
+    return f"{prefix}: {status}{extra}"

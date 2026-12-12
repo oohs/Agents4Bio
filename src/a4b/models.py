@@ -27,6 +27,7 @@ from statsmodels.duration.survfunc import SurvfuncRight, survdiff
 from statsmodels.tools.sm_exceptions import ConvergenceWarning
 import yaml
 
+from a4b._contrast_models import EXTENDED_VARIABLE_TYPES, run_extended_contrast_models
 from a4b.checker import (
     SEX_KNOWN,
     UNMAPPED_FEATURES_FILE,
@@ -92,12 +93,17 @@ def _status_info(method: str, flag: str, detail: str, status: str | None = None)
 NOT_RECORDED = _status_info("not_recorded", "not_compared", "matrix was not normalised for a contrast")
 
 
+def _group_str(meta: pd.DataFrame, group_col: str) -> pd.Series:
+    return meta[group_col].where(meta[group_col].notna(), "").astype(str)
+
+
 def _normalized_counts_info(raw_df: pd.DataFrame, meta: pd.DataFrame, group_col: str, case_val: str, ref_val: str) -> dict[str, Any]:
     """Method for counts the depositor already normalised: log2(x+1) as supplied, plus the case-versus-reference
     ratio of mean column totals. Only case and reference samples enter the ratio, and only features finite in all
     of them. The ratio is computed on the matrix passed in (the replicate-level one). No second model is fitted."""
-    case_ids = list(meta.loc[meta[group_col] == case_val, "sample_id"])
-    ref_ids = list(meta.loc[meta[group_col] == ref_val, "sample_id"])
+    g_str = _group_str(meta, group_col)
+    case_ids = list(meta.loc[g_str == str(case_val), "sample_id"])
+    ref_ids = list(meta.loc[g_str == str(ref_val), "sample_id"])
     arms = raw_df[case_ids + ref_ids]
     complete = arms.loc[np.isfinite(arms.to_numpy(dtype=float)).all(axis=1)]
     n_left_out = len(arms) - len(complete)
@@ -191,7 +197,8 @@ def _contrast_normalization(
     if declared_scale != "raw_counts":
         return _status_info("declared_scale_unchanged", "not_compared", f"declared scale {declared_scale} is used as supplied")
 
-    sub_meta = meta[meta[group_col].isin([case_val, ref_val])]
+    g_str = _group_str(meta, group_col)
+    sub_meta = meta[g_str.isin([str(case_val), str(ref_val)])]
     s_ids = list(sub_meta["sample_id"])
     counts = raw_df[s_ids]
     method, alt, reason = _count_methods(counts)
@@ -199,7 +206,8 @@ def _contrast_normalization(
         return _status_info(NOT_DEFENSIBLE, "no_defensible_method", reason, "not_estimable_no_defensible_normalization")
     if alt is None:
         return _status_info(method, "not_compared", reason)
-    X = np.column_stack([np.ones(len(s_ids)), (sub_meta[group_col] == case_val).to_numpy(dtype=float)])
+    sub_g = _group_str(sub_meta, group_col)
+    X = np.column_stack([np.ones(len(s_ids)), (sub_g == str(case_val)).to_numpy(dtype=float)])
     fits = {m: _fit_all_features(_normalize_counts(counts, m), s_ids, X) for m in (method, alt)}
     if fits[method]["beta"].notna().sum() < 2:
         return _status_info(method, "not_compared", f"{reason}; fewer than 2 estimable features")
@@ -481,7 +489,7 @@ def _fit_feature_hedges_g(y: np.ndarray, X: np.ndarray) -> tuple[float, float, f
 
 
 def _build_design_matrix(meta: pd.DataFrame, group_col: str, case_val: str, covariates: list[str]) -> tuple[np.ndarray | None, str | None]:
-    df = pd.DataFrame({"intercept": 1.0, "is_case": (meta[group_col] == case_val).astype(float)}, index=meta.index)
+    df = pd.DataFrame({"intercept": 1.0, "is_case": (_group_str(meta, group_col) == str(case_val)).astype(float)}, index=meta.index)
     for cov in covariates:
         if cov not in meta.columns:
             return None, f"missing_covariate:{cov}"
@@ -537,17 +545,19 @@ def _run_panel_model(
     if metric_name not in EFFECT_METRICS:
         raise ValueError(f"Unsupported effect_metric {metric_name!r}; expected one of {sorted(EFFECT_METRICS)}")
 
-    sub_meta = meta[meta[group_col].isin([case_val, ref_val])].copy().reset_index(drop=True)
+    g_str = _group_str(meta, group_col)
+    sub_meta = meta[g_str.isin([str(case_val), str(ref_val)])].copy().reset_index(drop=True)
+    sub_g = _group_str(sub_meta, group_col)
     s_ids = list(sub_meta["sample_id"])
-    case_ids = list(sub_meta.loc[sub_meta[group_col] == case_val, "sample_id"])
-    ref_ids = list(sub_meta.loc[sub_meta[group_col] == ref_val, "sample_id"])
+    case_ids = list(sub_meta.loc[sub_g == str(case_val), "sample_id"])
+    ref_ids = list(sub_meta.loc[sub_g == str(ref_val), "sample_id"])
     n_case = len(case_ids)
     n_ref = len(ref_ids)
     n_eff = (4.0 * n_case * n_ref) / max(n_case + n_ref, 1)
 
     if "replicate_unit_id" in sub_meta.columns:
-        rep_n_case = int(sub_meta.loc[sub_meta[group_col] == case_val, "replicate_unit_id"].nunique())
-        rep_n_ref = int(sub_meta.loc[sub_meta[group_col] == ref_val, "replicate_unit_id"].nunique())
+        rep_n_case = int(sub_meta.loc[sub_g == str(case_val), "replicate_unit_id"].nunique())
+        rep_n_ref = int(sub_meta.loc[sub_g == str(ref_val), "replicate_unit_id"].nunique())
     else:
         rep_n_case = n_case
         rep_n_ref = n_ref
@@ -573,8 +583,8 @@ def _run_panel_model(
         else (metric_name == "log2FC" and info.get("normalization_method") != "declared_scale_unchanged")
     )
     if "replicate_unit_id" in sub_meta.columns:
-        case_units = sub_meta.loc[sub_meta[group_col] == case_val, "replicate_unit_id"].to_numpy()
-        ref_units = sub_meta.loc[sub_meta[group_col] == ref_val, "replicate_unit_id"].to_numpy()
+        case_units = sub_meta.loc[sub_g == str(case_val), "replicate_unit_id"].to_numpy()
+        ref_units = sub_meta.loc[sub_g == str(ref_val), "replicate_unit_id"].to_numpy()
     else:
         case_units = None
         ref_units = None
@@ -882,6 +892,24 @@ def run_models_from_tables(
             pq.write_table(pa.Table.from_pandas(combined, preserve_index=False), pq_file, compression="zstd")
             emitted_files.append(pq_file.name)
             continue
+        if cdoc.get("variable_type") in EXTENDED_VARIABLE_TYPES:
+            combined, ext_flags, cov_summary = run_extended_contrast_models(
+                cdoc,
+                samples_df,
+                non_surv_matrix_df,
+                rep_raw_df,
+                rep_meta_df,
+                scale,
+                root,
+                unmapped_fids,
+                sample_covs_by_cid,
+            )
+            model_flags.extend(ext_flags)
+            contrast_covariates[cid] = cov_summary
+            pq_file = out_path / f"{cid}.parquet"
+            pq.write_table(pa.Table.from_pandas(combined, preserve_index=False), pq_file, compression="zstd")
+            emitted_files.append(pq_file.name)
+            continue
         gcol = cdoc["group_column"]
         cval = cdoc["case_value"]
         rval = cdoc["reference_value"]
@@ -890,7 +918,8 @@ def run_models_from_tables(
         norm = _contrast_normalization(rep_raw_df, rep_meta_df, gcol, cval, rval, scale)
         if norm["normalization_flag"] == TOTALS_DIFFER_FLAG:
             model_flags.append(f"{cid}: {TOTALS_DIFFER_FLAG}, log2(mean column total case / reference) {norm['totals_log2_ratio']:+.3f}")
-        rep_ids = list(rep_meta_df.loc[rep_meta_df[gcol].isin([cval, rval]), "sample_id"])
+        rep_g = _group_str(rep_meta_df, gcol)
+        rep_ids = list(rep_meta_df.loc[rep_g.isin([str(cval), str(rval)]), "sample_id"])
         rep_expr_df = _normalize_for_contrast(rep_raw_df[rep_ids], scale, norm)
 
         sample_dropped = sample_covs_by_cid.get(cid, {}).get("dropped", {})
@@ -947,7 +976,8 @@ def run_models_from_tables(
             for col in ("effect_metric", "normalization_method", "normalization_flag", "normalization_detail"):
                 m0_df[col] = None
         elif author_unit == "sample":
-            sample_ids = list(samples_df.loc[samples_df[gcol].isin([cval, rval]), "sample_id"])
+            smp_g = _group_str(samples_df, gcol)
+            sample_ids = list(samples_df.loc[smp_g.isin([str(cval), str(rval)]), "sample_id"])
             sample_expr_df = _normalize_for_contrast(non_surv_matrix_df[sample_ids], scale, norm)
             m0_df = _run_panel_model(sample_expr_df, non_surv_matrix_df, samples_df, cid, "m0_author", gcol, cval, rval, [], metric_name, root, unmapped_fids, declared_scale=scale)
         else:

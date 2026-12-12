@@ -24,6 +24,15 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import yaml
 
+from a4b._contrast_models import (
+    EXTENDED_VARIABLE_TYPES,
+    _filter_numeric_levels_mask,
+    collect_extended_missing_samples,
+    primary_design_columns,
+    resolve_predictor_column,
+    select_contrast_subset,
+    validate_extended_contrast,
+)
 from a4b.ast_guard import lint_adapter_ast
 from a4b.data_fetch import (
     DataFetchError,
@@ -163,7 +172,15 @@ def _covariate_is_collinear_with_group(
     case_str: str,
     cov: str,
     valid: pd.Series | None = None,
+    *,
+    base_cols: list[np.ndarray] | None = None,
 ) -> bool:
+    if base_cols is not None:
+        sub_v = sub if valid is None else sub.loc[valid]
+        v_mask = None if valid is None else valid.to_numpy(dtype=bool)
+        b_cols = [bc if v_mask is None else bc[v_mask] for bc in base_cols]
+        mat = np.column_stack(b_cols + _design_cols_for_covariate(sub_v, cov))
+        return bool(np.linalg.matrix_rank(mat) < mat.shape[1])
     if cov in ("batch", "sex"):
         s_g = sub_g if valid is None else sub_g.loc[valid]
         s_c = (sub[cov] if valid is None else sub.loc[valid, cov]).astype(str).str.strip()
@@ -192,6 +209,8 @@ def _verify_declared_drop(
     n_missing: int = 0,
     n_distinct: int = 0,
     valid: pd.Series | None = None,
+    pcol: str | None = None,
+    base_cols: list[np.ndarray] | None = None,
 ) -> None:
     if not col_present:
         if code != "not_measured":
@@ -200,11 +219,11 @@ def _verify_declared_drop(
                 f"but column '{cov}' is absent from samples_df (use 'not_measured')"
             )
         return
-    if cov == gcol:
+    if cov == gcol or (pcol is not None and cov == pcol):
         if code != "collinear_with_group":
             raise ValueError(
                 f"Contrast '{cid}': dropped_covariates['{cov}'] declares '{code}', "
-                f"but '{cov}' is the contrast group_column '{gcol}' (use 'collinear_with_group')"
+                f"but '{cov}' is the contrast group/predictor column (use 'collinear_with_group')"
             )
         return
     if code == "not_measured":
@@ -256,7 +275,7 @@ def _verify_declared_drop(
                 f"Contrast '{cid}': dropped_covariates['{cov}'] declares 'collinear_with_group', "
                 f"but '{cov}' is constant in contrast (use 'constant')"
             )
-        if not _covariate_is_collinear_with_group(sub, sub_g, case_str, cov, valid):
+        if not _covariate_is_collinear_with_group(sub, sub_g, case_str, cov, valid, base_cols=base_cols):
             raise ValueError(
                 f"Contrast '{cid}': dropped_covariates['{cov}'] declares 'collinear_with_group', "
                 f"but '{cov}' is estimable and not collinear with '{gcol}'"
@@ -277,10 +296,19 @@ def resolve_contrast_covariates(
     """
     cid = str(cdoc.get("contrast_id", "?"))
     gcol = cdoc["group_column"]
-    case_str, ref_str = str(cdoc["case_value"]), str(cdoc["reference_value"])
     declared_drops = _validate_dropped_covariates(cdoc)
-    sub = meta[meta[gcol].astype(str).isin([case_str, ref_str])]
-    sub_g = sub[gcol].astype(str)
+    if cdoc.get("variable_type") in EXTENDED_VARIABLE_TYPES:
+        sub, sub_g, case_str = select_contrast_subset(meta, cdoc)
+        pcol: str | None = resolve_predictor_column(cdoc)
+        base_cols: list[np.ndarray] | None = (
+            primary_design_columns(sub, cdoc, scale_for_rank=True)[0] if not sub.empty else None
+        )
+    else:
+        case_str, ref_str = str(cdoc["case_value"]), str(cdoc["reference_value"])
+        sub = meta[meta[gcol].astype(str).isin([case_str, ref_str])]
+        sub_g = sub[gcol].astype(str)
+        pcol = None
+        base_cols = None
     n_total = len(sub)
 
     included: list[str] = []
@@ -293,7 +321,7 @@ def resolve_contrast_covariates(
         n_valid = 0
         n_missing = n_total
         n_distinct = 0
-        if col_present and cov != gcol:
+        if col_present and cov != gcol and (pcol is None or cov != pcol):
             if cov == "sex":
                 valid = sub["sex"].isin(SEX_KNOWN)
                 n_distinct = int(sub.loc[valid, "sex"].astype(str).nunique())
@@ -325,6 +353,8 @@ def resolve_contrast_covariates(
                     n_missing=n_missing,
                     n_distinct=n_distinct,
                     valid=valid,
+                    pcol=pcol,
+                    base_cols=base_cols,
                 )
             dropped[cov] = reason
             notes.append(f"design_note[{cid}]: dropped_covariate ({cov}: {reason})")
@@ -334,6 +364,9 @@ def resolve_contrast_covariates(
             continue
         if cov == gcol:
             dropped[cov] = f"collinear_with_group: is contrast group_column '{gcol}'"
+            continue
+        if pcol is not None and cov == pcol:
+            dropped[cov] = f"collinear_with_group: is contrast predictor column '{pcol}'"
             continue
 
         if n_valid == 0:
@@ -373,13 +406,17 @@ def _check_covariate_collinearity(
     cid: str,
     gcol: str,
     included: list[str],
+    *,
+    base_cols: list[np.ndarray] | None = None,
 ) -> list[str]:
     """Check whether active house covariates are individually or jointly collinear with the contrast group."""
     flags: list[str] = []
-    base_cols = [np.ones(len(sub), dtype=float), (sub_g == case_str).to_numpy(dtype=float)]
+    use_crosstab = base_cols is None
+    if base_cols is None:
+        base_cols = [np.ones(len(sub), dtype=float), (sub_g == case_str).to_numpy(dtype=float)]
     flagged_individual = False
     for cov in included:
-        if cov in ("batch", "sex"):
+        if use_crosstab and cov in ("batch", "sex"):
             ct = pd.crosstab(sub_g, sub[cov].astype(str).str.strip())
             if ct.shape[1] >= 2 and (ct > 0).sum(axis=0).max() == 1:
                 flags.append(
@@ -1446,16 +1483,28 @@ def check_dataset_tables(
                     f"{found}, not one of {', '.join(PERTURBATION_DIRECTIONS)}, so target {var['target']} was not checked for a change in direction",
                 )
             continue
+        if cdoc.get("case_value") is None or cdoc.get("reference_value") is None:
+            if isinstance(var.get("target"), str) and var["target"] in matrix_df.index:
+                _not_run(
+                    not_run, flags, f"perturbation_target[{cdoc['contrast_id']}]",
+                    "contrast has no discrete case_value/reference_value arm pair for target direction check",
+                )
+            continue
         target_checks.append(
             (
                 f"perturbation_target[{cdoc['contrast_id']}]",
                 flags,
                 {
                     "target_feature": var.get("target"),
-                    "group_column": cdoc["group_column"],
+                    "group_column": (
+                        resolve_predictor_column(cdoc)
+                        if cdoc.get("variable_type") == "dose_response"
+                        else cdoc["group_column"]
+                    ),
                     "case_value": cdoc["case_value"],
                     "reference_value": cdoc["reference_value"],
                     "expected_direction": direction,
+                    "is_dose_response": cdoc.get("variable_type") == "dose_response",
                 },
             )
         )
@@ -1478,8 +1527,12 @@ def check_dataset_tables(
         if grp_col not in samples_df.columns:
             _not_run(not_run, sink, check, f"group_column '{grp_col}' is not in samples_df")
             continue
-        c_ids = list(samples_df.loc[samples_df[grp_col].astype(str) == str(case_val), "sample_id"])
-        r_ids = list(samples_df.loc[samples_df[grp_col].astype(str) == str(ref_val), "sample_id"])
+        if ctrl.get("is_dose_response"):
+            c_ids = list(samples_df.loc[_filter_numeric_levels_mask(samples_df[grp_col], [str(case_val)]), "sample_id"])
+            r_ids = list(samples_df.loc[_filter_numeric_levels_mask(samples_df[grp_col], [str(ref_val)]), "sample_id"])
+        else:
+            c_ids = list(samples_df.loc[samples_df[grp_col].astype(str) == str(case_val), "sample_id"])
+            r_ids = list(samples_df.loc[samples_df[grp_col].astype(str) == str(ref_val), "sample_id"])
         if not c_ids or not r_ids:
             _not_run(not_run, sink, check, f"no samples with {grp_col} == {case_val!r} or no samples with {grp_col} == {ref_val!r}")
             continue
@@ -1514,11 +1567,28 @@ def check_dataset_tables(
 
     # Layer 6: Experimental Design, Pseudoreplication, Undeclared Technical Replicates, & Batch Collinearity
     contrast_covariates: dict[str, dict[str, Any]] = {}
+    extended_missing: dict[str, dict[str, Any]] = {}
     for cdoc in contrast_docs:
         cid = cdoc["contrast_id"]
+        if cdoc.get("variable_type") in EXTENDED_VARIABLE_TYPES:
+            n_err_before = len(errors)
+            validate_extended_contrast(
+                cid, cdoc, samples_df, matrix_df, scale, errors, flags, not_run, contrast_covariates
+            )
+            if len(errors) == n_err_before:
+                missing_rec = collect_extended_missing_samples(cdoc, samples_df)
+                if missing_rec is not None:
+                    extended_missing[cid] = missing_rec
+            continue
         gcol = cdoc["group_column"]
         if gcol not in samples_df.columns:
             errors.append(f"Contrast '{cid}' references missing group_column '{gcol}'")
+            continue
+        missing_arms = [
+            arm for arm in ("case_value", "reference_value") if not isinstance(cdoc.get(arm), str) or not cdoc.get(arm)
+        ]
+        if missing_arms:
+            errors.append(f"Contrast '{cid}' ({cdoc.get('variable_type', 'two_group')}) requires non-empty {missing_arms}")
             continue
         for arm in ("case_value", "reference_value"):
             if not (samples_df[gcol].astype(str) == str(cdoc[arm])).any():
@@ -1643,6 +1713,8 @@ def check_dataset_tables(
     }
     if survival_contrasts:
         info["survival_contrasts"] = survival_contrasts
+    if extended_missing:
+        info["extended_missing_samples"] = extended_missing
     if unmapped_features:
         info.update(
             {

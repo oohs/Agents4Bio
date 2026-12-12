@@ -168,7 +168,10 @@ INDEPENDENCE = {
         "when no dataset ID named behind either is shared or appears anywhere in the other "
         "paper's entry"
     ),
-    "different_paper_ids": "two claims of different papers count as two when neither names a dataset ID behind it",
+    "different_paper_ids": (
+        "two claims of different papers count as two when neither names a dataset ID behind it "
+        "and their entries share no accession ID"
+    ),
 }
 
 

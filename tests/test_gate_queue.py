@@ -98,7 +98,7 @@ def test_pushbound_step_passes_only_numeric_ids_and_logins_through_env() -> None
 def test_queue_job_permissions_and_shape() -> None:
     q = _wf()["jobs"]["queue"]
     assert "kick" not in _wf()["jobs"] and "queued" not in _wf()["jobs"]
-    assert q["needs"] == ["pushbound", "gate", "merge", "report"]
+    assert q["needs"] == ["pushbound", "gate", "report"]
     assert q["permissions"] == {"contents": "read", "pull-requests": "write", "actions": "write"}
     assert q["concurrency"] == {
         "group": "paper-gate-queue-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}",
@@ -151,7 +151,7 @@ def test_queue_runs_exactly_when_a_gate_finished_or_a_push_was_refused() -> None
 
 def test_queue_waits_for_merge_and_report_so_the_sweep_never_overlaps_them() -> None:
     needs = _wf()["jobs"]["queue"]["needs"]
-    assert "merge" in needs and "report" in needs
+    assert "gate" in needs and "report" in needs
 
 
 def test_every_job_still_declares_its_own_permissions() -> None:

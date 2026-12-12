@@ -697,6 +697,33 @@ def _create_schema(conn: sqlite3.Connection) -> None:
             PRIMARY KEY (kind, canonical_label)
         );
 
+        CREATE TABLE two_paper_edges (
+            edge_key TEXT PRIMARY KEY,
+            edge_kind TEXT NOT NULL,
+            source_id TEXT NOT NULL,
+            target_id TEXT NOT NULL,
+            source_label TEXT NOT NULL,
+            target_label TEXT NOT NULL,
+            directed INTEGER NOT NULL,
+            predicate_family TEXT NOT NULL,
+            predicate_family_label TEXT NOT NULL,
+            context_json TEXT NOT NULL,
+            claim_count INTEGER NOT NULL,
+            paper_count INTEGER NOT NULL,
+            independent_paper_count INTEGER NOT NULL,
+            paper_ids_json TEXT NOT NULL,
+            papers_json TEXT NOT NULL,
+            directions_json TEXT NOT NULL,
+            directions_agree INTEGER NOT NULL,
+            direction_status TEXT NOT NULL,
+            direction_counts_json TEXT NOT NULL,
+            independence_rule TEXT NOT NULL,
+            shared_authors_json TEXT NOT NULL,
+            recomputed_supported INTEGER NOT NULL,
+            recomputed_status TEXT NOT NULL,
+            recomputed_support_json TEXT NOT NULL
+        );
+
         CREATE INDEX idx_claims_subject ON claims(subject_id);
         CREATE INDEX idx_claims_object ON claims(object_id);
         CREATE INDEX idx_claims_paper ON claims(paper_id);
@@ -721,6 +748,9 @@ def _create_schema(conn: sqlite3.Connection) -> None:
         CREATE INDEX idx_link_bundles_layer_tgt ON link_bundles(layer, target_cluster_id);
         CREATE INDEX idx_link_bundle_members_key ON link_bundle_members(link_key);
         CREATE INDEX idx_unresolved_rank ON unresolved_term_candidates(paper_count DESC, occurrence_count DESC);
+        CREATE INDEX idx_two_paper_edges_src ON two_paper_edges(source_id);
+        CREATE INDEX idx_two_paper_edges_tgt ON two_paper_edges(target_id);
+        CREATE INDEX idx_two_paper_edges_dir_status ON two_paper_edges(direction_status);
         """
     )
 
@@ -1263,6 +1293,38 @@ def build_map_sqlite_release(
         _assert_no_private_strings(row, f"unresolved_term_candidates[{uc['kind']}:{uc['canonical_label']}]", forbidden_tokens, leak_matcher=leak_matcher)
         unresolved_rows.append(row)
 
+    two_paper_edge_rows: list[tuple[Any, ...]] = []
+    for tpe in cm_doc.get("two_paper_edges") or ():
+        recomp = tpe.get("recomputed_support") or {}
+        row = (
+            str(tpe["key"]),
+            str(tpe["edge_kind"]),
+            str(tpe["source"]),
+            str(tpe["target"]),
+            str(tpe["source_label"]),
+            str(tpe["target_label"]),
+            int(bool(tpe["directed"])),
+            str(tpe["predicate_family"]),
+            str(tpe["predicate_family_label"]),
+            json.dumps(tpe["context"], sort_keys=True),
+            int(tpe["n_claims"]),
+            int(tpe["n_papers"]),
+            int(tpe["n_independent_papers"]),
+            json.dumps(tpe["paper_ids"]),
+            json.dumps(tpe["papers"], sort_keys=True),
+            json.dumps(tpe["directions"]),
+            int(bool(tpe["directions_agree"])),
+            str(tpe["direction_status"]),
+            json.dumps(tpe["direction_counts"], sort_keys=True),
+            str(tpe["independence_rule"]),
+            json.dumps(tpe.get("shared_authors") or ()),
+            int(bool(recomp.get("supported", False))),
+            str(recomp.get("status", "none")),
+            json.dumps(recomp, sort_keys=True),
+        )
+        _assert_no_private_strings(row, f"two_paper_edges[{tpe['key']}]", forbidden_tokens, leak_matcher=leak_matcher)
+        two_paper_edge_rows.append(row)
+
     counts = cm_doc["counts"]
     if len(claim_rows) != int(counts["claims"]):
         raise ValueError(f"claim count mismatch: built {len(claim_rows)} vs claims_map {counts['claims']}")
@@ -1270,6 +1332,10 @@ def build_map_sqlite_release(
         raise ValueError(f"node count mismatch: built {len(node_rows)} vs claims_map {counts['nodes']}")
     if len(link_rows) != int(counts["links"]):
         raise ValueError(f"link count mismatch: built {len(link_rows)} vs claims_map {counts['links']}")
+    if "two_paper_edges" in counts and len(two_paper_edge_rows) != int(counts["two_paper_edges"]):
+        raise ValueError(
+            f"two_paper_edges count mismatch: built {len(two_paper_edge_rows)} vs claims_map {counts['two_paper_edges']}"
+        )
 
     meta_row = (
         MAP_SQLITE_SCHEMA_VERSION,
@@ -1313,6 +1379,10 @@ def build_map_sqlite_release(
             conn.executemany("INSERT INTO link_bundles VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", link_bundle_rows)
             conn.executemany("INSERT INTO link_bundle_members VALUES (?,?)", link_bundle_member_rows)
             conn.executemany("INSERT INTO unresolved_term_candidates VALUES (?,?,?,?,?,?)", unresolved_rows)
+            conn.executemany(
+                "INSERT INTO two_paper_edges VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                two_paper_edge_rows,
+            )
             conn.commit()
             conn.execute("VACUUM")
         finally:

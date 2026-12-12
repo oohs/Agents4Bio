@@ -247,7 +247,7 @@ def test_paper_gate_workflow_security_invariants() -> None:
     assert "pr_number" in triggers["workflow_dispatch"]["inputs"]
 
     jobs = wf["jobs"]
-    assert set(jobs) == {"preflight", "pushbound", "gate", "merge", "report", "queue"}
+    assert set(jobs) == {"preflight", "pushbound", "gate", "report", "queue"}
     assert jobs["preflight"]["permissions"] == {"contents": "read", "pull-requests": "read", "actions": "read"}
     assert jobs["preflight"]["concurrency"] == {
         "group": "paper-gate-preflight-${{ github.event.comment.user.id || github.run_id }}-${{ github.event.issue.number || github.run_id }}",
@@ -287,26 +287,16 @@ def test_paper_gate_workflow_security_invariants() -> None:
     )
     assert "needs.pushbound.result == 'skipped'" in gate_cond
     assert "needs.pushbound.result == 'success' && needs.pushbound.outputs.proceed == 'true'" in gate_cond
-    merge_if = jobs["merge"]["if"]
-    assert "!cancelled()" in merge_if
-    assert "needs.gate.result == 'success'" in merge_if
-    assert "needs.gate.outputs.verdict == 'merge'" in merge_if
     assert jobs["gate"]["permissions"] == {"contents": "read", "pull-requests": "read", "actions": "read"}
     assert "recompute" not in jobs
-    assert jobs["merge"]["needs"] == "gate"
-    assert "recompute" not in jobs["merge"]["if"]
     assert "recompute" not in raw
-    assert jobs["merge"]["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write"}
+    assert jobs["report"]["needs"] == "gate"
     assert jobs["report"]["permissions"] == {"contents": "read", "pull-requests": "write"}
     assert "!github.event.pull_request.draft" in jobs["gate"]["if"]
     assert "github.event.issue.pull_request != null" in jobs["gate"]["if"]
     assert "github.event.comment.user.type != 'Bot'" in jobs["gate"]["if"]
     assert "/approve" not in jobs["gate"]["if"]
-    assert set(jobs["merge"]["concurrency"]) == {"group", "cancel-in-progress"}
-    assert jobs["merge"]["concurrency"]["cancel-in-progress"] is False
     assert jobs["gate"]["concurrency"]["cancel-in-progress"] == "${{ github.event_name == 'pull_request_target' }}"
-    assert "pages_dispatched" in (jobs["merge"].get("outputs") or {})
-    assert "merge_detail" in (jobs["merge"].get("outputs") or {})
 
     sha_pin_re = re.compile(r"^actions/[A-Za-z0-9/_-]+@[0-9a-f]{40}$")
     for jname, job in jobs.items():
@@ -317,7 +307,7 @@ def test_paper_gate_workflow_security_invariants() -> None:
                 if uses.startswith("actions/checkout@"):
                     step_with = step.get("with") or {}
                     assert step_with.get("persist-credentials") is False, f"{jname}: checkout must disable persist-credentials"
-                    if jname in ("merge", "pushbound", "queue"):
+                    if jname in ("pushbound", "queue"):
                         assert step_with.get("ref") == "main"
                     else:
                         assert "ref" not in step_with, f"{jname}: checkout must not specify untrusted ref"
@@ -325,7 +315,6 @@ def test_paper_gate_workflow_security_invariants() -> None:
                     assert uses.startswith("actions/cache/restore@"), f"{jname}: cache must be restore-only"
             if "run" in step:
                 assert "${{" not in step["run"], f"{jname}: raw expression inside run block"
-    assert "--refresh-main" in "\n".join(s.get("run", "") for s in jobs["merge"]["steps"])
 
 
 def test_pages_workflow_pinned_and_guarded() -> None:

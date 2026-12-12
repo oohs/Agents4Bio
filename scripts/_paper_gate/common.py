@@ -82,7 +82,10 @@ GATE_LABELS = ("checked", "suggestion", "needs-owner")
 STICKY_MARKER = "<!-- a4b-paper-gate -->"
 MERGE_STATUS_403 = "behind_main_403"
 MERGE_STATUS_DUP = "duplicate_ids_post_merge"
+MERGE_STATUS_STALE = "stale_checker"
+MAX_COMMENT_LAST_PAGE = 200
 RETRY_STATUSES = frozenset({"merge_cancelled", "merge_failed", "not_checked"})
+STALE_MAIN_MARKER_RE = re.compile(r"<!--\s*a4b-stale-main:\s*([0-9a-f]{40})\s*-->")
 
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 _RUN_PR_RE = re.compile(
@@ -264,7 +267,7 @@ def validate_output_token(key: str, value: str) -> str:
         if value not in ("true", "false"):
             raise GateError(f"invalid boolean token for {key!r}: {value!r}")
     elif key == "merge_status":
-        if value not in ("merged", MERGE_STATUS_403, MERGE_STATUS_DUP):
+        if value not in ("merged", MERGE_STATUS_403, MERGE_STATUS_DUP, MERGE_STATUS_STALE):
             raise GateError(f"invalid merge_status token: {value!r}")
     elif key == "merge_detail":
         if len(value) > MAX_MERGE_DETAIL_CHARS or any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
@@ -298,6 +301,7 @@ class GitHubAPI:
         self.base_url = base_url.rstrip("/")
         self.tracker = tracker if tracker is not None else RateLimitTracker(job_name="paper_gate")
         self._paper_id: str | None = None
+        self._last_response_headers: dict[str, str] = {}
 
     def set_paper_context(self, paper_id: str | None) -> None:
         self._paper_id = paper_id
@@ -318,8 +322,10 @@ class GitHubAPI:
             data = json.dumps(body).encode("utf-8")
             headers["Content-Type"] = "application/json"
         req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        self._last_response_headers = {}
         try:
             with urllib.request.urlopen(req, timeout=API_TIMEOUT_S) as resp:
+                self._last_response_headers = {str(k).lower(): str(v) for k, v in resp.headers.items()}
                 self.tracker.record_http_call(
                     method,
                     resp.headers,
@@ -420,6 +426,30 @@ class GitHubAPI:
     def dispatch_sweep(self, ref: str = "main") -> None:
         self.request("POST", f"/repos/{self.repo}/actions/workflows/paper_gate_sweep.yml/dispatches", {"ref": ref})
 
+    def dispatch_paper_gate(
+        self,
+        pr_number: int,
+        head_sha: str,
+        body_hash: str = "",
+        *,
+        ref: str = "main",
+        approval_comment_id: int | None = None,
+    ) -> None:
+        num = validate_positive_int(pr_number, "pr_number")
+        sha = validate_sha(head_sha)
+        inputs: dict[str, str] = {"pr_number": str(num), "head_sha": sha}
+        if body_hash:
+            if not isinstance(body_hash, str) or not BODY_HASH_RE.fullmatch(body_hash):
+                raise GateError(f"invalid body_hash: {body_hash!r}")
+            inputs["body_hash"] = body_hash
+        if approval_comment_id is not None:
+            inputs["approval_comment_id"] = str(validate_positive_int(approval_comment_id, "approval_comment_id"))
+        self.request(
+            "POST",
+            f"/repos/{self.repo}/actions/workflows/paper_gate.yml/dispatches",
+            {"ref": ref, "inputs": inputs},
+        )
+
     def list_issue_labels(self, pr_number: int) -> list[str]:
         _, data = self.request("GET", f"/repos/{self.repo}/issues/{pr_number}/labels")
         if not isinstance(data, list):
@@ -438,18 +468,44 @@ class GitHubAPI:
             if "HTTP 404" not in str(exc):
                 raise
 
+    def _parse_last_comment_page(self, link_header: str, pr_number: int) -> int | None:
+        if not isinstance(link_header, str) or not link_header:
+            return None
+        base_parts = urllib.parse.urlparse(self.base_url)
+        expected_path = f"{base_parts.path.rstrip('/')}/repos/{self.repo}/issues/{pr_number}/comments"
+        for part in link_header.split(","):
+            m = re.match(r'\s*<([^>]+)>\s*;\s*rel="last"\s*$', part.strip())
+            if not m:
+                continue
+            target = urllib.parse.urlparse(m.group(1))
+            if target.scheme != base_parts.scheme or target.netloc != base_parts.netloc:
+                continue
+            if target.path != expected_path:
+                continue
+            page_vals = urllib.parse.parse_qs(target.query).get("page")
+            if not page_vals or not (page_vals[0].isascii() and page_vals[0].isdigit()):
+                continue
+            page = int(page_vals[0])
+            if 2 <= page <= MAX_COMMENT_LAST_PAGE:
+                return page
+        return None
+
     def list_issue_comments(self, pr_number: int, total: int | None = None) -> list[dict[str, Any]]:
-        """Page 1 (oldest 100) plus the last page when `total` (the PR's comment count) says there is one.
+        """Page 1 (oldest 100) plus the last page when `total` or Link rel='last' shows later comments.
 
         Cost is at most two calls whatever the comment count; a comment on neither page is not seen."""
         base = f"/repos/{self.repo}/issues/{pr_number}/comments?per_page=100&page="
         _, first = self.request("GET", base + "1")
         if not isinstance(first, list):
             return []
-        if len(first) < 100 or not isinstance(total, int) or isinstance(total, bool):
+        if len(first) < 100:
             return first
-        last_page = -(-total // 100)
-        if last_page < 2:
+        last_page: int | None = None
+        if isinstance(total, int) and not isinstance(total, bool):
+            last_page = -(-total // 100)
+        else:
+            last_page = self._parse_last_comment_page(self._last_response_headers.get("link", ""), pr_number)
+        if last_page is None or last_page < 2:
             return first
         _, last = self.request("GET", base + str(last_page))
         seen = {c.get("id") for c in first if isinstance(c, dict)}

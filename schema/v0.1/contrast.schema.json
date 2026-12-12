@@ -5,7 +5,7 @@
   "type": "object",
   "required": [
     "schema_version", "contrast_id", "dataset_id", "question_title",
-    "variable", "variable_type", "group_column", "case_value", "reference_value",
+    "variable", "variable_type", "group_column",
     "context", "unit_of_replication"
   ],
   "additionalProperties": false,
@@ -17,8 +17,15 @@
     "variable": { "type": "object" },
     "variable_type": { "enum": ["two_group", "multi_level", "continuous", "time_course", "dose_response", "survival"] },
     "group_column": { "type": "string" },
-    "case_value": { "type": "string" },
-    "reference_value": { "type": "string" },
+    "case_value": { "type": ["string", "null"] },
+    "reference_value": { "type": ["string", "null"] },
+    "predictor_column": { "type": ["string", "null"], "minLength": 1 },
+    "levels": {
+      "type": ["array", "null"],
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "dose_transform": { "enum": ["linear", "log1p"] },
     "dropped_covariates": {
       "type": "object",
       "additionalProperties": false,
@@ -49,5 +56,20 @@
     "animal_ids_present": { "type": "boolean" },
     "ties": { "enum": ["breslow", "efron"] },
     "outcome_feature_id": { "type": "string", "minLength": 1 }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["variable_type"],
+        "properties": { "variable_type": { "enum": ["two_group", "survival"] } }
+      },
+      "then": {
+        "required": ["case_value", "reference_value"],
+        "properties": {
+          "case_value": { "type": "string", "minLength": 1 },
+          "reference_value": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
 }

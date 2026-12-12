@@ -20,7 +20,9 @@ from _paper_gate.common import (
     MENTION_RE,
     MERGE_STATUS_403,
     MERGE_STATUS_DUP,
+    MERGE_STATUS_STALE,
     RETRY_STATUSES,
+    SHA_RE,
     STICKY_MARKER,
     _parse_iso_utc,
     _sanitize_merge_detail,
@@ -119,6 +121,12 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
     raw_body_hash = summary.get("body_hash")
     body_hash = raw_body_hash if isinstance(raw_body_hash, str) and BODY_HASH_RE.fullmatch(raw_body_hash) else None
     merge_403 = summary.get("merge_403") is True
+    worker_status = summary.get("worker_status")
+    behind_main = summary.get("behind_main") is True or worker_status == "behind_main"
+    stale_checker = summary.get("stale_checker") is True
+    stale_base = summary.get("stale_base") is True or worker_status == "stale_base"
+    no_passed_verdict = summary.get("no_passed_verdict") is True or worker_status == "no_passed_verdict"
+    stale_main_sha = summary.get("stale_main_sha")
     pr_number = summary.get("pr_number")
     pr_arg = str(pr_number) if isinstance(pr_number, int) and not isinstance(pr_number, bool) and pr_number > 0 else "<pr-number>"
 
@@ -145,6 +153,12 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
             )
     elif verdict == "flag":
         headline = f"**Needs owner review** (`{pmcid or 'paper entry'}`, `{checked_sha[:12]}`)."
+    elif behind_main:
+        headline = f"**Branch behind main** (`{pmcid or 'pull request'}`, `{checked_sha[:12]}`)."
+    elif stale_checker or stale_base:
+        headline = f"**Paper gate stale against main** (`{pmcid or 'pull request'}`, `{checked_sha[:12]}`)."
+    elif no_passed_verdict:
+        headline = f"**Paper gate re-check queued** (`{pmcid or 'pull request'}`, `{checked_sha[:12]}`)."
     else:
         headline = f"**Paper gate failed** (`{pmcid or 'pull request'}`, `{checked_sha[:12]}`)."
 
@@ -157,6 +171,29 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
             "(HTTP 403 on merge is commonly caused by a fork branch behind `main` across workflow changes, "
             "though 403 can also have other causes such as branch protection or permissions.)"
         )
+    elif behind_main:
+        suffix_parts.append(
+            f"This branch is behind `main`. Run `gh pr update-branch {pr_arg}` or press **Update branch** "
+            "on GitHub; the paper gate will re-run automatically once updated."
+        )
+    if stale_checker or stale_base or no_passed_verdict:
+        if stale_checker:
+            suffix_parts.append(
+                "Main updated in checker, schema, or workflow files since this pull request was checked; "
+                "a fresh paper gate check is queued automatically."
+            )
+        elif stale_base:
+            suffix_parts.append(
+                "Main updated in an overlapping paper or path (or this branch fell behind main) since this pull request "
+                "was checked; a fresh paper gate check is queued automatically."
+            )
+        else:
+            suffix_parts.append(
+                "No usable paper gate verdict artifact was found for this commit (e.g., expired or outside the run window); "
+                "a fresh paper gate check is queued automatically."
+            )
+        if isinstance(stale_main_sha, str) and SHA_RE.fullmatch(stale_main_sha):
+            suffix_parts.append(f"<!-- a4b-stale-main: {stale_main_sha} -->")
     if summary.get("not_checked"):
         suffix_parts.append(
             "If Europe PMC was temporarily unavailable or a check timed out, the gate retries automatically "
@@ -179,8 +216,18 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
     retry_status = "not_checked" if summary.get("not_checked") else summary.get("retry_status")
     if merge_403:
         footer_bits.append(f"status: {MERGE_STATUS_403}")
+    elif behind_main:
+        footer_bits.append("status: behind_main")
+    elif stale_checker:
+        footer_bits.append(f"status: {MERGE_STATUS_STALE}")
+    elif stale_base:
+        footer_bits.append("status: stale_base")
+    elif no_passed_verdict:
+        footer_bits.append("status: no_passed_verdict")
     elif retry_status in RETRY_STATUSES:
         footer_bits.append(f"status: {retry_status}")
+    elif isinstance(worker_status, str) and worker_status in ("merge_conflict", "verification_failed", MERGE_STATUS_DUP):
+        footer_bits.append(f"status: {worker_status}")
     footer = "_" + " · ".join(footer_bits) + "_"
     suffix_parts.append(footer)
 

@@ -1042,6 +1042,17 @@ def _validate_claims_map_doc(cm_doc: Any, repo_root: Path, label: str = "claims_
     ):
         raise ValueError(f"{label} counts disagree with nodes/links/left_out arrays")
 
+    two_paper_edges = cm_doc.get("two_paper_edges")
+    if two_paper_edges is not None:
+        if "two_paper_edges" in cnt and cnt["two_paper_edges"] != len(two_paper_edges):
+            raise ValueError(f"{label} counts['two_paper_edges'] disagrees with two_paper_edges array")
+        for idx, tpe in enumerate(two_paper_edges):
+            if tpe["source"] not in node_ids or tpe["target"] not in node_ids:
+                raise ValueError(f"{label} two_paper_edges[{idx}] references unknown node endpoint")
+            for pid in tpe["paper_ids"]:
+                if str(pid) in DEMO_PAPER_IDS or str(pid).startswith("PMC_DEMO"):
+                    raise ValueError(f"{label} two_paper_edges[{idx}] contains demo paper {pid!r}")
+
     return cm_doc
 
 
@@ -3869,6 +3880,120 @@ def _render_claims_map_network_stage(
     """
 
 
+_TWO_PAPER_RULE_DISPLAY = {
+    "different_datasets": "different datasets (different_datasets)",
+    "different_paper_ids": "different paper IDs, no shared accession (different_paper_ids)",
+}
+
+
+def _format_recomputed_support_html_text(recomp: dict[str, Any] | None, *, include_counts: bool = False) -> str:
+    if not isinstance(recomp, dict) or int(recomp.get("n_records") or 0) <= 0:
+        return "none"
+    status = str(recomp.get("status") or "none")
+    s1_stats = set(recomp.get("stage1_verification_statuses") or ())
+    sources = set(recomp.get("evidence_sources") or ())
+    is_stage1_only = bool(s1_stats) and "vector_link_reproduction" not in sources
+    if status == "not_yet_reproduced":
+        return (
+            "Author table support: not yet reproduced (unverified author table; 0 reproductions)"
+            if include_counts
+            else "author table: not yet reproduced"
+        )
+    has_unrepro = "not_yet_reproduced" in s1_stats
+    if include_counts:
+        prefix = "Author table support" if is_stage1_only else "Recomputed data support"
+        extra = "; includes unreproduced author table (not_yet_reproduced)" if has_unrepro else ""
+        return (
+            f"{prefix}: {status} "
+            f"({int(recomp.get('n_agrees') or 0)} agrees, {int(recomp.get('n_disagrees') or 0)} disagrees{extra})"
+        )
+    prefix = "author table" if is_stage1_only else "recomputed"
+    extra = " (includes not yet reproduced)" if has_unrepro else ""
+    return f"{prefix}: {status}{extra}"
+
+
+def _render_two_paper_edges_section(
+    two_paper_edges: list[dict[str, Any]],
+    *,
+    cap: int = MAP_PREVIEW_LINK_CAP,
+) -> str:
+    """Render paper-derived two-paper edges in a dedicated section separate from imported KB edges."""
+    if not two_paper_edges:
+        return ""
+    is_capped = len(two_paper_edges) > cap
+    shown_edges = (
+        sorted(
+            two_paper_edges,
+            key=lambda tpe: (
+                -int(tpe.get("n_independent_papers") or 0),
+                -int(tpe.get("n_claims") or 0),
+                str(tpe.get("key") or ""),
+            ),
+        )[:cap]
+        if is_capped
+        else two_paper_edges
+    )
+    rows_html = []
+    for tpe in shown_edges:
+        arrow = "&rarr;" if tpe["directed"] else "&harr;"
+        recomp = tpe.get("recomputed_support") or {}
+        recomp_txt = _format_recomputed_support_html_text(recomp)
+        shared_authors = tpe.get("shared_authors") or ()
+        if shared_authors:
+            authors = ", ".join(str(a) for a in shared_authors)
+        else:
+            authors = "none" if tpe.get("authors_recorded") is True else "not recorded"
+        rule_raw = str(tpe.get("independence_rule") or "")
+        rule_txt = _TWO_PAPER_RULE_DISPLAY.get(rule_raw, rule_raw)
+        dirs = f"{tpe['direction_status']} ({', '.join(tpe['directions'])})"
+        dir_pill_cls = "status-passed" if tpe["directions_agree"] else "status-warn"
+        recomp_cls = "status-pill status-warn" if recomp.get("status") == "not_yet_reproduced" else "obs-tag"
+        rows_html.append(
+            f"""<tr>
+              <td><strong>{e(tpe['source_label'])}</strong> {arrow} <strong>{e(tpe['target_label'])}</strong> <span class="muted">({e(tpe['predicate_family_label'])})</span></td>
+              <td class="code-id">{tpe['n_independent_papers']} ({e(', '.join(tpe['paper_ids']))})</td>
+              <td>{e(rule_txt)}</td>
+              <td><span class="status-pill {dir_pill_cls}">{e(dirs)}</span></td>
+              <td>{e(authors)}</td>
+              <td><span class="{recomp_cls}">{e(recomp_txt)}</span></td>
+            </tr>"""
+        )
+    cap_note = (
+        f'<div class="progress-surface map-preview-banner" data-two-paper-preview-capped="1">'
+        f'<strong>Two-paper edges preview:</strong> Showing top {len(shown_edges):,} of {len(two_paper_edges):,} '
+        f'two-paper edges (ranked by independent papers; see <a href="#map-download">SQLite map</a> for the full list).'
+        f'</div>'
+        if is_capped
+        else ""
+    )
+    return f"""
+    <section id="two-paper-edges" class="page-section">
+      <div class="section-head">
+        <h2>Two-paper edges (paper-derived) ({len(two_paper_edges):,})</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Relationships supported or addressed by &ge; 2 independent papers (different named datasets, or different paper IDs with no shared accession; kept strictly separate from imported Open Targets and knowledge-base edges; one paper plus its own recomputed dataset counts as one source)</span>
+      </div>
+      {cap_note}
+      <div class="table-surface">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Relationship</th>
+              <th>Independent papers</th>
+              <th>Independence rule</th>
+              <th>Directions</th>
+              <th>Shared authors</th>
+              <th>Data / table support</th>
+            </tr>
+          </thead>
+          <tbody>
+            {''.join(rows_html)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    """
+
+
 def _render_claims_map_body(
     export: dict[str, Any],
     papers_href: str = "../papers/index.html",
@@ -3972,11 +4097,15 @@ def _render_claims_map_body(
         pair_key = (lk["source"], lk["predicate_family"], lk["target"])
         pair_counts[pair_key] = pair_counts.get(pair_key, 0) + 1
 
+    two_paper_by_key = {tpe["key"]: tpe for tpe in (cm.get("two_paper_edges") or ())}
+    two_paper_html = _render_two_paper_edges_section(cm.get("two_paper_edges") or [])
+
     rows_html: list[str] = []
     for lk in preview_links:
         src = nodes_by_id[lk["source"]]
         tgt = nodes_by_id[lk["target"]]
         is_edge = lk["status"] == "edge"
+        tp_edge = two_paper_by_key.get(lk["key"])
         is_undirected = _is_observational_link(lk)
         row_cls = "claim-link-row is-edge" if is_edge else "claim-link-row is-claim"
         arrow_sym = "&rarr;" if lk["directed"] else "&harr;"
@@ -3984,6 +4113,11 @@ def _render_claims_map_body(
         if is_edge:
             status_html = (
                 f'<span class="status-pill status-passed">+ Edge ({lk["n_papers"]} {_plural(lk["n_papers"], "paper")}, 2+ independent)</span>'
+            )
+        elif tp_edge is not None:
+            status_html = (
+                f'<span class="status-pill status-warn">~ Two-paper edge ({e(tp_edge["direction_status"])}, '
+                f'{tp_edge["n_independent_papers"]} independent)</span>'
             )
         else:
             status_html = '<span class="claim-kind-single">Single-paper claim</span>'
@@ -4077,6 +4211,18 @@ def _render_claims_map_body(
             if has_oq
             else ""
         )
+        shared_authors = lk.get("shared_authors") or (tp_edge.get("shared_authors") if tp_edge else None) or []
+        shared_authors_html = (
+            f'<div class="muted">Shared authors: {e(", ".join(shared_authors))}</div>'
+            if shared_authors
+            else ""
+        )
+        recomp_support = lk.get("recomputed_support") or (tp_edge.get("recomputed_support") if tp_edge else None)
+        recomp_html = ""
+        if isinstance(recomp_support, dict) and int(recomp_support.get("n_records") or 0) > 0:
+            recomp_html = (
+                f'<div class="muted">{e(_format_recomputed_support_html_text(recomp_support, include_counts=True))}</div>'
+            )
 
         rows_html.append(
             f'<details class="{row_cls}" data-cmap-link data-cmap-status="{e(lk["status"])}" '
@@ -4095,7 +4241,7 @@ def _render_claims_map_body(
             f"</summary>"
             f'<div class="claim-link-detail">'
             f'<div class="muted">{e(ctx_txt)} &middot; Independence rule: {e(rule_txt)}</div>'
-            f"{oq_detail_html}"
+            f"{oq_detail_html}{shared_authors_html}{recomp_html}"
             f'{"".join(paper_blocks)}'
             f"</div></details>"
         )
@@ -4198,6 +4344,7 @@ def _render_claims_map_body(
       <div id="claims-map-empty" class="progress-surface map-empty-notice" data-cmap-empty data-total-links="{total_links}" data-preview-cap="{len(preview_links)}" data-papers-href="{e(papers_href)}" data-download-href="#map-download" hidden></div>
       {left_out_html}
     </section>
+    {two_paper_html}
     {_render_what_you_can_ask_section()}
     {observed_disease_html}
     {disease_context_html}

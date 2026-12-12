@@ -3,6 +3,7 @@ hostile-input bounds, reproduction receipts, and compile-time verification statu
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 import csv
 import datetime
 from decimal import Decimal, ROUND_HALF_EVEN, localcontext
@@ -34,6 +35,7 @@ from a4b._common import import_datasets_module, read_regular_file
 from a4b.paper_text import article_ids
 from a4b.yaml_bounds import BoundedSafeLoader
 from a4b.registry import Registry, find_repo_root
+from a4b.schema_v02 import qualified_id
 
 DATA_SCHEMA_VERSION = "0.1"
 USER_AGENT = "Python-urllib/3"
@@ -2428,3 +2430,70 @@ def recompute_data_dir(
     if problems:
         return _end("fail", *problems[:20])
     return _end("ok")
+
+
+def stage1_claim_evidence_for_dirs(
+    paper_dirs: list[Path] | tuple[Path, ...] | set[Path],
+    *,
+    repo_root: Path | None = None,
+    excluded_out: list[dict[str, str]] | None = None,
+    claim_statuses: Mapping[str, str] | None = None,
+) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    """Collect validated Stage-1 `data.yaml` claim_evidence rows keyed by `(paper_id, qualified_claim_id)`.
+
+    Only folders whose `data.yaml` passes `check_data_entry` are read; invalid entries are excluded (and
+    recorded in `excluded_out` when given) rather than silently accepted. When `claim_statuses` is provided,
+    claim-level `"disputed"` status (e.g., from `reviews/*.yaml`) is propagated onto the emitted record while
+    preserving the table's Stage-1 receipt status in `stage1_verification_status`.
+    """
+    evidence: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for raw_dir in sorted({Path(d) for d in paper_dirs}, key=lambda p: str(p)):
+        data_path = raw_dir / "data.yaml"
+        if not data_path.exists() and not data_path.is_symlink():
+            continue
+        verdict = check_data_entry(raw_dir, repo_root=repo_root)
+        if not verdict["passed"]:
+            if excluded_out is not None:
+                excluded_out.append({
+                    "paper_id": raw_dir.name,
+                    "folder": str(raw_dir),
+                    "reason": "; ".join(verdict["errors"]),
+                })
+            continue
+        raw_bytes = _read_regular_file_bounded(data_path, MAX_DATA_YAML_BYTES, "data.yaml")
+        data_doc = _safe_load_no_aliases(raw_bytes.decode("utf-8"))
+        paper_id = str(data_doc["paper_id"])
+        statuses = verdict.get("verification_status") or {}
+        for tbl in data_doc.get("tables") or ():
+            tid = str(tbl["table_id"])
+            tstatus = str((statuses.get(tid) or {}).get("status") or "not_yet_reproduced")
+            for ce in tbl.get("claim_evidence") or ():
+                raw_cid = str(ce["claim_id"])
+                cid = qualified_id(paper_id, raw_cid)
+                claim_vstat = (
+                    claim_statuses.get(cid, claim_statuses.get(raw_cid))
+                    if claim_statuses is not None
+                    else None
+                )
+                effective_vstat = "disputed" if claim_vstat == "disputed" else tstatus
+                rec: dict[str, Any] = {
+                    "source": "stage1_data_table",
+                    "paper_id": paper_id,
+                    "claim_id": cid,
+                    "table_id": tid,
+                    "stage1_verification_status": tstatus,
+                    "verification_status": effective_vstat,
+                    "direction_agreement": str(ce["direction_agreement"]),
+                    "link_type": ce.get("link_type"),
+                    "variable_match": ce.get("variable_match"),
+                    "context_match": ce.get("context_match"),
+                    "modality_match": ce.get("modality_match"),
+                    "effect_metric": ce.get("effect_metric"),
+                    "effect_value": ce.get("effect_value"),
+                    "p_value": ce.get("p_value"),
+                    "p_adjust": ce.get("p_adjust"),
+                }
+                if claim_vstat is not None:
+                    rec["claim_verification_status"] = claim_vstat
+                evidence.setdefault((paper_id, cid), []).append(rec)
+    return evidence

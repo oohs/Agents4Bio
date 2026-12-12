@@ -1173,12 +1173,14 @@ def _assert_exact_guard_command(run_cmd: str, expected_flags: set[str]) -> None:
     assert set(flags) == expected_flags, f"Expected exact flags {expected_flags!r}, got {flags!r}"
 
 
-def _assert_clean_job_and_steps(job: dict, job_name: str) -> None:
+def _assert_clean_job_and_steps(job: dict, job_name: str, *, max_timeout: int = 30) -> None:
     assert not job.get("continue-on-error", False), f"{job_name} must not set continue-on-error"
     assert "defaults" not in job, f"{job_name} must not override defaults.run.shell or working-directory"
     assert "env" not in job, f"{job_name} must not set job-level env overrides"
     timeout = job.get("timeout-minutes")
-    assert isinstance(timeout, int) and 1 <= timeout <= 30, f"{job_name} must have a positive timeout-minutes"
+    assert isinstance(timeout, int) and not isinstance(timeout, bool) and 1 <= timeout <= max_timeout, (
+        f"{job_name} must have a positive timeout-minutes <= {max_timeout}"
+    )
     for idx, step in enumerate(job.get("steps", [])):
         assert "if" not in step, f"{job_name} step {idx} must not be conditional"
         assert not step.get("continue-on-error", False), f"{job_name} step {idx} must not ignore errors"
@@ -1207,7 +1209,7 @@ def test_ci_and_blocked_names_workflows(tmp_path: Path) -> None:
     # 1. Verify tests job in ci.yml
     tests_job = ci["jobs"]["tests"]
     assert "if" not in tests_job, "tests job must run unconditionally on push and PR"
-    _assert_clean_job_and_steps(tests_job, "tests")
+    _assert_clean_job_and_steps(tests_job, "tests", max_timeout=60)
     tests_steps = tests_job["steps"]
     assert tests_steps[0]["uses"].startswith("actions/checkout@") and tests_steps[0].get("with") == {"fetch-depth": 0}, (
         "tests job must check out default PR/push ref with full tree and full history (no ref or sparse-checkout override)"

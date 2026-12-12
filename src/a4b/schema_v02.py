@@ -1424,12 +1424,63 @@ def _to_entry_path(file_error: str) -> str:
     return f"$.{fname}{rest}"
 
 
+_AUTHOR_ORCID_RE = re.compile(r"^(?:https?://orcid\.org/)?\d{4}-?\d{4}-?\d{4}-?\d{3}[\dXx]$")
+_AUTHOR_URL_RE = re.compile(r"(?:https?://|www\.)", re.IGNORECASE)
+_AUTHOR_FORBIDDEN_CHARS = frozenset("?!;=<>{}[]\n\r\t")
+
+
+def check_paper_authors(paper: Any, *, prefix: str = "") -> list[str]:
+    """Check that optional paper.yaml `authors` entries look like person/consortium names (not free-text prose)."""
+    if not isinstance(paper, dict):
+        return []
+    authors = paper.get("authors")
+    if not isinstance(authors, list):
+        return []
+    errs: list[str] = []
+    for idx, item in enumerate(authors):
+        path = f"{prefix}$.authors[{idx}]"
+        raw_name = ""
+        orcid_raw: Any = None
+        if isinstance(item, str):
+            raw_name = item
+        elif isinstance(item, dict):
+            orcid_raw = item.get("orcid")
+            cand = item.get("name") or item.get("full_name") or item.get("author")
+            if isinstance(cand, str) and cand.strip():
+                raw_name = cand
+            else:
+                given = item.get("given") or item.get("first")
+                family = item.get("family") or item.get("last")
+                g_txt = given.strip() if isinstance(given, str) else ""
+                f_txt = family.strip() if isinstance(family, str) else ""
+                raw_name = f"{g_txt} {f_txt}".strip()
+        if orcid_raw is not None:
+            if not isinstance(orcid_raw, str) or not _AUTHOR_ORCID_RE.fullmatch("".join(orcid_raw.split())):
+                errs.append(f"{path}.orcid: invalid ORCID {orcid_raw!r}")
+        cleaned = " ".join(raw_name.split()).strip()
+        if not cleaned:
+            errs.append(f"{path}: author entry has no name")
+            continue
+        if len(cleaned) > 120:
+            errs.append(f"{path}: author name exceeds 120 characters")
+        if (
+            len(cleaned.split()) > 10
+            or _AUTHOR_URL_RE.search(raw_name)
+            or any(ch in _AUTHOR_FORBIDDEN_CHARS for ch in raw_name)
+            or raw_name.count(",") > 2
+            or not any(ch.isalpha() for ch in cleaned)
+        ):
+            errs.append(f"{path}: {raw_name!r} does not look like an author name")
+    return errs
+
+
 def _entry_post_checks(
     entry: dict[str, Any], repo_root: Path | None, reg: Any, prefix_files: bool, allow_migration_markers: bool
 ) -> list[str]:
     errors: list[str] = []
     if allow_migration_markers:
         errors += check_migration_marker(entry, repo_root)
+    errors += check_paper_authors(entry.get("paper"), prefix="paper.yaml: ")
     errors += [f"experiments.yaml: {e}" for e in check_unique_experiment_ids(entry["experiments"])]
     errors += check_entry_refs(entry)
     errors += check_backing_context(entry)
@@ -1460,7 +1511,9 @@ def validate(
     if errors:
         return errors
     if name == "paper":
-        return check_paper_migration_marker(doc, repo_root) if allow_migration_markers else []
+        out = check_paper_migration_marker(doc, repo_root) if allow_migration_markers else []
+        out += check_paper_authors(doc)
+        return out
     if name == "experiments":
         out = check_unique_experiment_ids(doc)
         out += check_experiment_refs(doc)

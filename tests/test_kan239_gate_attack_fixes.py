@@ -50,8 +50,10 @@ def _workflow() -> dict[str, Any]:
 
 def test_merge_concurrency_is_keyed_by_validated_paper_id() -> None:
     wf = _workflow()
-    conc = wf["jobs"]["merge"]["concurrency"]
-    assert conc["group"] == "paper-gate-merge-${{ needs.gate.outputs.pmcid }}"
+    assert "merge" not in wf["jobs"]
+    mw_wf = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "merge_worker.yml").read_text(encoding="utf-8"))
+    conc = mw_wf["concurrency"]
+    assert conc["group"] == "paper-merge-worker"
     assert conc["cancel-in-progress"] is False
     assert "pmcid" in wf["jobs"]["gate"]["outputs"]
     assert gate.validate_output_token("pmcid", "PMC123") == "PMC123"

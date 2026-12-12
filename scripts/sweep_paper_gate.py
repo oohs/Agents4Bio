@@ -52,6 +52,7 @@ STICKY_MARKER = "<!-- a4b-paper-gate -->"
 GITHUB_ACTIONS_BOT_ID = 41898282
 GITHUB_ACTIONS_BOT_LOGIN = "github-actions[bot]"
 MERGE_STATUS_403 = "behind_main_403"
+MERGE_STATUS_STALE = "stale_checker"
 RETRY_STATUS_REASONS = {
     "merge_cancelled": "previous merge job cancelled",
     "merge_failed": "previous merge job failed",
@@ -78,6 +79,7 @@ AUTHOR_KEY_RE = re.compile(r"^(?:id-[0-9]{1,20}|login-[a-z0-9-]{1,39}|none)$")
 STICKY_FOOTER_RE = re.compile(
     r"(?:\A|\n)_mode: ([a-z_]+) · sha: ([0-9a-f]{40})(?: · body: ([0-9a-f]{12}))?(?: · status: ([a-z0-9_]+))?_\Z"
 )
+STALE_MAIN_MARKER_RE = re.compile(r"<!--\s*a4b-stale-main:\s*([0-9a-f]{40})\s*-->")
 RUN_TITLE_RE = re.compile(
     r"^Paper gate #([1-9][0-9]*)(?: @?([0-9a-f]{12,40})(?: ([0-9a-f]{12})(?: ((?:id-[0-9]{1,20}|login-[a-z0-9-]{1,39}|none)))?)?)?$"
 )
@@ -219,6 +221,13 @@ def evaluate_pr(pr: dict[str, Any], comments: list[dict[str, Any]]) -> tuple[boo
 
     if footer["status"] == MERGE_STATUS_403:
         return False, "waiting on contributor (merge 403)"
+    if footer["status"] == "behind_main":
+        return False, "waiting on contributor (branch behind main)"
+
+    if footer["status"] in (MERGE_STATUS_STALE, "stale_base", "no_passed_verdict"):
+        if STALE_MAIN_MARKER_RE.search(sticky_body):
+            return False, "up to date"
+        return True, "checker stale on main" if footer["status"] == MERGE_STATUS_STALE else str(footer["status"])
 
     if footer["body_hash"] is None:
         return True, "sticky comment has no body hash"

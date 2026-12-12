@@ -37,6 +37,7 @@ from a4b.claim_identity import (  # noqa: F401
     _resolve_end,
     _resolve_gene_label_ids,
     blind_pass_finding_key,
+    build_two_paper_edges,
     claim_end,
     claim_link_key,
     claim_node,
@@ -47,6 +48,7 @@ from a4b.claim_identity import (  # noqa: F401
     explain_claim_equivalence,
     within_entry_possible_duplicates,
 )
+from a4b.data_tables import stage1_claim_evidence_for_dirs
 from a4b.imports import (
     AGGREGATOR, LAYERS, REQUIRED, SCHEMAS, SOURCE_TIERS, STRICTNESS, load_licence_table, normalise_curie,
     prepare_out_dir, read_regular_file, read_table, strictest, write_bytes_new,
@@ -100,6 +102,13 @@ METHOD_METRIC_COLUMNS = [
 ]
 HOUSE_MODEL_EVIDENCE_COLUMNS = [
     "claim_id", "paper_id", "setting", "relation", "note",
+]
+TWO_PAPER_EDGE_COLUMNS = [
+    "edge_key", "edge_kind", "source", "target", "source_label", "target_label", "directed",
+    "predicate_family", "predicate_family_label", "context_json", "n_claims", "n_papers",
+    "n_independent_papers", "paper_ids_json", "papers_json", "directions_json", "directions_agree",
+    "direction_status", "direction_counts_json", "independence_rule", "shared_authors_json",
+    "recomputed_supported", "recomputed_status", "recomputed_support_json",
 ]
 
 
@@ -474,6 +483,7 @@ def classify_claim_reproduction(
     link_type: str | None = None,
     modality_match: str | None = None,
     context_match: str | None = None,
+    test_name: str | None = None,
 ) -> dict[str, Any]:
     """Compare a claim against same-data ``m0_author`` output using tight numerical tolerances.
 
@@ -580,6 +590,18 @@ def classify_claim_reproduction(
                 "compared_quantity": quantity,
                 "detail": "m0_author effect_metric 'hedges_g' cannot reconstruct OLS t-statistic from effect / std_error",
             }
+        if test_name and str(test_name).startswith("ols_multi_level"):
+            return {
+                "direction_agreement": dir_agree,
+                "reproduction_status": "not_computable",
+                "claimed_value": claimed_val,
+                "observed_value": None,
+                "compared_quantity": quantity,
+                "detail": (
+                    f"m0_author test {test_name!r} pools variance across all levels and cannot reconstruct "
+                    "a two-group unpaired t-statistic from effect / std_error"
+                ),
+            }
         if obs_se is None or obs_se <= 0.0:
             return {
                 "direction_agreement": dir_agree,
@@ -665,6 +687,7 @@ def _link_reproduction(
         link_type=lk.get("link_type"),
         modality_match=lk.get("modality_match"),
         context_match=lk.get("context_match"),
+        test_name=m0_row.get("test_name"),
     )
 
 
@@ -986,7 +1009,7 @@ def compile_map(
         db_path.unlink()
 
     papers, claims, links, contrasts = [], [], [], []
-    normal_claims, changes, entries_v02 = [], [], []
+    normal_claims, changes, entries_v02, paper_dirs_v02 = [], [], [], []
     method_claims, method_metrics, house_model_ev = [], [], []
     claim_statuses: dict[str, str] = {}
     for r in content_roots:
@@ -997,6 +1020,7 @@ def compile_map(
         pdir = p_yaml.parent
         entry_version(pdir)
         entry = read_entry(pdir, reg, root)
+        paper_dirs_v02.append(pdir)
         papers.append({
             k: bool(entry["paper"].get("retracted", False)) if k == "retracted" else entry["paper"][k]
             for k in PAPER_COLUMNS
@@ -1146,6 +1170,69 @@ def compile_map(
         )
         repro_counts_by_bucket[rbucket][rstatus] = repro_counts_by_bucket[rbucket].get(rstatus, 0) + 1
 
+    stage1_excluded: list[dict[str, str]] = []
+    recomputed_by_claim = stage1_claim_evidence_for_dirs(
+        paper_dirs_v02, repo_root=root, excluded_out=stage1_excluded, claim_statuses=claim_statuses
+    )
+    for lk in links:
+        if lk["paper_id"] in retracted_papers:
+            continue
+        if lk.get("reproduction_status") == "not_computable" and lk.get("direction_agreement") == "not_comparable":
+            continue
+        cid = qualified_id(lk["paper_id"], lk["claim_id"])
+        recomputed_by_claim.setdefault((lk["paper_id"], cid), []).append({
+            "source": "vector_link_reproduction",
+            "paper_id": lk["paper_id"],
+            "claim_id": cid,
+            "verification_status": lk.get("verification_status"),
+            "direction_agreement": lk.get("direction_agreement"),
+            "reproduction_status": lk.get("reproduction_status"),
+        })
+
+    years_by_paper = {p["paper_id"]: p.get("year") for p in papers}
+    authors_by_paper = {e["paper_id"]: e["paper"].get("authors") for e in entries_v02}
+    normal_claims_for_edges = [
+        {**r, "paper_retracted": r["paper_id"] in retracted_papers}
+        for r in normal_claims
+    ]
+    two_paper_edges = build_two_paper_edges(
+        normal_claims_for_edges,
+        years_by_paper,
+        reg,
+        authors_by_paper=authors_by_paper,
+        recomputed_by_claim=recomputed_by_claim,
+        repo_root=root,
+    )
+    two_paper_edge_rows = [
+        {
+            "edge_key": e["key"],
+            "edge_kind": e["edge_kind"],
+            "source": e["source"],
+            "target": e["target"],
+            "source_label": e["source_label"],
+            "target_label": e["target_label"],
+            "directed": int(bool(e["directed"])),
+            "predicate_family": e["predicate_family"],
+            "predicate_family_label": e["predicate_family_label"],
+            "context_json": json.dumps(e["context"], sort_keys=True),
+            "n_claims": int(e["n_claims"]),
+            "n_papers": int(e["n_papers"]),
+            "n_independent_papers": int(e["n_independent_papers"]),
+            "paper_ids_json": json.dumps(e["paper_ids"]),
+            "papers_json": json.dumps(e["papers"], sort_keys=True),
+            "directions_json": json.dumps(e["directions"]),
+            "directions_agree": int(bool(e["directions_agree"])),
+            "direction_status": e["direction_status"],
+            "direction_counts_json": json.dumps(e["direction_counts"], sort_keys=True),
+            "independence_rule": e["independence_rule"],
+            "shared_authors_json": json.dumps(e["shared_authors"]),
+            "recomputed_supported": int(bool(e["recomputed_support"]["supported"])),
+            "recomputed_status": e["recomputed_support"]["status"],
+            "recomputed_support_json": json.dumps(e["recomputed_support"], sort_keys=True),
+        }
+        for e in two_paper_edges
+    ]
+
     conn = sqlite3.connect(db_path)
     try:
         pd.DataFrame(list(reg.terms.values())).drop(
@@ -1157,6 +1244,9 @@ def compile_map(
             "claims", conn, index=False, dtype={"magnitude": "NUMERIC"}
         )
         pd.DataFrame(normal_claims, columns=NORMAL_CLAIM_COLUMNS).to_sql("claims_normalised", conn, index=False)
+        pd.DataFrame(two_paper_edge_rows, columns=TWO_PAPER_EDGE_COLUMNS).to_sql(
+            "two_paper_edges", conn, index=False
+        )
         pd.DataFrame(method_claims, columns=METHOD_CLAIM_COLUMNS).to_sql("method_performance_claims", conn, index=False)
         pd.DataFrame(method_metrics, columns=METHOD_METRIC_COLUMNS).to_sql("method_performance_metrics", conn, index=False)
         pd.DataFrame(house_model_ev, columns=HOUSE_MODEL_EVIDENCE_COLUMNS).to_sql("house_model_evidence", conn, index=False)
@@ -1237,6 +1327,18 @@ def compile_map(
         "specificity_strata": specificity_strata,
         "link_reproduction_counts": repro_counts,
         "link_reproduction_counts_by_verification_bucket": repro_counts_by_bucket,
+        "n_two_paper_edges": len(two_paper_edges),
+        "two_paper_edges_by_direction_status": {
+            st: sum(1 for e in two_paper_edges if e["direction_status"] == st)
+            for st in ("agree", "disagree", "mixed")
+        },
+        "n_two_paper_edges_recomputed_supported": sum(
+            1 for e in two_paper_edges if e["recomputed_support"]["supported"]
+        ),
+        "n_two_paper_edges_with_shared_authors": sum(
+            1 for e in two_paper_edges if e["shared_authors"]
+        ),
+        "n_stage1_data_exclusions": len(stage1_excluded),
         "normalisation_report": str(report_path),
         "normalisation": {k: normalisation[k] for k in ("n_claims_read", "n_claims_normalised", "normalised",
                                                         "not_normalised")},

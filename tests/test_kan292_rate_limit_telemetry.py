@@ -581,7 +581,7 @@ def test_telemetry_cli_isolated_mode_and_generic_user_agent() -> None:
 
 def test_workflows_instrumented_with_sha_pinned_upload_and_preserved_security() -> None:
     expected_workflows = {
-        "paper_gate.yml": {"preflight", "pushbound", "gate", "merge", "report", "queue"},
+        "paper_gate.yml": {"preflight", "pushbound", "gate", "report", "queue"},
         "paper_gate_sweep.yml": {"sweep"},
         "pages.yml": {
             "build-wheelhouse",

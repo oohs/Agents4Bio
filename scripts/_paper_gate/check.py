@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import hashlib
 import importlib.util
 import json
@@ -26,6 +27,7 @@ from _paper_gate.common import (
     MAX_YAML_DEPTH,
     SHA_RE,
     SITE_EXPORT_TIMEOUT_S,
+    _git,
     _is_ghost_user,
     compute_body_hash,
     encode_summary,
@@ -695,6 +697,7 @@ def run_check(
     allow_local_remote: bool = False,
     owner_login: str | None = None,
     stage_runner: Any = None,
+    verdict_out: Path | None = None,
 ) -> dict[str, str] | None:
     """Run the full `gate` check. Returns validated output dict, or None if run should exit quietly."""
     if hasattr(api, "set_paper_context"):
@@ -723,6 +726,31 @@ def run_check(
         }
         if checked_claims:
             out["claims_hash"] = checked_claims[0]
+        if verdict_out is not None and verdict != "tooling":
+            checker_main_sha: str | None = None
+            if (repo_root / ".git").exists():
+                head_proc = _git(repo_root, "rev-parse", "HEAD", check=False)
+                if head_proc.returncode == 0:
+                    cand_main = head_proc.stdout.decode("ascii", errors="replace").strip()
+                    if SHA_RE.fullmatch(cand_main):
+                        checker_main_sha = cand_main
+            artifact_payload = {
+                "schema_version": 2,
+                "pr_number": pr_number,
+                "checked_sha": head_sha,
+                "checker_main_sha": checker_main_sha,
+                "verdict": verdict,
+                "mode": mode,
+                "pmcid": pmcid,
+                "body_hash": body_hash,
+                "event": event,
+                "approval_comment_id": comment_id if (approved_by_comment and comment_id is not None) else None,
+                "claims_hash": checked_claims[0] if checked_claims else "",
+                "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "reasons": reasons,
+            }
+            verdict_out.parent.mkdir(parents=True, exist_ok=True)
+            verdict_out.write_text(json.dumps(artifact_payload, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
         return out
 
     base_ref = (pr.get("base") or {}).get("ref")
@@ -741,13 +769,15 @@ def run_check(
         return result("fail", "", [commits_err])
 
     approval_comment: dict[str, Any] | None = None
-    if event == "issue_comment":
+    if event == "issue_comment" or (event == "workflow_dispatch" and comment_id is not None):
         if comment_id is None:
             return None
         approval_comment = api.get_comment(comment_id)
         ok, _ = parse_approval_comment(approval_comment, head_sha)
         if not ok:
-            return None
+            if event == "issue_comment":
+                return None
+            approval_comment = None
 
     changed_files_count = int(pr.get("changed_files") or 0)
     files = api.list_pr_files(pr_number)
@@ -783,10 +813,12 @@ def run_check(
         main_contributor = _extract_paper_ids_yaml_safe(main_paper_text, f"{cls.folder}/paper.yaml").get("contributor")
         if original_contributor_id is None or author_id != original_contributor_id:
             is_suggestion = True
-            if event == "issue_comment" and approval_comment is not None:
+            if event in ("issue_comment", "workflow_dispatch") and approval_comment is not None:
                 if not _is_approver(approval_comment, owner, original_contributor_id):
-                    return None
-                approved_by_comment = True
+                    if event == "issue_comment":
+                        return None
+                else:
+                    approved_by_comment = True
         elif event == "issue_comment":
             return None
     elif cls.kind == "data_edit":
@@ -812,10 +844,12 @@ def run_check(
         if is_own_data_edit:
             if event == "issue_comment":
                 return None
-        elif event == "issue_comment" and approval_comment is not None:
+        elif event in ("issue_comment", "workflow_dispatch") and approval_comment is not None:
             if not _is_approver(approval_comment, owner, data_owner_id):
-                return None
-            approved_by_comment = True
+                if event == "issue_comment":
+                    return None
+            else:
+                approved_by_comment = True
     elif event == "issue_comment":
         # new, new_with_data, data_add, reproduction_add, review_add, and confirmation_add are never approved via issue_comment.
         return None
