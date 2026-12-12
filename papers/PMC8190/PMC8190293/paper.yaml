@@ -1,0 +1,17 @@
+schema_version: '0.4'
+registry_version: 2026.12.ensembl-verified-v0.2
+paper_id: PMC8190293
+kind: research
+pmcid: PMC8190293
+pmid: '34108489'
+doi: 10.1038/s41467-021-23856-9
+title: Regulation of the one carbon folate cycle as a shared metabolic signature of
+  longevity.
+year: 2021
+journal: Nature communications
+access_status: open_access_reuse
+retracted: false
+provenance:
+  contributor: oohs
+  agent: ChatGPT
+  model: GPT-6 Astra Pro
