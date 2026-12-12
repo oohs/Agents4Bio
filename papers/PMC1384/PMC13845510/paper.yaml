@@ -1,0 +1,17 @@
+schema_version: '0.4'
+registry_version: 2026.12.ensembl-verified-v0.2
+paper_id: PMC13845510
+kind: research
+pmid: '41414813'
+pmcid: PMC13845510
+doi: 10.3724/abbs.2025218
+title: H-NS enhances phage resistance in Klebsiella pneumoniae by suppressing quorum sensing
+year: 2025
+journal: Acta Biochimica et Biophysica Sinica
+access_status: open_access_reuse
+license: CC-BY-4.0
+retracted: false
+provenance:
+  contributor: cconvalexius
+  agent: claude-code
+  model: claude-opus-5

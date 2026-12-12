@@ -1,0 +1,235 @@
+schema_version: '0.4'
+paper_id: PMC13845510
+models: []
+contexts:
+- context_id: ctx_kp43_wt
+  taxon: NCBITaxon:573
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: mid-log phase culture at an OD600 of about 0.8, sampled 1 h after phage addition
+  strain_or_population: wild-type hypervirulent Klebsiella pneumoniae type strain ATCC 43816 (KP43) grown in LB broth at 37 degrees C and co-incubated with its phage H5
+  disease_state: null
+- context_id: ctx_kp47_wt
+  taxon: NCBITaxon:573
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: mid-log phase culture at an OD600 of about 0.8, sampled 1 h after phage addition
+  strain_or_population: wild-type KL64-type carbapenem-resistant Klebsiella pneumoniae clinical strain KP47434 (KP47) grown in LB broth at 37 degrees C and co-incubated with its phage P7
+  disease_state: null
+- context_id: ctx_kp43_eng
+  taxon: NCBITaxon:573
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: mid-log phase culture at an OD600 of about 0.8
+  strain_or_population: 'engineered derivatives of KP43: CRISPR/Cas9 knockout strains of luxS and of the lsr operon genes, and the pACYC184-borne hns overexpression strain with its empty-vector control, each compared with wild-type KP43'
+  disease_state: null
+- context_id: ctx_kp47_eng
+  taxon: NCBITaxon:573
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: mid-log phase culture at an OD600 of about 0.8
+  strain_or_population: 'engineered derivatives of KP47: CRISPR/Cas9 knockout strains of luxS and of the lsr operon genes, and the pACYC184-borne hns overexpression strain with its empty-vector control, each compared with wild-type KP47'
+  disease_state: null
+experiments:
+- experiment_id: e01
+  locator: Figure 1A, RT-qPCR of hns, luxS and the lsr operon genes in KP43 after 1 h of phage co-incubation
+  assay: UNRESOLVED:reverse transcription quantitative PCR of transcript levels
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp43_wt
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: phage H5
+    detail: co-incubation of the wild-type strain with its phage
+    time:
+      value: 1
+      unit: h
+    delivery:
+      mode: in_culture
+- experiment_id: e02
+  locator: Figure 1B, RT-qPCR of hns, luxS and the lsr operon genes in KP47 after 1 h of phage co-incubation
+  assay: UNRESOLVED:reverse transcription quantitative PCR of transcript levels
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp47_wt
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: phage P7
+    detail: co-incubation of the wild-type strain with its phage
+    time:
+      value: 1
+      unit: h
+    delivery:
+      mode: in_culture
+- experiment_id: e03
+  locator: Figure 2A and Figure 2C, efficiency of plating and plaque plate images of phage H5 on the KP43 knockout, hns overexpression and control strains
+  assay: UNRESOLVED:efficiency of plating assay with double-layer agar plaque counting
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp43_eng
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e04
+  locator: Figure 2B and Figure 2D, efficiency of plating and plaque plate images of phage P7 on the KP47 knockout, hns overexpression and control strains
+  assay: UNRESOLVED:efficiency of plating assay with double-layer agar plaque counting
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp47_eng
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e05
+  locator: Figure 3A, RT-qPCR of luxS and the lsr operon genes in the KP43 hns overexpression strain
+  assay: UNRESOLVED:reverse transcription quantitative PCR of transcript levels
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp43_eng
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+    delivery:
+      mode: in_culture
+- experiment_id: e06
+  locator: Figure 3B, RT-qPCR of luxS and the lsr operon genes in the KP47 hns overexpression strain
+  assay: UNRESOLVED:reverse transcription quantitative PCR of transcript levels
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp47_eng
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+    delivery:
+      mode: in_culture
+- experiment_id: e07
+  locator: Figure 4A, RT-qPCR of the capsular polysaccharide synthesis genes in the KP43 knockout strains
+  assay: UNRESOLVED:reverse transcription quantitative PCR of transcript levels
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp43_eng
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e08
+  locator: Figure 4B, RT-qPCR of the capsular polysaccharide synthesis genes in the KP47 knockout strains
+  assay: UNRESOLVED:reverse transcription quantitative PCR of transcript levels
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp47_eng
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e09
+  locator: Figure 5A, RT-qPCR of the capsular polysaccharide synthesis genes in the KP43 hns overexpression strain
+  assay: UNRESOLVED:reverse transcription quantitative PCR of transcript levels
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp43_eng
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+    delivery:
+      mode: in_culture
+- experiment_id: e10
+  locator: Figure 5B, RT-qPCR of the capsular polysaccharide synthesis genes in the KP47 hns overexpression strain
+  assay: UNRESOLVED:reverse transcription quantitative PCR of transcript levels
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp47_eng
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+    delivery:
+      mode: in_culture
+- experiment_id: e11
+  locator: Figure 6A, capsular uronic acid content of the KP43 knockout, hns overexpression and control strains
+  assay: UNRESOLVED:colorimetric uronic acid assay of capsular polysaccharide
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp43_eng
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e12
+  locator: Figure 6B, phage adsorption efficiency on the KP43 knockout, hns overexpression and control strains
+  assay: UNRESOLVED:phage adsorption assay with residual titre counting
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp43_eng
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e13
+  locator: Figure 6C, capsular uronic acid content of the KP47 knockout, hns overexpression and control strains
+  assay: UNRESOLVED:colorimetric uronic acid assay of capsular polysaccharide
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp47_eng
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e14
+  locator: Figure 6D, phage adsorption efficiency on the KP47 knockout, hns overexpression and control strains
+  assay: UNRESOLVED:phage adsorption assay with residual titre counting
+  design: controlled_laboratory_experiment
+  context_id: ctx_kp47_eng
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

@@ -1,0 +1,1352 @@
+schema_version: '0.4'
+paper_id: PMC13845510
+claims:
+- claim_id: PMC13845510.c01
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: phage H5
+    time:
+      value: 1
+      unit: h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: hns transcript level
+    measures:
+      kind: gene
+      label: hns
+  direction: increase
+  context_id: ctx_kp43_wt
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: The results of KP43 revealed that the transcript level of the hns gene was significantly upregulated by 2.23-fold ( P < 0.001) under the stress of phage infection, whereas the transcript level of the luxS gene was reduced to 36% ( P < 0.001) of that of the control group, and the transcript levels of the lsr operon gene cluster ( lsrK , lsrR , lsrA , lsrC , lsrD , lsrB , lsrF , and lsrG ) were downregulated, decreasing to 13%-64% ( P < 0.001–0.01) of those of the control group ( Figure 1 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the control group
+    time:
+      value: 1
+      unit: h
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: 2.23-fold upregulation
+- claim_id: PMC13845510.c02
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: phage H5
+    time:
+      value: 1
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: luxS transcript level
+    measures:
+      kind: gene
+      label: luxS
+  direction: decrease
+  context_id: ctx_kp43_wt
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: The results of KP43 revealed that the transcript level of the hns gene was significantly upregulated by 2.23-fold ( P < 0.001) under the stress of phage infection, whereas the transcript level of the luxS gene was reduced to 36% ( P < 0.001) of that of the control group, and the transcript levels of the lsr operon gene cluster ( lsrK , lsrR , lsrA , lsrC , lsrD , lsrB , lsrF , and lsrG ) were downregulated, decreasing to 13%-64% ( P < 0.001–0.01) of those of the control group ( Figure 1 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the control group
+    time:
+      value: 1
+      unit: h
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: reduced to 36% of the control group
+- claim_id: PMC13845510.c03
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: phage H5
+    time:
+      value: 1
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transcript levels of the lsr operon gene cluster (lsrK, lsrR, lsrA, lsrC, lsrD, lsrB, lsrF and lsrG)
+  direction: decrease
+  context_id: ctx_kp43_wt
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: The results of KP43 revealed that the transcript level of the hns gene was significantly upregulated by 2.23-fold ( P < 0.001) under the stress of phage infection, whereas the transcript level of the luxS gene was reduced to 36% ( P < 0.001) of that of the control group, and the transcript levels of the lsr operon gene cluster ( lsrK , lsrR , lsrA , lsrC , lsrD , lsrB , lsrF , and lsrG ) were downregulated, decreasing to 13%-64% ( P < 0.001–0.01) of those of the control group ( Figure 1 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the control group
+    time:
+      value: 1
+      unit: h
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: decreased to 13%-64% of the control group
+  notes: The paper gives one range for the eight lsr operon genes together; the weakest bound of its P < 0.001-0.01 range is recorded here.
+- claim_id: PMC13845510.c04
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: phage P7
+    time:
+      value: 1
+      unit: h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: hns transcript level
+    measures:
+      kind: gene
+      label: hns
+  direction: increase
+  context_id: ctx_kp47_wt
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: The results of KP47 revealed 2.56-fold ( P < 0.001) upregulation of H-NS gene expression and significant downregulation of the luxS gene (35.3%, P < 0.001) and lsr operon gene transcript levels under phage stress (16.9%–30.6%, P < 0.001; Figure 1 B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the control group
+    time:
+      value: 1
+      unit: h
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: 2.56-fold upregulation
+- claim_id: PMC13845510.c05
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: phage P7
+    time:
+      value: 1
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: luxS transcript level
+    measures:
+      kind: gene
+      label: luxS
+  direction: decrease
+  context_id: ctx_kp47_wt
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: The results of KP47 revealed 2.56-fold ( P < 0.001) upregulation of H-NS gene expression and significant downregulation of the luxS gene (35.3%, P < 0.001) and lsr operon gene transcript levels under phage stress (16.9%–30.6%, P < 0.001; Figure 1 B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the control group
+    time:
+      value: 1
+      unit: h
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: reduced to 35.3%
+- claim_id: PMC13845510.c06
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: phage P7
+    time:
+      value: 1
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transcript levels of the lsr operon genes
+  direction: decrease
+  context_id: ctx_kp47_wt
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: The results of KP47 revealed 2.56-fold ( P < 0.001) upregulation of H-NS gene expression and significant downregulation of the luxS gene (35.3%, P < 0.001) and lsr operon gene transcript levels under phage stress (16.9%–30.6%, P < 0.001; Figure 1 B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the control group
+    time:
+      value: 1
+      unit: h
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: reduced to 16.9%-30.6%
+- claim_id: PMC13845510.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: luxS
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The EOP experiments revealed that the Δ luxS , Δ lsrK , Δ lsrA , Δ lsrB , Δ lsrC , and Δ lsrD strains of the KP43 knockout strains presented reduced susceptibility to phage, with the EOP being 60%–82% ( P < 0.01–0.05) of the wild type.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: EOP 60%-82% of the wild type across the six knockout strains
+  notes: The paper reports one EOP range and one P range (P < 0.01-0.05) for the six knockout strains together; the weakest bound is recorded here.
+- claim_id: PMC13845510.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrK
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The EOP experiments revealed that the Δ luxS , Δ lsrK , Δ lsrA , Δ lsrB , Δ lsrC , and Δ lsrD strains of the KP43 knockout strains presented reduced susceptibility to phage, with the EOP being 60%–82% ( P < 0.01–0.05) of the wild type.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: EOP 60%-82% of the wild type across the six knockout strains
+  notes: The paper reports one EOP range and one P range (P < 0.01-0.05) for the six knockout strains together; the weakest bound is recorded here.
+- claim_id: PMC13845510.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrA
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The EOP experiments revealed that the Δ luxS , Δ lsrK , Δ lsrA , Δ lsrB , Δ lsrC , and Δ lsrD strains of the KP43 knockout strains presented reduced susceptibility to phage, with the EOP being 60%–82% ( P < 0.01–0.05) of the wild type.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: EOP 60%-82% of the wild type across the six knockout strains
+  notes: The paper reports one EOP range and one P range (P < 0.01-0.05) for the six knockout strains together; the weakest bound is recorded here.
+- claim_id: PMC13845510.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrB
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The EOP experiments revealed that the Δ luxS , Δ lsrK , Δ lsrA , Δ lsrB , Δ lsrC , and Δ lsrD strains of the KP43 knockout strains presented reduced susceptibility to phage, with the EOP being 60%–82% ( P < 0.01–0.05) of the wild type.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: EOP 60%-82% of the wild type across the six knockout strains
+  notes: The paper reports one EOP range and one P range (P < 0.01-0.05) for the six knockout strains together; the weakest bound is recorded here.
+- claim_id: PMC13845510.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrC
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The EOP experiments revealed that the Δ luxS , Δ lsrK , Δ lsrA , Δ lsrB , Δ lsrC , and Δ lsrD strains of the KP43 knockout strains presented reduced susceptibility to phage, with the EOP being 60%–82% ( P < 0.01–0.05) of the wild type.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: EOP 60%-82% of the wild type across the six knockout strains
+  notes: The paper reports one EOP range and one P range (P < 0.01-0.05) for the six knockout strains together; the weakest bound is recorded here.
+- claim_id: PMC13845510.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrD
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The EOP experiments revealed that the Δ luxS , Δ lsrK , Δ lsrA , Δ lsrB , Δ lsrC , and Δ lsrD strains of the KP43 knockout strains presented reduced susceptibility to phage, with the EOP being 60%–82% ( P < 0.01–0.05) of the wild type.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: EOP 60%-82% of the wild type across the six knockout strains
+  notes: The paper reports one EOP range and one P range (P < 0.01-0.05) for the six knockout strains together; the weakest bound is recorded here.
+- claim_id: PMC13845510.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrR
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: increase
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: In contrast, the KP43Δ lsrR strain presented an 18% ( P < 0.05) increase in EOP, potentially due to its role as a transcriptional repressor of the lsr operon ( Figure 2 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: 18% increase in EOP
+- claim_id: PMC13845510.c14
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The KP43 H-NS overexpression strain presented increased resistance to the phage, and the EOP was reduced to 69% ( P < 0.01) of the wild-type strain ( Figure 2 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: EOP reduced to 69% of the wild-type strain
+  notes: Figure 2A plots the empty-vector strain KP43 WT::pACYC at the wild-type level as the control for the overexpression strain.
+- claim_id: PMC13845510.c15
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: luxS
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: decrease
+  context_id: ctx_kp47_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Similarly, KP47 knockout of luxS or lsr operon genes reduced phage susceptibility (EOP = 68.7%–82.1%, P < 0.001–0.01; Figure 2 B), and overexpression of H-NS in the KP47 strain similarly reduced phage infection efficiency (EOP = 73%, P < 0.001; Figure 2 B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: EOP 68.7%-82.1% of the wild type across the KP47 knockout strains
+  notes: The sentence covers luxS and the lsr operon genes together; Figure 2B shows the luxS, lsrK and lsrB knockout strains. The weakest bound of its P < 0.001-0.01 range is recorded here.
+- claim_id: PMC13845510.c16
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrK
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: decrease
+  context_id: ctx_kp47_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Similarly, KP47 knockout of luxS or lsr operon genes reduced phage susceptibility (EOP = 68.7%–82.1%, P < 0.001–0.01; Figure 2 B), and overexpression of H-NS in the KP47 strain similarly reduced phage infection efficiency (EOP = 73%, P < 0.001; Figure 2 B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: EOP 68.7%-82.1% of the wild type across the KP47 knockout strains
+  notes: The sentence covers luxS and the lsr operon genes together; Figure 2B shows the luxS, lsrK and lsrB knockout strains. The weakest bound of its P < 0.001-0.01 range is recorded here.
+- claim_id: PMC13845510.c17
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrB
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: decrease
+  context_id: ctx_kp47_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Similarly, KP47 knockout of luxS or lsr operon genes reduced phage susceptibility (EOP = 68.7%–82.1%, P < 0.001–0.01; Figure 2 B), and overexpression of H-NS in the KP47 strain similarly reduced phage infection efficiency (EOP = 73%, P < 0.001; Figure 2 B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: EOP 68.7%-82.1% of the wild type across the KP47 knockout strains
+  notes: The sentence covers luxS and the lsr operon genes together; Figure 2B shows the luxS, lsrK and lsrB knockout strains. The weakest bound of its P < 0.001-0.01 range is recorded here.
+- claim_id: PMC13845510.c18
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: efficiency of plating (EOP)
+    unit: fraction of the wild-type EOP
+  direction: decrease
+  context_id: ctx_kp47_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Similarly, KP47 knockout of luxS or lsr operon genes reduced phage susceptibility (EOP = 68.7%–82.1%, P < 0.001–0.01; Figure 2 B), and overexpression of H-NS in the KP47 strain similarly reduced phage infection efficiency (EOP = 73%, P < 0.001; Figure 2 B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: EOP reduced to 73%
+- claim_id: PMC13845510.c19
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: luxS transcript level
+    measures:
+      kind: gene
+      label: luxS
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: In addition, H-NS overexpression significantly suppressed the QS system, decreasing luxS transcript levels to 44% ( P < 0.01), and lsr operon gene transcription was downregulated to 24.5%–28.4% ( P < 0.01–0.05) of that of the wild type in the HvKP KP43 strain ( Figure 3 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: reduced to 44% of the wild type
+- claim_id: PMC13845510.c20
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transcript levels of the lsr operon genes
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: In addition, H-NS overexpression significantly suppressed the QS system, decreasing luxS transcript levels to 44% ( P < 0.01), and lsr operon gene transcription was downregulated to 24.5%–28.4% ( P < 0.01–0.05) of that of the wild type in the HvKP KP43 strain ( Figure 3 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: downregulated to 24.5%-28.4% of the wild type
+- claim_id: PMC13845510.c21
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transcript levels of luxS and the lsr operon genes
+  direction: decrease
+  context_id: ctx_kp47_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Moreover, H-NS overexpression in the CRKP KP47 strain also repressed luxS / lsr operon gene transcription (32%–65%, P < 0.01–0.05; Figure 3 B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: repressed to 32%-65%
+- claim_id: PMC13845510.c22
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrR
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: transcript levels of the capsular polysaccharide synthesis genes galF, wzi, wza, wzb, wcaJ, gnd, manB and udg
+  direction: increase
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: The genes related to capsular polysaccharide (CPS) synthesis in the knockout and overexpression strains mentioned above were examined by qRT-PCR, and the HvKP strain KP43Δ lsrR strain significantly upregulated galF , wzi , wza , wzb , wcaJ , gnd , manB , and udg gene expression by 2.5–9.87-fold ( P < 0.001).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: 2.5-9.87-fold upregulation
+- claim_id: PMC13845510.c23
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: luxS
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transcript levels of the capsular polysaccharide synthesis genes galF, wzi, wza, wzb, wcaJ, gnd, manB and udg
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: In contrast, the expression of these genes was downregulated in the KP43Δ luxS , KP43Δ lsrK , KP43Δ lsrB , and KP43Δ lsrC knockout strains, with the most significant suppression of wza (19%, P < 0.01), wzb (16%, P < 0.01), wcaJ (15%, P < 0.01), and udg (9%, P < 0.001) by KP43Δ luxS , and the most significant inhibition by KP43Δ lsrK on wzi (70%, P < 0.05), KP43Δ lsrB on wzi (57%, P < 0.01), wzb and wcaJ (63%, P < 0.01), and KP43Δ lsrC on wzi and wzb (62%, P < 0.01) were also significantly different ( Figure 4 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: strongest suppression of wza to 19%, wzb to 16%, wcaJ to 15% and udg to 9%
+  notes: The sentence names the most strongly suppressed genes for this strain; the weakest P bound it gives for them is recorded here.
+- claim_id: PMC13845510.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrK
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: wzi transcript level
+    measures:
+      kind: gene
+      label: wzi
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: In contrast, the expression of these genes was downregulated in the KP43Δ luxS , KP43Δ lsrK , KP43Δ lsrB , and KP43Δ lsrC knockout strains, with the most significant suppression of wza (19%, P < 0.01), wzb (16%, P < 0.01), wcaJ (15%, P < 0.01), and udg (9%, P < 0.001) by KP43Δ luxS , and the most significant inhibition by KP43Δ lsrK on wzi (70%, P < 0.05), KP43Δ lsrB on wzi (57%, P < 0.01), wzb and wcaJ (63%, P < 0.01), and KP43Δ lsrC on wzi and wzb (62%, P < 0.01) were also significantly different ( Figure 4 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: wzi reduced to 70%
+- claim_id: PMC13845510.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrB
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: wzi transcript level
+    measures:
+      kind: gene
+      label: wzi
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: In contrast, the expression of these genes was downregulated in the KP43Δ luxS , KP43Δ lsrK , KP43Δ lsrB , and KP43Δ lsrC knockout strains, with the most significant suppression of wza (19%, P < 0.01), wzb (16%, P < 0.01), wcaJ (15%, P < 0.01), and udg (9%, P < 0.001) by KP43Δ luxS , and the most significant inhibition by KP43Δ lsrK on wzi (70%, P < 0.05), KP43Δ lsrB on wzi (57%, P < 0.01), wzb and wcaJ (63%, P < 0.01), and KP43Δ lsrC on wzi and wzb (62%, P < 0.01) were also significantly different ( Figure 4 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: wzi reduced to 57%
+- claim_id: PMC13845510.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrC
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transcript levels of wzi and wzb
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: In contrast, the expression of these genes was downregulated in the KP43Δ luxS , KP43Δ lsrK , KP43Δ lsrB , and KP43Δ lsrC knockout strains, with the most significant suppression of wza (19%, P < 0.01), wzb (16%, P < 0.01), wcaJ (15%, P < 0.01), and udg (9%, P < 0.001) by KP43Δ luxS , and the most significant inhibition by KP43Δ lsrK on wzi (70%, P < 0.05), KP43Δ lsrB on wzi (57%, P < 0.01), wzb and wcaJ (63%, P < 0.01), and KP43Δ lsrC on wzi and wzb (62%, P < 0.01) were also significantly different ( Figure 4 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: wzi and wzb reduced to 62%
+- claim_id: PMC13845510.c27
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: luxS
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transcript levels of the capsular polysaccharide synthesis genes galF and wzi
+  direction: decrease
+  context_id: ctx_kp47_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: On the other hand, knockout of luxS or lsr operon genes in the CRKP KP47 strain also downregulated CPS genes ( e . g ., galF to 45%–67% ( P < 0.01–0.05), wzi to 38%–63% ( P < 0.001–0.01) of those in the wild type ( Figure 4 B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: galF to 45%-67% and wzi to 38%-63% of the wild type
+  notes: The sentence covers the luxS and lsr operon knockout strains of KP47 together and gives one range per gene.
+- claim_id: PMC13845510.c28
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transcript levels of the capsular polysaccharide synthesis genes galF, wzi, wza, wzb, wcaJ, gnd, manB and udg
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: In addition, H-NS overexpression in the HvKP strain KP43 likewise downregulated the expression of CPS synthesis genes, in which the transcript levels of the galF , wzi , wza , wzb , wcaJ , gnd , manB , and udg genes were reduced to 15%–68% ( P < 0.01–0.05) of those of the wild-type strain ( Figure 5 A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: reduced to 15%-68% of the wild-type strain
+- claim_id: PMC13845510.c29
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: wza transcript level
+    measures:
+      kind: gene
+      label: wza
+  direction: decrease
+  context_id: ctx_kp47_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Similarly, overexpression of H-NS in the KP47 strain downregulated the CPS gene transcript levels, whereas the wza gene transcript levels were reduced to 27% ( P < 0.05) of those in the wild type ( Figure 5 B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: wza reduced to 27%
+- claim_id: PMC13845510.c30
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: capsular uronic acid content
+    unit: ug per 2x10^9 CFU
+  direction: 'null'
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: The uronic acid content of H-NS overexpressing the KP43 strain was reduced by 4.89% ( P = 0.38) ( Figure 6 A).
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value: 0.38
+  magnitude: reduced by 4.89%
+- claim_id: PMC13845510.c31
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: luxS
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: capsular uronic acid content
+    unit: ug per 2x10^9 CFU
+  direction: 'null'
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: The uronic acid contents of the H-NS-overexpressing strain and luxS / lsr operon gene-deficient strains were determined, and the uronic acid content of the KP43Δ lsrR knockout strains increased by 6.4% ( P = 0.09), whereas those of the KP43Δ luxS , KP43Δ lsrK , KP43Δ lsrB , and KP43Δ lsrC knockout strains decreased by 4.31% ( P = 0.2), 2.8% ( P = 0.26), 3.07% ( P = 0.18), and 8.02% ( P = 0.06), respectively.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value: 0.2
+  magnitude: decreased by 4.31%
+  notes: Figure 6A marks every KP43 strain in this panel as not significant.
+- claim_id: PMC13845510.c32
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: phage adsorption efficiency
+    unit: percent of total phage
+  direction: 'null'
+  context_id: ctx_kp43_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: The phage adsorption efficiency of H-NS overexpression in the KP43 strain was reduced by 1.38% ( P = 0.07) ( Figure 6 B).
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value: 0.07
+  magnitude: reduced by 1.38%
+- claim_id: PMC13845510.c33
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrB
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: capsular uronic acid content
+    unit: ug per 2x10^9 CFU
+  direction: decrease
+  context_id: ctx_kp47_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: Moreover, the CRKP KP47Δ lsrB and H-NS overexpression strains presented slight reductions in the capsular uronic acid content of 7.53% ( P = 0.04) and 2.35% ( P = 0.12), respectively ( Figure 6 C).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value: 0.04
+  magnitude: reduced by 7.53%
+  notes: Figure 6C marks this bar with an asterisk and p = 0.04, while the Results summary sentence for Figures 6A and 6C reports no significant difference in uronic acid; recorded as discrepancy d01.
+- claim_id: PMC13845510.c34
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: capsular uronic acid content
+    unit: ug per 2x10^9 CFU
+  direction: 'null'
+  context_id: ctx_kp47_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: Moreover, the CRKP KP47Δ lsrB and H-NS overexpression strains presented slight reductions in the capsular uronic acid content of 7.53% ( P = 0.04) and 2.35% ( P = 0.12), respectively ( Figure 6 C).
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value: 0.12
+  magnitude: reduced by 2.35%
+- claim_id: PMC13845510.c35
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: lsrB
+    detail: chromosomal deletion made with the CRISPR/Cas9 system
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: phage adsorption efficiency
+    unit: percent of total phage
+  direction: decrease
+  context_id: ctx_kp47_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: Additionally, the phage adsorption efficiency of the CRKP KP47Δ lsrB and H-NS overexpression strains decreased by 13% ( P = 0.03) and 12.7% ( P = 0.04), respectively ( Figure 6 D).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value: 0.03
+  magnitude: decreased by 13%
+  notes: Figure 6D marks this bar with an asterisk and p = 0.03, while the Results summary sentence states adsorption was unaffected; recorded as discrepancy d02.
+- claim_id: PMC13845510.c36
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: phage adsorption efficiency
+    unit: percent of total phage
+  direction: decrease
+  context_id: ctx_kp47_eng
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: Additionally, the phage adsorption efficiency of the CRKP KP47Δ lsrB and H-NS overexpression strains decreased by 13% ( P = 0.03) and 12.7% ( P = 0.04), respectively ( Figure 6 D).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the wild-type strain
+  reported_stats:
+    p_value: 0.04
+  magnitude: decreased by 12.7%
+  notes: Figure 6D marks this bar with an asterisk and p = 0.04, while the Results summary sentence states adsorption was unaffected; recorded as discrepancy d02.
+- claim_id: PMC13845510.c37
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: decreases
+  object:
+    kind: pathway_or_process
+    label: quorum sensing
+  direction: decrease
+  context_id: ctx_kp43_eng
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  - e06
+  rests_on: text
+  locator:
+    section: Discussion
+    figure_or_table: null
+    quote: This work reports for the first time the molecular mechanism by which H-NS, a global transcriptional regulator of K . pneumoniae , enhances phage resistance by repressing the QS system.
+  significance: not_tested
+  notes: 'The authors'' overall reading of the paper: H-NS raises phage resistance by repressing the quorum-sensing system in both strain backgrounds.'
+  supported_by_claims:
+  - PMC13845510.c19
+  - PMC13845510.c20
+  - PMC13845510.c21
+  - PMC13845510.c14
+  - PMC13845510.c18
+- claim_id: PMC13845510.c38
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: hns
+    detail: the hns gene with its own promoter carried on the pACYC184-Cm/RF plasmid, against the empty-vector strain
+  predicate: increases
+  object:
+    kind: pathway_or_process
+    label: abortive infection (Abi) system
+  direction: increase
+  context_id: ctx_kp43_eng
+  claim_type: hypothesis
+  asserted_strength: causal
+  author_certainty: speculated
+  backed_by:
+  - e03
+  rests_on: text
+  locator:
+    section: Discussion
+    figure_or_table: null
+    quote: We hypothesize that H-NS can alleviate its transcriptional repression of the abortive infection (Abi) system by inhibiting the QS system.
+  significance: not_tested
+  notes: Stated by the authors as an untested hypothesis for how resistance rises without a change in adsorption; they call for proteomic screening of candidate Abi effectors.
+discrepancies:
+- discrepancy_id: d01
+  kind: within_paper
+  statements:
+  - quote: Moreover, the CRKP KP47Δ lsrB and H-NS overexpression strains presented slight reductions in the capsular uronic acid content of 7.53% ( P = 0.04) and 2.35% ( P = 0.12), respectively ( Figure 6 C).
+    locator:
+      section: Results
+      figure_or_table: Figure 6C
+  - quote: Although the gene transcription level was downregulated, the results of the uronic acid test revealed no significant differences ( Figure 6 A,C), indicating that H-NS-QS-mediated resistance operates independently of capsular modulation.
+    locator:
+      section: Results
+      figure_or_table: Figure 6A,C
+  claim_ids:
+  - PMC13845510.c33
+- discrepancy_id: d02
+  kind: within_paper
+  statements:
+  - quote: Additionally, the phage adsorption efficiency of the CRKP KP47Δ lsrB and H-NS overexpression strains decreased by 13% ( P = 0.03) and 12.7% ( P = 0.04), respectively ( Figure 6 D).
+    locator:
+      section: Results
+      figure_or_table: Figure 6D
+  - quote: Collectively, the above results indicated that the H-NS overexpression strains or knockout of the luxS / lsr operon genes did not affect the phage adsorption efficiency of the strains, suggesting that the H-NS-QS-mediated resistance mechanism is independent of the capsular adsorption pathway.
+    locator:
+      section: Results
+      figure_or_table: Figure 6B,D
+  claim_ids:
+  - PMC13845510.c35
+  - PMC13845510.c36
